@@ -134,6 +134,32 @@ tr.mismatch-row td{background:#fdeceb;}
 .swatch.fill{background:#fff8e0;border-color:var(--gold);}
 .swatch.default{background:#eaf2fb;border-color:#4a7fb5;}
 .swatch.auto{background:#eef4ee;border-color:var(--green);}
+.vg h2 small{font-size:12px;font-weight:600;color:var(--ink-soft);}
+.vg-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 8px;}
+.vg-lang{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:16px;padding:5px 14px;font-weight:700;font-size:13px;cursor:pointer;}
+.vg-lang.on{background:var(--navy);color:#fff;}
+.vg-top select{width:auto;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font-size:13px;background:#fff;}
+.vg-prog{display:flex;gap:3px;margin:4px 0 8px;} .vg-prog i{flex:1;height:5px;border-radius:3px;background:var(--line);} .vg-prog i.done{background:var(--gold);} .vg-prog i.cur{background:var(--navy);}
+.vg-title{font-weight:800;font-size:17px;color:var(--navy);margin:2px 0 8px;}
+#vgStage{background:var(--navy-dark);border-radius:10px;padding:14px;min-height:240px;}
+.vg-screen{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.25);}
+.vg-bar{display:flex;justify-content:space-between;background:var(--navy);color:#fff;padding:7px 12px;font-size:13px;}
+.vg-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:7px 12px;border-bottom:1px solid #eee;opacity:0;animation:vgin .45s forwards;}
+.vg-l{flex:1 1 150px;font-size:12.5px;color:var(--ink-soft);font-weight:600;}
+.vg-v{flex:1 1 150px;border-radius:5px;padding:6px 9px;font-size:13.5px;font-weight:700;border:1px solid;min-height:30px;}
+.vg-v.fill{background:#fff8e0;border-color:var(--gold);color:#5a3f00;} .vg-v.def{background:#eaf2fb;border-color:#4a7fb5;color:#183a5e;} .vg-v.auto{background:#eef4ee;border-color:var(--green);color:#1d4d32;}
+.vg-type{display:inline-block;clip-path:inset(0 100% 0 0);animation:vgtype .9s steps(18) forwards;}
+@keyframes vgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes vgtype{to{clip-path:inset(0 0 0 0)}}
+.vg-cap{margin-top:10px;background:#111;color:#fff;border-radius:8px;padding:11px 14px;font-size:16px;line-height:1.5;min-height:62px;}
+.vg-ctl{display:flex;justify-content:center;gap:12px;margin:10px 0;} .vg-ctl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--navy);background:#fff;font-size:19px;cursor:pointer;} .vg-ctl button.main{background:var(--gold);border-color:var(--gold);color:#fff;width:58px;height:58px;font-size:23px;}
+.vg-note{display:none;background:#fff4e5;border-left:3px solid var(--gold);padding:7px 10px;font-size:12.5px;border-radius:4px;margin-bottom:8px;}
+.vg-fillbox{background:#eef7ee;border-left:3px solid #2e7d32;border-radius:6px;padding:8px 14px;margin:8px 0;} .vg-fillbox h3{margin:2px 0 4px;font-size:15px;} .vg-fillbox ul{margin:4px 0 4px 18px;padding:0;} .vg-fillbox li{margin:3px 0;font-size:14px;}
+.vg-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;} .vg-chip{border:1px solid var(--line);background:#fff;border-radius:14px;padding:5px 10px;font-size:12.5px;cursor:pointer;color:var(--ink);} .vg-chip.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+@media(max-width:560px){.vg-cap{font-size:15px;}.vg-row{padding:7px 9px;}}
+@media print{.vg{display:none}}
+.sugg{font-size:12px;line-height:1.4;margin-top:4px;padding:6px 8px;background:#eef7ee;border-left:3px solid #2e7d32;border-radius:4px;color:#1b3d1d;}
+.sugg .small-btn{padding:3px 9px;font-size:11.5px;margin:4px 0 0 2px;}
 .hint{font-size:11.5px;color:var(--ink-soft);margin-top:3px;line-height:1.35;}
 .help-toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px;}
 .help-toc a{font-size:12px;padding:5px 10px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--navy);text-decoration:none;}
@@ -411,7 +437,72 @@ const HINTS = {
   actualCreditors:["Amount owed to suppliers at last year end.","पिछले वर्ष के अंत में आपूर्तिकर्ताओं पर बकाया राशि।"],
   actualOtherCL:["Any other short-term dues. Leave 0 if none.","कोई अन्य अल्पकालिक देय राशि। कोई न हो तो 0 छोड़ें।"]
 };
-function hint(key){ const h = HINTS[key]; return h ? `<div class="hint">${h[LANG==='hi'?1:0]}</div>` : ''; }
+function hint(key){ const h = HINTS[key]; return (h ? `<div class="hint">${h[LANG==='hi'?1:0]}</div>` : '') + sugg(key); }
+/* ---------------- Fill-in suggestions ("what to write here") ---------------- */
+const SUGG = {
+  address:["Write village/ward, block or tehsil, district, <b>state</b> and PIN, e.g. “Village Rampur, Block Nurpur, District Kangra, Himachal Pradesh – PIN xxxxxx”. The state then appears in the report.","गाँव/वार्ड, ब्लॉक या तहसील, जिला, <b>राज्य</b> व पिन लिखें, जैसे “ग्राम रामपुर, ब्लॉक नूरपुर, जिला कांगड़ा, हिमाचल प्रदेश – पिन xxxxxx”। राज्य रिपोर्ट में दिखेगा।"],
+  businessExperience:["Write years in this trade, e.g. “3 years”. For a new activity write “New” and add related experience or training, e.g. “SHG member 4 yrs; 10-day tailoring course”.","इस काम में वर्ष लिखें, जैसे “3 वर्ष”। नई गतिविधि हो तो “नया” लिखें व संबंधित अनुभव/प्रशिक्षण जोड़ें, जैसे “SHG सदस्य 4 वर्ष; 10 दिन का सिलाई प्रशिक्षण”।"],
+  udyam:["Free Udyam registration (udyamregistration.gov.in) takes minutes and helps with bank, Mudra and guarantee-cover schemes — suggest it if missing.","निःशुल्क उद्यम पंजीकरण (udyamregistration.gov.in) कुछ ही मिनट में हो जाता है और बैंक, मुद्रा व गारंटी योजनाओं में सहायक है — न हो तो कराने का सुझाव दें।"],
+  gstin:["Needed only above the GST registration threshold or for inter-state sales. Leave blank for a small local unit.","केवल जीएसटी पंजीकरण सीमा से अधिक टर्नओवर या अंतर-राज्य बिक्री पर आवश्यक। छोटी स्थानीय इकाई हेतु खाली छोड़ें।"],
+  bankBranch:["Prefer the branch nearest the unit, or where the borrower/SHG already holds a savings account.","इकाई के निकटतम शाखा, या जहाँ उधारकर्ता/SHG का बचत खाता पहले से है, उसे प्राथमिकता दें।"],
+  activityNameLabel:["Pick the nearest model below: <b>Food Processing</b> – juice, squash, jam, spices, oil, mills, dry fruit; <b>Bakery/Snacks</b> – pickle, papad, namkeen, sweets, agarbatti; <b>Textile/Garment</b> – boutique, handloom, jute, coir; <b>Furniture/Wood</b> – toys, bamboo, sports goods; <b>Engineering</b> – metal craft, fabrication.","नीचे निकटतम मॉडल चुनें: <b>खाद्य प्रसंस्करण</b> – जूस, स्क्वैश, जैम, मसाले, तेल, मिल, सूखे मेवे; <b>बेकरी/नमकीन</b> – अचार, पापड़, नमकीन, मिठाई, अगरबत्ती; <b>वस्त्र निर्माण</b> – बुटीक, हथकरघा, जूट, कॉयर; <b>फर्नीचर/लकड़ी</b> – खिलौने, बाँस, खेल-सामग्री; <b>इंजीनियरिंग</b> – धातु शिल्प, फैब्रिकेशन।"],
+  purposeOfLoan:["Choose the main reason. Pick “Composite Loan” when you need both machinery/shop set-up and working capital.","मुख्य कारण चुनें। मशीनरी/दुकान तथा कार्यशील पूंजी दोनों चाहिए तो “Composite Loan” चुनें।"],
+  growthPctLabel:["Use 8–15% for a stable unit; go up to 20–25% only for a new unit that is still building up to capacity.","स्थिर इकाई हेतु 8–15% लें; 20–25% तक केवल तभी जाएँ जब नई इकाई क्षमता तक पहुँच रही हो।"],
+  currentAnnualSales:["Add up the last 12 months from the sales register, GST returns or bank credits. A good-month/slow-month average × 12 also works.","पिछले 12 महीनों का योग बिक्री रजिस्टर, जीएसटी रिटर्न या बैंक जमा से निकालें। अच्छे व कमज़ोर माह का औसत × 12 भी चलेगा।"],
+  interestRate:["Usually about 9–12% a year for MSME/Mudra loans; SHG/NRLM-linked loans are often cheaper. Enter the rate your branch quotes.","MSME/मुद्रा ऋण पर सामान्यतः लगभग 9–12% वार्षिक; SHG/NRLM से जुड़े ऋण अक्सर सस्ते होते हैं। शाखा जो दर बताए वही भरें।"],
+  moratorium:["3–6 months for a new unit; 0–3 months for a running unit; up to 6–12 months for processing units that need time to set up and sell.","नई इकाई हेतु 3–6 माह; चालू इकाई हेतु 0–3 माह; जिन प्रसंस्करण इकाइयों को स्थापना व बिक्री में समय लगता है उनके लिए 6–12 माह तक।"],
+  instalmentFreq:["Monthly suits shops and services with daily cash. Quarterly suits seasonal or agri-processing income.","रोज़ नकदी वाली दुकानों व सेवाओं हेतु मासिक उपयुक्त; मौसमी या कृषि-प्रसंस्करण आय हेतु तिमाही।"],
+  actualSales:["Total of 12 months’ sales from the last ITR / GST returns / bank credits. Round to the nearest thousand.","पिछले आईटीआर / जीएसटी रिटर्न / बैंक जमा से 12 माह की कुल बिक्री। निकटतम हज़ार तक पूर्णांकित करें।"],
+  actualCOS:["Manufacturing: raw material + packing + direct wages. Trading: opening stock + purchases − closing stock.","निर्माण: कच्चा माल + पैकिंग + प्रत्यक्ष मज़दूरी। व्यापार: प्रारंभिक स्टॉक + खरीद − अंतिम स्टॉक।"],
+  actualNetProfit:["Should be close to Sales − Cost of sales − Expenses − Depreciation − Interest (less any tax). If far off, re-check the figures above.","बिक्री − बिक्री लागत − व्यय − मूल्यह्रास − ब्याज (कर घटाकर) के निकट होना चाहिए। बहुत अंतर हो तो ऊपर के आँकड़े पुनः जाँचें।"],
+  actualNetWorth:["Opening capital + profit − drawings. Total assets must equal Net worth + all liabilities — the app flags a gap.","प्रारंभिक पूंजी + लाभ − आहरण। कुल संपत्ति = निवल मूल्य + सभी देनदारियाँ होनी चाहिए — अंतर होने पर ऐप सूचित करेगा।"]
+};
+function _hi(){ return LANG==='hi'; }
+function suggBox(inner, id){ return inner ? `<div class="sugg"${id?` id="${id}"`:''}>💡 <b>${_hi()?'सुझाव':'Suggestion'}:</b> ${inner}</div>` : ''; }
+function loanSuggHtml(total){
+  total = +total||0; const hi=_hi(); const cat = current && current.activityCategory;
+  const catName = cat ? tt('cat_'+cat) : '';
+  if(!(total>0)) return hi ? 'पहले कुल ऋण राशि भरें — मैं मीयादी ऋण व कार्यशील पूंजी का विभाजन सुझाऊँगा।' : 'Enter the total loan first — I will suggest a Term Loan / Working Capital split.';
+  const sp = {Manufacturing:[65,35],Trading:[25,75],Services:[60,40]}[cat] || [60,40];
+  const tl = Math.round(total*sp[0]/100/5000)*5000, wc = total-tl;
+  const band = total<=50000 ? (hi?'मुद्रा शिशु (₹50,000 तक)':'Mudra Shishu (up to ₹50,000)') : total<=500000 ? (hi?'मुद्रा किशोर (₹50,001–₹5 लाख)':'Mudra Kishor (₹50,001–₹5 lakh)') : total<=1000000 ? (hi?'मुद्रा तरुण (₹5–₹10 लाख)':'Mudra Tarun (₹5–₹10 lakh)') : (hi?'मुद्रा सीमा से ऊपर — सामान्य एमएसएमई ऋण':'above the Mudra limit — regular MSME loan');
+  return (hi
+    ? `${catName?catName+' इकाई में ':''}सामान्यतः लगभग ${sp[0]}% मीयादी ऋण व ${sp[1]}% कार्यशील पूंजी रखी जाती है → <b>मीयादी ऋण ${inr(tl)}</b>, <b>कार्यशील पूंजी ${inr(wc)}</b>। यह राशि ${band} श्रेणी में आती है। `
+    : `For ${catName?'a '+catName+' unit':'a unit like this'} a common split is about ${sp[0]}% term loan / ${sp[1]}% working capital → <b>Term Loan ${inr(tl)}</b>, <b>Working Capital ${inr(wc)}</b>. This amount falls in the ${band} band. `)
+    + `<button type="button" class="btn secondary small-btn" onclick="useLoanSugg(${tl},${wc})">${hi?'यह विभाजन भरें':'Use this split'}</button>`;
+}
+function updateLoanSugg(){ const b=document.getElementById('loanSuggBox'); if(b) b.innerHTML = '💡 <b>'+(_hi()?'सुझाव':'Suggestion')+':</b> '+loanSuggHtml(val('w_loanTotal')); }
+function useLoanSugg(tl,wc){ const a=document.getElementById('w_termLoan'), b=document.getElementById('w_wcLoan'); if(a)a.value=tl; if(b)b.value=wc; }
+function salesSuggHtml(){
+  const hi=_hi(); const l=current.loan||{}; const st=current.settings||getSettings();
+  const wc = +l.wcLoan>0 ? +l.wcLoan : Math.max((+l.total||0)-(+l.termLoan||0),0);
+  const pctW = st.wcBankPct>0 ? st.wcBankPct : 20;
+  if(!(wc>0)) return hi ? 'पहले कुल ऋण व कार्यशील पूंजी भरें — तब मैं एक सांकेतिक बिक्री सुझाऊँगा। तब तक: सामान्य माह की बिक्री × 12।' : 'Fill the loan split first and I will show an indicative sales figure. Meanwhile: a normal month’s sales × 12.';
+  const y1 = Math.round(wc/(pctW/100)/10000)*10000, y2 = Math.round(y1*1.15/10000)*10000, y3 = Math.round(y1*1.32/10000)*10000;
+  const mode = current.sales && current.sales.mode;
+  return (hi
+    ? `आपकी कार्यशील पूंजी ${inr(wc)} बिक्री के ${pctW}% (ऐप की टर्नओवर पद्धति) के अनुरूप रखने पर वर्ष-1 बिक्री लगभग <b>${inr(y1)}</b> (≈ ${inr(y1/12)} प्रति माह) बैठती है। वर्ष-2 ≈ ${inr(y2)}, वर्ष-3 ≈ ${inr(y3)} (15% वार्षिक वृद्धि)। यह केवल सांकेतिक है — उधारकर्ता का वास्तविक अनुमान ही भरें। `
+    : `Keeping your working-capital finance of ${inr(wc)} at ${pctW}% of turnover (the app’s Turnover Method) points to Year-1 sales of about <b>${inr(y1)}</b> (≈ ${inr(y1/12)} a month). Year 2 ≈ ${inr(y2)}, Year 3 ≈ ${inr(y3)} (15% yearly growth). This is only indicative — replace it with the borrower’s own realistic estimate. `)
+    + `<button type="button" class="btn secondary small-btn" onclick="useSalesSugg(${y1},${y2},${y3})">${hi?'यह सुझाव भरें':'Use this suggestion'}</button>`;
+}
+function useSalesSugg(y1,y2,y3){ const s=(id,v)=>{const e=document.getElementById(id); if(e) e.value=v;}; s('w_y1',y1); s('w_y2',y2); s('w_y3',y3); s('w_currentSales',y1); s('w_growth',15); }
+function termSuggHtml(){
+  const hi=_hi(); const p=(current.loan&&current.loan.purpose)||''; const cat=current.activityCategory;
+  let en, h;
+  if(p==='Vehicle'){ en='Vehicle loans usually run 3–5 years.'; h='वाहन ऋण सामान्यतः 3–5 वर्ष के होते हैं।'; }
+  else if(p==='Working Capital'){ en='Working-capital limits are normally renewed every year; the term below applies only to the term-loan part.'; h='कार्यशील पूंजी सीमा प्रायः प्रतिवर्ष नवीनीकृत होती है; नीचे की अवधि केवल मीयादी ऋण भाग पर लागू है।'; }
+  else if(cat==='Manufacturing'){ en='Machinery/plant loans usually run 5–7 years (up to 7 for heavier equipment).'; h='मशीनरी/संयंत्र ऋण सामान्यतः 5–7 वर्ष के होते हैं।'; }
+  else if(cat==='Trading'){ en='Trading units commonly use 3–5 years for the term-loan part (shop fit-out, fixtures).'; h='व्यापार इकाइयों में मीयादी भाग (दुकान की साज-सज्जा) हेतु सामान्यतः 3–5 वर्ष।'; }
+  else { en='Service units commonly use 3–5 years for equipment/fit-out loans.'; h='सेवा इकाइयों में उपकरण/साज-सज्जा ऋण हेतु सामान्यतः 3–5 वर्ष।'; }
+  return hi?h:en;
+}
+function sugg(key){
+  if(key==='totalLoanRequired') return `<div class="sugg" id="loanSuggBox">💡 <b>${_hi()?'सुझाव':'Suggestion'}:</b> ${loanSuggHtml(current&&current.loan&&current.loan.total)}</div>`;
+  if(key==='currentYearSales') return suggBox(salesSuggHtml(),'salesSuggBox');
+  if(key==='repaymentPeriod') return suggBox(termSuggHtml());
+  const s = SUGG[key]; return s ? suggBox(s[_hi()?1:0]) : '';
+}
+
 
 /* ---------------- Financial Models ---------------- */
 /* Every % is "of Sales" unless noted. Days are on a 365-day year. */
@@ -1063,6 +1154,7 @@ function renderDashboard(){
     <p class="muted">${tt('tagline')}<br>${tt('taglineSub')}</p>
     <div class="btnrow">
       <button class="btn gold" onclick="startNewProject()">${tt('newProject')}</button>
+      <button class="btn gold" onclick="openVideoGuide()">▶ Video Guide · वीडियो गाइड · ਵੀਡੀਓ ਗਾਈਡ</button>
       <button class="btn gold" onclick="renderBooksMenu()">${bt('Books of Accounts','बहीखाते')}</button>
       <button class="btn secondary" onclick="downloadFsTemplate()">⬇ ${bt('Blank Excel format','खाली एक्सेल प्रारूप')}</button>
       <button class="btn secondary" onclick="loadSampleProjects()">${tt('loadSamples')}</button>
@@ -1252,52 +1344,111 @@ function buildSampleProjects(){
           opening:{ netFixedAssets:455000, inventory:150000, receivables:120000, cashBank:45000, otherCurrentAssets:14000,
             netWorth:242000, termLoanOS:320000, wcBorrowingOS:135000, tradeCreditors:70000, otherCurrentLiab:17000 } } }],
     // ---- Additional state-wise samples (boutique, pickle & jam, Seabuckthorn, juice & squash, handloom, SHG units etc.) ----
-    ["Nayantara Designer Boutique","Manufacturing","Boutique (Stitching & Cloth Sale)","textileGarments",500000,300000,200000,"New Business",1000000,1250000,1500000,
+    ["Nayantara Designer Boutique","Manufacturing","Boutique (Stitching & Cloth Sale)","textileGarments",500000,300000,200000,"New Business",1020000,1280000,1530000,
       { customActivity:true, address:"C-Scheme Market Road, Jaipur, Rajasthan" }],
     ["Himalayan Pickle & Jam Udyog","Manufacturing","Pickle & Jam Manufacturing","bakeryFood",700000,400000,300000,"Expansion",1800000,2200000,2600000,
       { customActivity:true, address:"Village Dhaulchhina, Almora, Uttarakhand", existing:"Existing", experience:"5 years", actuals:{ sales:1400000, costOfSales:770000, operatingExpenses:360000, depreciation:40000, interestPaid:45000, netProfit:170000, netFixedAssets:320000, inventory:110000, receivables:60000, cashBank:30000, otherCurrentAssets:10000, netWorth:260000, termLoanOS:130000, wcBorrowingOS:70000, tradeCreditors:60000, otherCurrentLiab:10000 } }],
-    ["Ladakh Seabuckthorn Products","Manufacturing","Seabuckthorn Juice, Jam & Herbal Tea Processing","foodProcessing",1200000,800000,400000,"New Business",2600000,3200000,3800000,
+    ["Ladakh Seabuckthorn Products","Manufacturing","Seabuckthorn Juice, Jam & Herbal Tea Processing","foodProcessing",1200000,800000,400000,"New Business",2810000,3460000,4100000,
       { customActivity:true, address:"Choglamsar, Leh, Ladakh (UT)" }],
-    ["Lahaul Seabuckthorn Mahila SHG","Manufacturing","Seabuckthorn Leaf Tea & Pulp Packing","foodProcessing",500000,300000,200000,"New Business",900000,1150000,1400000,
+    ["Lahaul Seabuckthorn Mahila SHG","Manufacturing","Seabuckthorn Leaf Tea & Pulp Packing","foodProcessing",500000,300000,200000,"New Business",1120000,1430000,1740000,
       { customActivity:true, constitution:"SHG/JLG", address:"Village Jahlma, Keylong, Lahaul & Spiti, Himachal Pradesh" }],
-    ["Shimla Hills Juice & Squash Works","Manufacturing","Fruit Juice & Squash Manufacturing","foodProcessing",1000000,650000,350000,"New Business",2000000,2500000,3000000,
+    ["Shimla Hills Juice & Squash Works","Manufacturing","Fruit Juice & Squash Manufacturing","foodProcessing",1000000,650000,350000,"New Business",2320000,2900000,3480000,
       { customActivity:true, constitution:"Partnership", address:"Theog, Shimla, Himachal Pradesh" }],
     ["FreshSip Juice Centre","Services","Juice Centre","foodServices",300000,150000,150000,"New Business",600000,760000,920000,
       { address:"Kothrud, Pune, Maharashtra" }],
     ["Malabar Banana Chips & Varatti Unit","Manufacturing","Banana Chips & Jaggery Varatti","bakeryFood",600000,350000,250000,"New Business",1500000,1850000,2200000,
       { customActivity:true, address:"Perambra, Kozhikode, Kerala" }],
-    ["Sambalpuri Handloom Weavers Group","Manufacturing","Handloom","textileGarments",400000,250000,150000,"New Business",700000,900000,1100000,
+    ["Sambalpuri Handloom Weavers Group","Manufacturing","Handloom","textileGarments",400000,250000,150000,"New Business",830000,1060000,1300000,
       { constitution:"SHG/JLG", address:"Barpali, Bargarh, Odisha" }],
-    ["Murshidabad Jute Craft Unit","Manufacturing","Jute Products","textileGarments",350000,220000,130000,"New Business",650000,820000,1000000,
+    ["Murshidabad Jute Craft Unit","Manufacturing","Jute Products","textileGarments",350000,220000,130000,"New Business",730000,920000,1120000,
       { address:"Jangipur, Murshidabad, West Bengal" }],
-    ["Kamrup Bamboo Craft & Furniture","Manufacturing","Bamboo Craft & Furniture","furnitureWood",450000,300000,150000,"New Business",800000,1000000,1250000,
+    ["Kamrup Bamboo Craft & Furniture","Manufacturing","Bamboo Craft & Furniture","furnitureWood",450000,300000,150000,"New Business",960000,1200000,1500000,
       { customActivity:true, address:"Sonapur, Kamrup, Assam" }],
-    ["Mithila Makhana Processing Unit","Manufacturing","Makhana Processing & Packing","foodProcessing",800000,500000,300000,"New Business",1600000,2000000,2400000,
+    ["Mithila Makhana Processing Unit","Manufacturing","Makhana Processing & Packing","foodProcessing",800000,500000,300000,"New Business",1820000,2280000,2740000,
       { customActivity:true, address:"Biraul, Darbhanga, Bihar" }],
     ["Kannauj Agarbatti & Dhoop Udyog","Manufacturing","Agarbatti","bakeryFood",500000,300000,200000,"New Business",1100000,1400000,1700000,
       { address:"Chhibramau, Kannauj, Uttar Pradesh" }],
-    ["Dindori Vanopaj Honey Processing SHG","Manufacturing","Honey Processing / Packing","foodProcessing",450000,250000,200000,"New Business",900000,1150000,1400000,
+    ["Dindori Vanopaj Honey Processing SHG","Manufacturing","Honey Processing / Packing","foodProcessing",450000,250000,200000,"New Business",970000,1240000,1510000,
       { constitution:"SHG/JLG", address:"Shahpura, Dindori, Madhya Pradesh" }],
     ["Kutch Kala Handicraft Showroom","Trading","Handicrafts","garmentFootwearRetail",500000,150000,350000,"New Business",1100000,1400000,1700000,
       { address:"Bhujodi, Bhuj, Gujarat" }],
     ["Ludhiana Hosiery & Knitwear Works","Manufacturing","Knitting","textileGarments",900000,600000,300000,"Machinery/Equipment",2200000,2700000,3200000,
       { constitution:"Partnership", address:"Focal Point, Ludhiana, Punjab" }],
-    ["Coorg Spice & Coffee Grinding Unit","Manufacturing","Spice Grinding","foodProcessing",700000,450000,250000,"New Business",1500000,1900000,2300000,
+    ["Coorg Spice & Coffee Grinding Unit","Manufacturing","Spice Grinding","foodProcessing",700000,450000,250000,"New Business",1620000,2050000,2480000,
       { address:"Virajpet, Kodagu, Karnataka" }],
-    ["Green Leaf Eco Plates & Cups","Manufacturing","Paper Plates / Cups","constructionProducts",600000,450000,150000,"New Business",1000000,1300000,1600000,
+    ["Green Leaf Eco Plates & Cups","Manufacturing","Paper Plates / Cups","constructionProducts",600000,450000,150000,"New Business",1160000,1510000,1860000,
       { address:"Medchal, Hyderabad, Telangana" }],
-    ["Saraikela Tasar Silk Weavers SHG","Manufacturing","Tasar Silk Weaving & Saree Sale","textileGarments",500000,300000,200000,"New Business",900000,1150000,1400000,
+    ["Saraikela Tasar Silk Weavers SHG","Manufacturing","Tasar Silk Weaving & Saree Sale","textileGarments",500000,300000,200000,"New Business",1030000,1310000,1600000,
       { customActivity:true, constitution:"SHG/JLG", address:"Kharsawan, Saraikela-Kharsawan, Jharkhand" }],
     ["Kashmir Walnut & Dry Fruit Packers","Manufacturing","Walnut & Dry Fruit Processing & Packing","foodProcessing",900000,500000,400000,"New Business",2000000,2500000,3000000,
       { customActivity:true, address:"Pampore, Pulwama, Jammu & Kashmir (UT)" }],
-    ["Lakadong Turmeric Processing SHG","Manufacturing","Turmeric Processing & Packing","foodProcessing",400000,250000,150000,"New Business",800000,1000000,1250000,
+    ["Lakadong Turmeric Processing SHG","Manufacturing","Turmeric Processing & Packing","foodProcessing",400000,250000,150000,"New Business",910000,1140000,1430000,
       { customActivity:true, constitution:"SHG/JLG", address:"Jowai, West Jaintia Hills, Meghalaya" }],
-    ["Haryana Aloe Vera & Amla Juice Unit","Manufacturing","Aloe Vera & Amla Juice Manufacturing","foodProcessing",800000,500000,300000,"New Business",1600000,2000000,2400000,
+    ["Haryana Aloe Vera & Amla Juice Unit","Manufacturing","Aloe Vera & Amla Juice Manufacturing","foodProcessing",800000,500000,300000,"New Business",1820000,2280000,2740000,
       { customActivity:true, address:"Narnaul, Mahendragarh, Haryana" }],
-    ["Goan Cashew Processing & Packing","Manufacturing","Cashew Processing & Packing","foodProcessing",1000000,650000,350000,"New Business",2200000,2700000,3200000,
+    ["Goan Cashew Processing & Packing","Manufacturing","Cashew Processing & Packing","foodProcessing",1000000,650000,350000,"New Business",2330000,2860000,3390000,
       { customActivity:true, address:"Valpoi, North Goa, Goa" }],
     ["Madurai Idli-Dosa Batter & Ready Mix","Manufacturing","Idli-Dosa Batter & Ready Mix","foodProcessing",450000,250000,200000,"New Business",1000000,1250000,1500000,
-      { customActivity:true, address:"Anna Nagar, Madurai, Tamil Nadu" }]
+      { customActivity:true, address:"Anna Nagar, Madurai, Tamil Nadu" }],
+    // ---- More state-wise samples (Punjab, Haryana, Delhi, Rajasthan, Gujarat, Maharashtra, South, East & North-East) ----
+    ["Phulkari Embroidery & Suit Boutique","Manufacturing","Phulkari Embroidery & Suit Boutique","textileGarments",450000,250000,200000,"New Business",880000,1090000,1310000,
+      { customActivity:true, address:"Rajpura Road, Patiala, Punjab" }],
+    ["Malwa Desi Ghee, Paneer & Lassi Dairy","Manufacturing","Desi Ghee, Paneer & Lassi Dairy","foodProcessing",1000000,700000,300000,"Expansion",2400000,2980000,3580000,
+      { customActivity:true, address:"Village Gehri Budhgir, Bathinda, Punjab", existing:"Existing", experience:"7 years", actuals:{ sales:1870000, costOfSales:1216000, operatingExpenses:430000, depreciation:58000, interestPaid:32000, netProfit:127000, netFixedAssets:385000, inventory:100000, receivables:102000, cashBank:37000, otherCurrentAssets:19000, netWorth:257000, termLoanOS:210000, wcBorrowingOS:90000, tradeCreditors:67000, otherCurrentLiab:19000 } }],
+    ["Amritsari Papad-Wadi & Pickle SHG","Manufacturing","Papad","bakeryFood",400000,250000,150000,"New Business",710000,880000,1060000,
+      { constitution:"SHG/JLG", address:"Majitha Road, Amritsar, Punjab" }],
+    ["Jalandhar Sports Goods Works","Manufacturing","Sports Goods Manufacturing","furnitureWood",900000,600000,300000,"Machinery/Equipment",1920000,2380000,2860000,
+      { customActivity:true, constitution:"Partnership", address:"Basti Nau, Jalandhar, Punjab" }],
+    ["Moga Tractor & Farm Machinery Workshop","Services","Tractor & Farm Machinery Repair","repairServices",700000,500000,200000,"New Business",790000,980000,1180000,
+      { customActivity:true, address:"GT Road, Moga, Punjab" }],
+    ["Hisar Kachi Ghani Mustard Oil Mill","Manufacturing","Mustard Oil (Kachi Ghani) Expeller","foodProcessing",1200000,800000,400000,"New Business",2800000,3470000,4170000,
+      { customActivity:true, address:"Barwala Road, Hisar, Haryana" }],
+    ["Panipat Durrie & Home Furnishing Unit","Manufacturing","Durries","textileGarments",900000,600000,300000,"Machinery/Equipment",1920000,2380000,2860000,
+      { address:"Sanoli Road, Panipat, Haryana" }],
+    ["Dilli Cloud Kitchen & Tiffin Service","Services","Cloud Kitchen & Tiffin Service","foodServices",500000,300000,200000,"New Business",700000,870000,1040000,
+      { customActivity:true, address:"Laxmi Nagar, East Delhi, NCT of Delhi" }],
+    ["Chandigarh Digital Printing & Flex Studio","Manufacturing","Printing / Labels","constructionProducts",1000000,700000,300000,"Machinery/Equipment",1880000,2330000,2800000,
+      { address:"Industrial Area Phase 1, Chandigarh (UT)" }],
+    ["Bikaneri Bhujia & Namkeen Udyog","Manufacturing","Namkeen","bakeryFood",900000,600000,300000,"New Business",1650000,2050000,2460000,
+      { address:"Karni Industrial Area, Bikaner, Rajasthan" }],
+    ["Gujarati Khakhra & Thepla Mahila SHG","Manufacturing","Khakhra & Thepla Manufacturing","bakeryFood",350000,200000,150000,"New Business",600000,740000,890000,
+      { customActivity:true, constitution:"SHG/JLG", address:"Vatva, Ahmedabad, Gujarat" }],
+    ["Kolhapuri Chappal Making & Sale","Manufacturing","Leather Footwear (Chappal) Making & Sale","textileGarments",500000,300000,200000,"New Business",1020000,1260000,1520000,
+      { customActivity:true, address:"Shivaji Peth, Kolhapur, Maharashtra" }],
+    ["Nashik Grape Juice & Raisin Unit","Manufacturing","Grape Juice & Raisin Processing","foodProcessing",1100000,700000,400000,"New Business",2510000,3110000,3740000,
+      { customActivity:true, constitution:"Partnership", address:"Pimpalgaon Baswant, Nashik, Maharashtra" }],
+    ["Alappuzha Coir Mat & Products SHG","Manufacturing","Coir Mat & Coir Products","textileGarments",400000,250000,150000,"New Business",830000,1030000,1240000,
+      { customActivity:true, constitution:"SHG/JLG", address:"Cherthala, Alappuzha, Kerala" }],
+    ["Channapatna Wooden Toys Workshop","Manufacturing","Wooden Toys Manufacturing","furnitureWood",450000,300000,150000,"New Business",960000,1190000,1430000,
+      { customActivity:true, address:"Channapatna, Ramanagara, Karnataka" }],
+    ["Pochampally Ikat Handloom Showroom","Manufacturing","Handloom","textileGarments",600000,350000,250000,"Expansion",1200000,1490000,1790000,
+      { address:"Pochampally, Yadadri Bhuvanagiri, Telangana", existing:"Existing", experience:"7 years", actuals:{ sales:940000, costOfSales:564000, operatingExpenses:254000, depreciation:29000, interestPaid:19000, netProfit:70000, netFixedAssets:193000, inventory:46000, receivables:77000, cashBank:19000, otherCurrentAssets:9000, netWorth:124000, termLoanOS:105000, wcBorrowingOS:75000, tradeCreditors:31000, otherCurrentLiab:9000 } }],
+    ["Guntur Red Chilli Powder & Masala Unit","Manufacturing","Spice Grinding","foodProcessing",800000,500000,300000,"Expansion",1810000,2240000,2700000,
+      { address:"Mirchi Yard Road, Guntur, Andhra Pradesh", existing:"Existing", experience:"7 years", actuals:{ sales:1410000, costOfSales:917000, operatingExpenses:324000, depreciation:41000, interestPaid:25000, netProfit:98000, netFixedAssets:275000, inventory:75000, receivables:77000, cashBank:28000, otherCurrentAssets:14000, netWorth:165000, termLoanOS:150000, wcBorrowingOS:90000, tradeCreditors:50000, otherCurrentLiab:14000 } }],
+    ["Tuticorin Palm Jaggery & Coconut Oil Unit","Manufacturing","Palm Jaggery (Karupatti) & Coconut Oil","foodProcessing",650000,400000,250000,"New Business",1460000,1810000,2180000,
+      { customActivity:true, address:"Sathankulam, Thoothukudi, Tamil Nadu" }],
+    ["Lucknow E-Rickshaw Passenger Service","Services","E-Rickshaw Passenger Service","transport",400000,350000,50000,"Vehicle",980000,1220000,1460000,
+      { customActivity:true, address:"Aminabad, Lucknow, Uttar Pradesh" }],
+    ["Bankura Terracotta Craft Unit","Manufacturing","Terracotta Pottery","constructionProducts",450000,300000,150000,"New Business",830000,1030000,1240000,
+      { customActivity:true, address:"Panchmura, Bankura, West Bengal" }],
+    ["Dibrugarh Assam Tea Packing & Branding","Manufacturing","Assam Tea Packing & Branding","foodProcessing",800000,500000,300000,"New Business",1810000,2240000,2700000,
+      { customActivity:true, address:"Chabua, Dibrugarh, Assam" }],
+    ["Ziro Valley Orange Squash & Jam SHG","Manufacturing","Orange Squash & Jam Making","foodProcessing",600000,350000,250000,"New Business",1310000,1620000,1950000,
+      { customActivity:true, constitution:"SHG/JLG", address:"Hapoli, Lower Subansiri, Arunachal Pradesh" }],
+    ["Unakoti Pineapple Juice & Jam Unit","Manufacturing","Pineapple Juice & Jam Processing","foodProcessing",700000,450000,250000,"New Business",1610000,2000000,2400000,
+      { customActivity:true, address:"Kumarghat, Unakoti, Tripura" }],
+    ["Mangan Large Cardamom Processing SHG","Manufacturing","Large Cardamom Curing & Packing","foodProcessing",550000,350000,200000,"New Business",1260000,1560000,1880000,
+      { customActivity:true, constitution:"SHG/JLG", address:"Mangan, North Sikkim, Sikkim" }],
+    ["Chanderi Silk-Cotton Saree Weavers","Manufacturing","Chanderi Saree Weaving","textileGarments",650000,400000,250000,"New Business",1330000,1650000,1980000,
+      { customActivity:true, address:"Chanderi, Ashoknagar, Madhya Pradesh" }],
+    ["Kondagaon Dhokra Metal Craft SHG","Manufacturing","Dhokra Metal Craft","engineeringFab",450000,300000,150000,"New Business",1050000,1300000,1560000,
+      { customActivity:true, constitution:"SHG/JLG", address:"Kondagaon, Bastar, Chhattisgarh" }],
+    ["Ranchi Lac Bangle Making Unit","Manufacturing","Lac Bangle Making","bakeryFood",400000,250000,150000,"New Business",710000,880000,1060000,
+      { customActivity:true, address:"Namkum, Ranchi, Jharkhand" }],
+    ["Moradabad Brass Handicraft Works","Manufacturing","Brass Handicrafts","engineeringFab",1000000,700000,300000,"Machinery/Equipment",2400000,2980000,3580000,
+      { constitution:"Partnership", address:"Peetal Nagri, Moradabad, Uttar Pradesh" }],
+    ["Kullu Woollen Shawl & Cap Weavers","Manufacturing","Woollen Shawl & Cap Weaving","textileGarments",500000,300000,200000,"New Business",1020000,1260000,1520000,
+      { customActivity:true, address:"Bhuntar, Kullu, Himachal Pradesh" }]
   ];
   return defs.map(d=>{
     const p = blankProject();
@@ -1315,6 +1466,272 @@ function buildSampleProjects(){
     p.application = { bankName:"", place:"", date:new Date().toISOString().slice(0,10) };
     return p;
   });
+}
+
+/* ====================== VIDEO GUIDE — scenes (English · हिन्दी · ਪੰਜਾਬੀ) ======================
+   Each scene: t=title[en,hi,pa]; scr=mock-screen heading; rows=animated example fields
+   (c: fill = amber "you fill", def = blue "default", auto = green "calculated");
+   n=narration sentences per language; f=what-to-fill tips per language. Example values are illustrative. */
+const VG_SCENES = [
+{ t:["Welcome – what this app does","स्वागत – यह ऐप क्या करता है","ਜੀ ਆਇਆਂ ਨੂੰ – ਇਹ ਐਪ ਕੀ ਕਰਦੀ ਹੈ"],
+  scr:["Colour key","रंग पहचान","ਰੰਗਾਂ ਦੀ ਪਛਾਣ"],
+  rows:[{l:["You fill this","आपको भरना है","ਇਹ ਤੁਸੀਂ ਭਰਨਾ ਹੈ"],v:["Amber box","पीला बॉक्स","ਪੀਲਾ ਡੱਬਾ"],c:"fill"},
+        {l:["Default – change if needed","डिफ़ॉल्ट – ज़रूरत हो तो बदलें","ਮੁੱਢਲਾ – ਲੋੜ ਹੋਵੇ ਤਾਂ ਬਦਲੋ"],v:["Blue box","नीला बॉक्स","ਨੀਲਾ ਡੱਬਾ"],c:"def"},
+        {l:["Calculated by the app","ऐप स्वयं गणना करता है","ਐਪ ਆਪਣੇ ਆਪ ਗਿਣਦੀ ਹੈ"],v:["Plain table","सादी तालिका","ਸਾਦੀ ਸਾਰਣੀ"],c:"auto"}],
+  n:[["Welcome to the MSME Project Report Generator.","You fill only four things: borrower details, business activity, loan requirement and sales.","The app calculates everything else and prepares a bank-ready project report, even without internet.","Amber boxes are for you to fill, blue boxes are default assumptions, and plain tables are calculated automatically."],
+     ["एमएसएमई परियोजना रिपोर्ट जनरेटर में आपका स्वागत है।","आपको केवल चार चीज़ें भरनी हैं: उधारकर्ता का विवरण, व्यवसाय गतिविधि, ऋण की आवश्यकता और बिक्री।","बाकी सब कुछ ऐप स्वयं गणना करता है और बिना इंटरनेट के भी बैंक के लिए तैयार परियोजना रिपोर्ट बनाता है।","पीले बॉक्स आपको भरने हैं, नीले बॉक्स डिफ़ॉल्ट मान्यताएँ हैं, और सादी तालिकाएँ अपने आप गणना होती हैं।"],
+     ["ਐਮਐਸਐਮਈ ਪ੍ਰੋਜੈਕਟ ਰਿਪੋਰਟ ਜਨਰੇਟਰ ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ।","ਤੁਸੀਂ ਸਿਰਫ਼ ਚਾਰ ਚੀਜ਼ਾਂ ਭਰਨੀਆਂ ਹਨ: ਕਰਜ਼ਾ ਲੈਣ ਵਾਲੇ ਦਾ ਵੇਰਵਾ, ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ, ਕਰਜ਼ੇ ਦੀ ਲੋੜ ਅਤੇ ਵਿਕਰੀ।","ਬਾਕੀ ਸਭ ਕੁਝ ਐਪ ਆਪਣੇ ਆਪ ਗਿਣਦੀ ਹੈ ਅਤੇ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ ਬੈਂਕ ਲਈ ਤਿਆਰ ਰਿਪੋਰਟ ਬਣਾਉਂਦੀ ਹੈ।","ਪੀਲੇ ਡੱਬੇ ਤੁਸੀਂ ਭਰਨੇ ਹਨ, ਨੀਲੇ ਡੱਬੇ ਮੁੱਢਲੀਆਂ ਮੰਨੀਆਂ ਕੀਮਤਾਂ ਹਨ, ਅਤੇ ਸਾਦੀਆਂ ਸਾਰਣੀਆਂ ਆਪਣੇ ਆਪ ਬਣਦੀਆਂ ਹਨ।"]],
+  f:[["Keep ready: name as per ID proof (Aadhaar / Voter ID)","Mobile number and full address with state and PIN","A rough idea of monthly sales","Loan amount needed and what it is for","Existing unit: last year’s balance sheet or ITR"],
+     ["तैयार रखें: पहचान पत्र (आधार / वोटर आईडी) के अनुसार नाम","मोबाइल नंबर तथा राज्य व पिन सहित पूरा पता","मासिक बिक्री का मोटा अनुमान","आवश्यक ऋण राशि और उसका उद्देश्य","चालू इकाई हेतु: पिछले वर्ष का तुलन पत्र या आईटीआर"],
+     ["ਤਿਆਰ ਰੱਖੋ: ਪਛਾਣ ਪੱਤਰ (ਆਧਾਰ / ਵੋਟਰ ਆਈਡੀ) ਅਨੁਸਾਰ ਨਾਂ","ਮੋਬਾਈਲ ਨੰਬਰ ਅਤੇ ਰਾਜ ਤੇ ਪਿੰਨ ਸਮੇਤ ਪੂਰਾ ਪਤਾ","ਮਹੀਨਾਵਾਰ ਵਿਕਰੀ ਦਾ ਮੋਟਾ ਅੰਦਾਜ਼ਾ","ਲੋੜੀਂਦੀ ਕਰਜ਼ਾ ਰਕਮ ਅਤੇ ਉਸ ਦਾ ਮਕਸਦ","ਚਾਲੂ ਇਕਾਈ ਲਈ: ਪਿਛਲੇ ਸਾਲ ਦੀ ਬੈਲੇਂਸ ਸ਼ੀਟ ਜਾਂ ਆਈਟੀਆਰ"]] },
+
+{ t:["Start with a sample project","पहले एक नमूना परियोजना देखें","ਪਹਿਲਾਂ ਇੱਕ ਨਮੂਨਾ ਪ੍ਰੋਜੈਕਟ ਵੇਖੋ"],
+  scr:["Dashboard","डैशबोर्ड","ਡੈਸ਼ਬੋਰਡ"],
+  rows:[{l:["Button","बटन","ਬਟਨ"],v:["Load Sample Projects","नमूना परियोजनाएँ लोड करें","ਨਮੂਨਾ ਪ੍ਰੋਜੈਕਟ ਲੋਡ ਕਰੋ"],c:"fill"},
+        {l:["Open one near your activity","अपनी गतिविधि के निकट वाली खोलें","ਆਪਣੇ ਕੰਮ ਦੇ ਨੇੜੇ ਵਾਲਾ ਖੋਲ੍ਹੋ"],v:["Ladakh Seabuckthorn Products","Ladakh Seabuckthorn Products","Ladakh Seabuckthorn Products"],c:"def"},
+        {l:["Change names and figures","नाम व आँकड़े बदलें","ਨਾਂ ਅਤੇ ਅੰਕੜੇ ਬਦਲੋ"],v:["Report updates instantly","रिपोर्ट तुरंत बदलती है","ਰਿਪੋਰਟ ਤੁਰੰਤ ਬਦਲਦੀ ਹੈ"],c:"auto"}],
+  n:[["On the dashboard, tap Load Sample Projects to get ready-made examples from many states.","Open the one closest to your activity, for example a boutique, pickle and jam, juice and squash, or Seabuckthorn products.","Change the names and figures to your own, and the whole report updates by itself.","Remove the demo projects any time with one tap; your own projects are not touched."],
+     ["डैशबोर्ड पर नमूना परियोजनाएँ लोड करें दबाएँ, इससे कई राज्यों के तैयार उदाहरण मिल जाएँगे।","अपनी गतिविधि के सबसे निकट वाला खोलें, जैसे बुटीक, अचार और जैम, जूस और स्क्वैश, या सी-बकथॉर्न उत्पाद।","नाम और आँकड़े अपने अनुसार बदलें, पूरी रिपोर्ट अपने आप बदल जाएगी।","डेमो परियोजनाएँ एक टैप में कभी भी हटाई जा सकती हैं; आपकी अपनी परियोजनाएँ प्रभावित नहीं होतीं।"],
+     ["ਡੈਸ਼ਬੋਰਡ ’ਤੇ ਨਮੂਨਾ ਪ੍ਰੋਜੈਕਟ ਲੋਡ ਕਰੋ ਦਬਾਓ, ਇਸ ਨਾਲ ਕਈ ਰਾਜਾਂ ਦੀਆਂ ਤਿਆਰ ਉਦਾਹਰਣਾਂ ਮਿਲ ਜਾਣਗੀਆਂ।","ਆਪਣੇ ਕੰਮ ਦੇ ਸਭ ਤੋਂ ਨੇੜੇ ਵਾਲਾ ਖੋਲ੍ਹੋ, ਜਿਵੇਂ ਬੁਟੀਕ, ਅਚਾਰ ਤੇ ਜੈਮ, ਜੂਸ ਤੇ ਸਕੁਐਸ਼, ਜਾਂ ਸੀ-ਬਕਥੌਰਨ ਉਤਪਾਦ।","ਨਾਂ ਅਤੇ ਅੰਕੜੇ ਆਪਣੇ ਮੁਤਾਬਕ ਬਦਲੋ, ਸਾਰੀ ਰਿਪੋਰਟ ਆਪਣੇ ਆਪ ਬਦਲ ਜਾਵੇਗੀ।","ਡੈਮੋ ਪ੍ਰੋਜੈਕਟ ਇੱਕ ਟੈਪ ਨਾਲ ਕਦੇ ਵੀ ਹਟਾਏ ਜਾ ਸਕਦੇ ਹਨ; ਤੁਹਾਡੇ ਆਪਣੇ ਪ੍ਰੋਜੈਕਟ ਨਹੀਂ ਛੇੜੇ ਜਾਂਦੇ।"]],
+  f:[["Open a sample close to your trade instead of starting blank","Samples are labelled DEMO DATA – never submit them to a bank","Use “Remove Demo Projects” when you are done exploring","Start your own with “+ New Project”"],
+     ["खाली से शुरू करने के बजाय अपने व्यवसाय के निकट का नमूना खोलें","नमूनों पर DEMO DATA लिखा होता है – इन्हें बैंक को कभी न दें","देखना पूरा होने पर “नमूना परियोजनाएँ हटाएँ” दबाएँ","अपनी परियोजना “+ नई परियोजना” से शुरू करें"],
+     ["ਖ਼ਾਲੀ ਤੋਂ ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਬਜਾਏ ਆਪਣੇ ਕੰਮ ਦੇ ਨੇੜੇ ਦਾ ਨਮੂਨਾ ਖੋਲ੍ਹੋ","ਨਮੂਨਿਆਂ ’ਤੇ DEMO DATA ਲਿਖਿਆ ਹੁੰਦਾ ਹੈ – ਇਹ ਬੈਂਕ ਨੂੰ ਕਦੇ ਨਾ ਦਿਓ","ਵੇਖਣਾ ਪੂਰਾ ਹੋਣ ’ਤੇ “ਨਮੂਨਾ ਪ੍ਰੋਜੈਕਟ ਹਟਾਓ” ਦਬਾਓ","ਆਪਣਾ ਪ੍ਰੋਜੈਕਟ “+ ਨਵਾਂ ਪ੍ਰੋਜੈਕਟ” ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ"]] },
+
+{ t:["Step 1 – Borrower details","चरण 1 – उधारकर्ता विवरण","ਪੜਾਅ 1 – ਕਰਜ਼ਾ ਲੈਣ ਵਾਲੇ ਦਾ ਵੇਰਵਾ"],
+  scr:["Step 1 of 5","चरण 1 / 5","ਪੜਾਅ 1 / 5"],
+  rows:[{l:["Borrower name","उधारकर्ता का नाम","ਕਰਜ਼ਾ ਲੈਣ ਵਾਲੇ ਦਾ ਨਾਂ"],v:"Sunita Devi",c:"fill"},
+        {l:["Business name","व्यवसाय का नाम","ਕਾਰੋਬਾਰ ਦਾ ਨਾਂ"],v:"Sunita Pickle & Jam Udyog",c:"fill"},
+        {l:["Constitution","संगठन का प्रकार","ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ"],v:"SHG/JLG",c:"fill"},
+        {l:["Mobile","मोबाइल","ਮੋਬਾਈਲ"],v:"98XXXXXX21",c:"fill"},
+        {l:["Address","पता","ਪਤਾ"],v:["Village, Block, District, State – PIN","गाँव, ब्लॉक, जिला, राज्य – पिन","ਪਿੰਡ, ਬਲਾਕ, ਜ਼ਿਲ੍ਹਾ, ਰਾਜ – ਪਿੰਨ"],c:"fill"},
+        {l:["Status · Experience","स्थिति · अनुभव","ਸਥਿਤੀ · ਤਜਰਬਾ"],v:["New · 3 years","नया · 3 वर्ष","ਨਵਾਂ · 3 ਸਾਲ"],c:"fill"}],
+  n:[["In step one, type the borrower’s name exactly as on the Aadhaar or Voter ID.","Write the business name, choose the constitution, and enter a mobile number the bank can call.","In the address, give village, block, district, state and PIN code, because the state appears in the report.","Choose New or Existing, and write the experience in years. Udyam, GST and bank are optional."],
+     ["पहले चरण में उधारकर्ता का नाम ठीक वैसा लिखें जैसा आधार या वोटर आईडी में है।","व्यवसाय का नाम लिखें, संगठन का प्रकार चुनें और ऐसा मोबाइल नंबर दें जिस पर बैंक संपर्क कर सके।","पते में गाँव, ब्लॉक, जिला, राज्य और पिन कोड दें, क्योंकि राज्य रिपोर्ट में दिखाई देता है।","नया या चालू चुनें और अनुभव वर्षों में लिखें। उद्यम, जीएसटी और बैंक भरना वैकल्पिक है।"],
+     ["ਪਹਿਲੇ ਪੜਾਅ ਵਿੱਚ ਕਰਜ਼ਾ ਲੈਣ ਵਾਲੇ ਦਾ ਨਾਂ ਬਿਲਕੁਲ ਉਸੇ ਤਰ੍ਹਾਂ ਲਿਖੋ ਜਿਵੇਂ ਆਧਾਰ ਜਾਂ ਵੋਟਰ ਆਈਡੀ ਵਿੱਚ ਹੈ।","ਕਾਰੋਬਾਰ ਦਾ ਨਾਂ ਲਿਖੋ, ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ ਚੁਣੋ ਅਤੇ ਅਜਿਹਾ ਮੋਬਾਈਲ ਨੰਬਰ ਦਿਓ ਜਿਸ ’ਤੇ ਬੈਂਕ ਸੰਪਰਕ ਕਰ ਸਕੇ।","ਪਤੇ ਵਿੱਚ ਪਿੰਡ, ਬਲਾਕ, ਜ਼ਿਲ੍ਹਾ, ਰਾਜ ਅਤੇ ਪਿੰਨ ਕੋਡ ਦਿਓ, ਕਿਉਂਕਿ ਰਾਜ ਰਿਪੋਰਟ ਵਿੱਚ ਦਿਸਦਾ ਹੈ।","ਨਵਾਂ ਜਾਂ ਚਾਲੂ ਚੁਣੋ ਅਤੇ ਤਜਰਬਾ ਸਾਲਾਂ ਵਿੱਚ ਲਿਖੋ। ਉਦਯਮ, ਜੀਐਸਟੀ ਅਤੇ ਬੈਂਕ ਭਰਨਾ ਜ਼ਰੂਰੀ ਨਹੀਂ।"]],
+  f:[["Name: exactly as per Aadhaar / Voter ID","Constitution: Proprietorship for one person; SHG/JLG for a group; Partnership for partners","Address: Village, Block, District, State, PIN","Experience: “3 years”, or “New” plus any training or SHG experience","Udyam / GSTIN / Bank: optional – leave blank if not available"],
+     ["नाम: आधार / वोटर आईडी के अनुसार ठीक वैसा ही","संगठन: एक व्यक्ति हेतु Proprietorship; समूह हेतु SHG/JLG; साझेदारों हेतु Partnership","पता: गाँव, ब्लॉक, जिला, राज्य, पिन","अनुभव: “3 वर्ष”, या “नया” तथा कोई प्रशिक्षण/SHG अनुभव","उद्यम / जीएसटी / बैंक: वैकल्पिक – न हो तो खाली छोड़ें"],
+     ["ਨਾਂ: ਆਧਾਰ / ਵੋਟਰ ਆਈਡੀ ਮੁਤਾਬਕ ਬਿਲਕੁਲ ਉਸੇ ਤਰ੍ਹਾਂ","ਕਿਸਮ: ਇੱਕ ਵਿਅਕਤੀ ਲਈ Proprietorship; ਸਮੂਹ ਲਈ SHG/JLG; ਸਾਂਝੇਦਾਰਾਂ ਲਈ Partnership","ਪਤਾ: ਪਿੰਡ, ਬਲਾਕ, ਜ਼ਿਲ੍ਹਾ, ਰਾਜ, ਪਿੰਨ","ਤਜਰਬਾ: “3 ਸਾਲ”, ਜਾਂ “ਨਵਾਂ” ਅਤੇ ਕੋਈ ਸਿਖਲਾਈ/SHG ਤਜਰਬਾ","ਉਦਯਮ / ਜੀਐਸਟੀ / ਬੈਂਕ: ਜ਼ਰੂਰੀ ਨਹੀਂ – ਨਾ ਹੋਵੇ ਤਾਂ ਖ਼ਾਲੀ ਛੱਡੋ"]] },
+
+{ t:["Existing unit – last year’s figures","चालू इकाई – पिछले वर्ष के आँकड़े","ਚਾਲੂ ਇਕਾਈ – ਪਿਛਲੇ ਸਾਲ ਦੇ ਅੰਕੜੇ"],
+  scr:["Step 1 – Existing unit","चरण 1 – चालू इकाई","ਪੜਾਅ 1 – ਚਾਲੂ ਇਕਾਈ"],
+  rows:[{l:["Status","स्थिति","ਸਥਿਤੀ"],v:["Existing","चालू (Existing)","ਚਾਲੂ (Existing)"],c:"fill"},
+        {l:["Sales (last year)","बिक्री (पिछला वर्ष)","ਵਿਕਰੀ (ਪਿਛਲਾ ਸਾਲ)"],v:"₹14,00,000",c:"fill"},
+        {l:["Cost of sales","बिक्री लागत","ਵਿਕਰੀ ਦੀ ਲਾਗਤ"],v:"₹7,70,000",c:"fill"},
+        {l:["Operating expenses","परिचालन व्यय","ਚਾਲੂ ਖ਼ਰਚੇ"],v:"₹3,60,000",c:"fill"},
+        {l:["Net profit","शुद्ध लाभ","ਸ਼ੁੱਧ ਮੁਨਾਫ਼ਾ"],v:"₹1,70,000",c:"fill"},
+        {l:["Assets = Net worth + liabilities","संपत्ति = निवल मूल्य + देनदारियाँ","ਸੰਪਤੀ = ਨਿਵਲ ਮੁੱਲ + ਦੇਣਦਾਰੀਆਂ"],v:["Balance tallies ✓","तुलन पत्र मिल गया ✓","ਬੈਲੇਂਸ ਸ਼ੀਟ ਮਿਲ ਗਈ ✓"],c:"auto"}],
+  n:[["If the unit is already running, choose Existing and more boxes appear for last year’s figures.","Copy sales, cost of sales, expenses, depreciation, interest and net profit from the last profit and loss account or ITR.","Then enter the balance sheet items: fixed assets, stock, debtors, cash, net worth, loans and creditors.","The app checks that assets equal net worth plus liabilities, and tells you if there is a gap."],
+     ["यदि इकाई पहले से चल रही है तो चालू (Existing) चुनें, पिछले वर्ष के आँकड़ों के लिए और बॉक्स खुल जाएँगे।","बिक्री, बिक्री लागत, व्यय, मूल्यह्रास, ब्याज और शुद्ध लाभ पिछले लाभ-हानि खाते या आईटीआर से लिखें।","फिर तुलन पत्र की मदें भरें: स्थिर संपत्ति, स्टॉक, देनदार, नकद, निवल मूल्य, ऋण और लेनदार।","ऐप जाँचता है कि संपत्ति निवल मूल्य व देनदारियों के योग के बराबर है, और अंतर हो तो बता देता है।"],
+     ["ਜੇ ਇਕਾਈ ਪਹਿਲਾਂ ਤੋਂ ਚੱਲ ਰਹੀ ਹੈ ਤਾਂ ਚਾਲੂ (Existing) ਚੁਣੋ, ਪਿਛਲੇ ਸਾਲ ਦੇ ਅੰਕੜਿਆਂ ਲਈ ਹੋਰ ਡੱਬੇ ਖੁੱਲ੍ਹ ਜਾਣਗੇ।","ਵਿਕਰੀ, ਵਿਕਰੀ ਦੀ ਲਾਗਤ, ਖ਼ਰਚੇ, ਘਿਸਾਈ, ਵਿਆਜ ਅਤੇ ਸ਼ੁੱਧ ਮੁਨਾਫ਼ਾ ਪਿਛਲੇ ਨਫ਼ਾ-ਨੁਕਸਾਨ ਖਾਤੇ ਜਾਂ ਆਈਟੀਆਰ ਤੋਂ ਲਿਖੋ।","ਫਿਰ ਬੈਲੇਂਸ ਸ਼ੀਟ ਦੀਆਂ ਮੱਦਾਂ ਭਰੋ: ਸਥਿਰ ਸੰਪਤੀ, ਸਟਾਕ, ਦੇਣਦਾਰ, ਨਕਦ, ਨਿਵਲ ਮੁੱਲ, ਕਰਜ਼ੇ ਅਤੇ ਲੈਣਦਾਰ।","ਐਪ ਜਾਂਚਦੀ ਹੈ ਕਿ ਸੰਪਤੀ ਨਿਵਲ ਮੁੱਲ ਤੇ ਦੇਣਦਾਰੀਆਂ ਦੇ ਜੋੜ ਦੇ ਬਰਾਬਰ ਹੈ, ਅਤੇ ਫ਼ਰਕ ਹੋਵੇ ਤਾਂ ਦੱਸ ਦਿੰਦੀ ਹੈ।"]],
+  f:[["Use the last 12 months’ totals from ITR / GST returns / books; round to the nearest thousand","Cost of sales: raw material + packing + direct wages (manufacturing) or purchases adjusted for stock (trading)","Net profit should be close to Sales − Costs − Expenses − Depreciation − Interest","Net worth = opening capital + profit − drawings","Enter 0 where you have no loan, no creditors, etc."],
+     ["आईटीआर / जीएसटी रिटर्न / बहीखाते से पिछले 12 माह के योग लें; निकटतम हज़ार तक पूर्णांकित करें","बिक्री लागत: कच्चा माल + पैकिंग + प्रत्यक्ष मज़दूरी (निर्माण) या स्टॉक समायोजित खरीद (व्यापार)","शुद्ध लाभ ≈ बिक्री − लागत − व्यय − मूल्यह्रास − ब्याज होना चाहिए","निवल मूल्य = प्रारंभिक पूंजी + लाभ − आहरण","जहाँ ऋण/लेनदार आदि नहीं हैं वहाँ 0 भरें"],
+     ["ਆਈਟੀਆਰ / ਜੀਐਸਟੀ ਰਿਟਰਨ / ਬਹੀ-ਖਾਤੇ ਤੋਂ ਪਿਛਲੇ 12 ਮਹੀਨਿਆਂ ਦੇ ਜੋੜ ਲਓ; ਨੇੜਲੇ ਹਜ਼ਾਰ ਤੱਕ ਗੋਲ ਕਰੋ","ਵਿਕਰੀ ਲਾਗਤ: ਕੱਚਾ ਮਾਲ + ਪੈਕਿੰਗ + ਸਿੱਧੀ ਮਜ਼ਦੂਰੀ (ਨਿਰਮਾਣ) ਜਾਂ ਸਟਾਕ ਮੁਤਾਬਕ ਖ਼ਰੀਦ (ਵਪਾਰ)","ਸ਼ੁੱਧ ਮੁਨਾਫ਼ਾ ≈ ਵਿਕਰੀ − ਲਾਗਤ − ਖ਼ਰਚੇ − ਘਿਸਾਈ − ਵਿਆਜ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ","ਨਿਵਲ ਮੁੱਲ = ਸ਼ੁਰੂਆਤੀ ਪੂੰਜੀ + ਮੁਨਾਫ਼ਾ − ਨਿਕਾਸੀ","ਜਿੱਥੇ ਕਰਜ਼ਾ/ਲੈਣਦਾਰ ਆਦਿ ਨਹੀਂ ਹਨ ਉੱਥੇ 0 ਭਰੋ"]] },
+
+{ t:["Step 2 – Business activity","चरण 2 – व्यवसाय गतिविधि","ਪੜਾਅ 2 – ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ"],
+  scr:["Step 2 of 5","चरण 2 / 5","ਪੜਾਅ 2 / 5"],
+  rows:[{l:["Category","श्रेणी","ਸ਼੍ਰੇਣੀ"],v:["Manufacturing","विनिर्माण","ਨਿਰਮਾਣ"],c:"fill"},
+        {l:["Search","खोजें","ਖੋਜੋ"],v:"pickle",c:"fill"},
+        {l:["Select","चुनें","ਚੁਣੋ"],v:"Pickle",c:"fill"},
+        {l:["Not listed? Type your own","सूची में नहीं? अपना लिखें","ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ? ਆਪਣਾ ਲਿਖੋ"],v:"Pickle & Jam Manufacturing",c:"fill"},
+        {l:["Nearest model","निकटतम मॉडल","ਨੇੜਲਾ ਮਾਡਲ"],v:["Bakery / Snacks","बेकरी / नमकीन","ਬੇਕਰੀ / ਨਮਕੀਨ"],c:"fill"}],
+  n:[["In step two, choose Trading, Manufacturing or Services, then search and tap your activity.","If your activity is not in the list, tick Not listed, type its name in your own words, and pick the nearest model.","The model decides the default cost percentages, stock days and depreciation, so choose the closest one."],
+     ["दूसरे चरण में व्यापार, विनिर्माण या सेवा चुनें, फिर खोजकर अपनी गतिविधि पर टैप करें।","यदि आपकी गतिविधि सूची में नहीं है तो सूची में नहीं है पर टिक करें, अपने शब्दों में नाम लिखें और निकटतम मॉडल चुनें।","मॉडल से ही डिफ़ॉल्ट लागत प्रतिशत, स्टॉक दिवस और मूल्यह्रास तय होते हैं, इसलिए सबसे निकट वाला चुनें।"],
+     ["ਦੂਜੇ ਪੜਾਅ ਵਿੱਚ ਵਪਾਰ, ਨਿਰਮਾਣ ਜਾਂ ਸੇਵਾ ਚੁਣੋ, ਫਿਰ ਖੋਜ ਕੇ ਆਪਣੇ ਕੰਮ ’ਤੇ ਟੈਪ ਕਰੋ।","ਜੇ ਤੁਹਾਡਾ ਕੰਮ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ ਤਾਂ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ ’ਤੇ ਟਿੱਕ ਲਾਓ, ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਨਾਂ ਲਿਖੋ ਅਤੇ ਨੇੜਲਾ ਮਾਡਲ ਚੁਣੋ।","ਮਾਡਲ ਤੋਂ ਹੀ ਮੁੱਢਲੇ ਲਾਗਤ ਪ੍ਰਤੀਸ਼ਤ, ਸਟਾਕ ਦਿਨ ਅਤੇ ਘਿਸਾਈ ਤੈਅ ਹੁੰਦੇ ਹਨ, ਇਸ ਲਈ ਸਭ ਤੋਂ ਨੇੜਲਾ ਚੁਣੋ।"]],
+  f:[["Food Processing: juice, squash, jam, spices, oil, mills, dry fruit","Bakery / Snacks: pickle, papad, namkeen, sweets, agarbatti","Textile / Garment: boutique, handloom, jute, coir","Furniture / Wood: toys, bamboo, sports goods","Engineering: metal craft, fabrication, welding","A mixed business (boutique with cloth sale) → pick the main income source"],
+     ["खाद्य प्रसंस्करण: जूस, स्क्वैश, जैम, मसाले, तेल, मिल, सूखे मेवे","बेकरी / नमकीन: अचार, पापड़, नमकीन, मिठाई, अगरबत्ती","वस्त्र निर्माण: बुटीक, हथकरघा, जूट, कॉयर","फर्नीचर / लकड़ी: खिलौने, बाँस, खेल-सामग्री","इंजीनियरिंग: धातु शिल्प, फैब्रिकेशन, वेल्डिंग","मिश्रित व्यवसाय (कपड़ा बिक्री सहित बुटीक) → मुख्य आय का स्रोत चुनें"],
+     ["ਫੂਡ ਪ੍ਰੋਸੈਸਿੰਗ: ਜੂਸ, ਸਕੁਐਸ਼, ਜੈਮ, ਮਸਾਲੇ, ਤੇਲ, ਮਿੱਲ, ਸੁੱਕੇ ਮੇਵੇ","ਬੇਕਰੀ / ਨਮਕੀਨ: ਅਚਾਰ, ਪਾਪੜ, ਨਮਕੀਨ, ਮਿਠਾਈ, ਅਗਰਬੱਤੀ","ਕੱਪੜਾ ਨਿਰਮਾਣ: ਬੁਟੀਕ, ਹੈਂਡਲੂਮ, ਜੂਟ, ਕੋਇਰ","ਫਰਨੀਚਰ / ਲੱਕੜ: ਖਿਡੌਣੇ, ਬਾਂਸ, ਖੇਡ ਸਮਾਨ","ਇੰਜੀਨੀਅਰਿੰਗ: ਧਾਤ ਦੀ ਕਾਰੀਗਰੀ, ਫੈਬਰੀਕੇਸ਼ਨ, ਵੈਲਡਿੰਗ","ਮਿਲਿਆ-ਜੁਲਿਆ ਕੰਮ (ਕੱਪੜੇ ਦੀ ਵਿਕਰੀ ਸਮੇਤ ਬੁਟੀਕ) → ਮੁੱਖ ਆਮਦਨ ਦਾ ਸਰੋਤ ਚੁਣੋ"]] },
+
+{ t:["Step 3 – Loan requirement","चरण 3 – ऋण की आवश्यकता","ਪੜਾਅ 3 – ਕਰਜ਼ੇ ਦੀ ਲੋੜ"],
+  scr:["Step 3 of 5","चरण 3 / 5","ਪੜਾਅ 3 / 5"],
+  rows:[{l:["Total loan required","कुल ऋण आवश्यक","ਕੁੱਲ ਕਰਜ਼ਾ ਲੋੜੀਂਦਾ"],v:"₹5,00,000",c:"fill"},
+        {l:["Purpose","उद्देश्य","ਮਕਸਦ"],v:"New Business",c:"fill"},
+        {l:["Term loan (machinery, set-up)","मीयादी ऋण (मशीनरी, स्थापना)","ਮਿਆਦੀ ਕਰਜ਼ਾ (ਮਸ਼ੀਨਰੀ, ਸ਼ੁਰੂਆਤ)"],v:"₹3,25,000",c:"fill"},
+        {l:["Working capital (stock, raw material)","कार्यशील पूंजी (स्टॉक, कच्चा माल)","ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ (ਸਟਾਕ, ਕੱਚਾ ਮਾਲ)"],v:"₹1,75,000",c:"fill"}],
+  n:[["In step three, enter the total loan you need and choose the purpose.","Then split it into a term loan for machinery and set-up, and working capital for stock and raw material.","The green suggestion box under the amount proposes a common split; tap Use this split to fill it, then adjust to your real needs.","Term loan plus working capital should equal the total. If you are unsure, leave the split blank and the app will estimate it."],
+     ["तीसरे चरण में आवश्यक कुल ऋण भरें और उद्देश्य चुनें।","फिर इसे मशीनरी व स्थापना हेतु मीयादी ऋण और स्टॉक व कच्चे माल हेतु कार्यशील पूंजी में बाँटें।","राशि के नीचे हरे रंग का सुझाव बॉक्स सामान्य विभाजन बताता है; यह विभाजन भरें दबाकर भरें, फिर अपनी वास्तविक ज़रूरत के अनुसार बदलें।","मीयादी ऋण और कार्यशील पूंजी का योग कुल ऋण के बराबर होना चाहिए। अनिश्चित हों तो विभाजन खाली छोड़ दें, ऐप अनुमान लगा लेगा।"],
+     ["ਤੀਜੇ ਪੜਾਅ ਵਿੱਚ ਲੋੜੀਂਦਾ ਕੁੱਲ ਕਰਜ਼ਾ ਭਰੋ ਅਤੇ ਮਕਸਦ ਚੁਣੋ।","ਫਿਰ ਇਸ ਨੂੰ ਮਸ਼ੀਨਰੀ ਤੇ ਸ਼ੁਰੂਆਤ ਲਈ ਮਿਆਦੀ ਕਰਜ਼ੇ ਅਤੇ ਸਟਾਕ ਤੇ ਕੱਚੇ ਮਾਲ ਲਈ ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਵਿੱਚ ਵੰਡੋ।","ਰਕਮ ਹੇਠਾਂ ਹਰੇ ਰੰਗ ਦਾ ਸੁਝਾਅ ਡੱਬਾ ਆਮ ਵੰਡ ਦੱਸਦਾ ਹੈ; ਇਹ ਵੰਡ ਭਰੋ ਦਬਾ ਕੇ ਭਰੋ, ਫਿਰ ਆਪਣੀ ਅਸਲ ਲੋੜ ਮੁਤਾਬਕ ਬਦਲੋ।","ਮਿਆਦੀ ਕਰਜ਼ਾ ਅਤੇ ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਦਾ ਜੋੜ ਕੁੱਲ ਕਰਜ਼ੇ ਦੇ ਬਰਾਬਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ। ਪੱਕਾ ਨਾ ਹੋਵੇ ਤਾਂ ਵੰਡ ਖ਼ਾਲੀ ਛੱਡੋ, ਐਪ ਅੰਦਾਜ਼ਾ ਲਾ ਲਵੇਗੀ।"]],
+  f:[["Manufacturing: about 65% term loan / 35% working capital","Trading: about 25% term loan / 75% working capital","Services: about 60% term loan / 40% working capital","Mudra bands: Shishu up to ₹50,000; Kishor ₹50,001–₹5 lakh; Tarun ₹5–₹10 lakh","Purpose: pick “Composite Loan” if you need both machinery and working capital"],
+     ["निर्माण: लगभग 65% मीयादी ऋण / 35% कार्यशील पूंजी","व्यापार: लगभग 25% मीयादी ऋण / 75% कार्यशील पूंजी","सेवा: लगभग 60% मीयादी ऋण / 40% कार्यशील पूंजी","मुद्रा श्रेणियाँ: शिशु ₹50,000 तक; किशोर ₹50,001–₹5 लाख; तरुण ₹5–₹10 लाख","उद्देश्य: मशीनरी व कार्यशील पूंजी दोनों चाहिए तो “Composite Loan” चुनें"],
+     ["ਨਿਰਮਾਣ: ਲਗਭਗ 65% ਮਿਆਦੀ ਕਰਜ਼ਾ / 35% ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ","ਵਪਾਰ: ਲਗਭਗ 25% ਮਿਆਦੀ ਕਰਜ਼ਾ / 75% ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ","ਸੇਵਾ: ਲਗਭਗ 60% ਮਿਆਦੀ ਕਰਜ਼ਾ / 40% ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ","ਮੁਦਰਾ ਸ਼੍ਰੇਣੀਆਂ: ਸ਼ਿਸ਼ੂ ₹50,000 ਤੱਕ; ਕਿਸ਼ੋਰ ₹50,001–₹5 ਲੱਖ; ਤਰੁਣ ₹5–₹10 ਲੱਖ","ਮਕਸਦ: ਮਸ਼ੀਨਰੀ ਤੇ ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਦੋਵੇਂ ਚਾਹੀਦੀਆਂ ਹੋਣ ਤਾਂ “Composite Loan” ਚੁਣੋ"]] },
+
+{ t:["Step 4 – Sales projection","चरण 4 – बिक्री अनुमान","ਪੜਾਅ 4 – ਵਿਕਰੀ ਦਾ ਅੰਦਾਜ਼ਾ"],
+  scr:["Step 4 of 5","चरण 4 / 5","ਪੜਾਅ 4 / 5"],
+  rows:[{l:["Year 1 sales","वर्ष 1 की बिक्री","ਸਾਲ 1 ਦੀ ਵਿਕਰੀ"],v:"₹8,80,000",c:"fill"},
+        {l:["Year 2 sales","वर्ष 2 की बिक्री","ਸਾਲ 2 ਦੀ ਵਿਕਰੀ"],v:"₹10,10,000",c:"fill"},
+        {l:["Year 3 sales","वर्ष 3 की बिक्री","ਸਾਲ 3 ਦੀ ਵਿਕਰੀ"],v:"₹11,60,000",c:"fill"},
+        {l:["Or: current sales + growth %","या: वर्तमान बिक्री + वृद्धि %","ਜਾਂ: ਮੌਜੂਦਾ ਵਿਕਰੀ + ਵਾਧਾ %"],v:"₹8,80,000 + 15%",c:"fill"}],
+  n:[["In step four, enter the sales you realistically expect in each of the next three years.","A simple way is a normal month’s sales multiplied by twelve. You may also enter current sales and a yearly growth percentage.","The suggestion box shows an indicative figure based on your working capital; tap Use this suggestion, then replace it with the borrower’s own estimate.","Be realistic: banks compare your sales with your capacity and past record."],
+     ["चौथे चरण में अगले तीन वर्षों में अपेक्षित यथार्थवादी बिक्री भरें।","सरल तरीका है: एक सामान्य माह की बिक्री को बारह से गुणा करें। आप वर्तमान बिक्री और वार्षिक वृद्धि प्रतिशत भी भर सकते हैं।","सुझाव बॉक्स आपकी कार्यशील पूंजी के आधार पर सांकेतिक आँकड़ा दिखाता है; यह सुझाव भरें दबाएँ, फिर उधारकर्ता का अपना अनुमान डालें।","यथार्थवादी रहें: बैंक आपकी बिक्री की तुलना आपकी क्षमता और पिछले रिकॉर्ड से करता है।"],
+     ["ਚੌਥੇ ਪੜਾਅ ਵਿੱਚ ਅਗਲੇ ਤਿੰਨ ਸਾਲਾਂ ਵਿੱਚ ਉਮੀਦ ਕੀਤੀ ਜਾਣ ਵਾਲੀ ਅਸਲੀ ਵਿਕਰੀ ਭਰੋ।","ਸੌਖਾ ਤਰੀਕਾ: ਇੱਕ ਆਮ ਮਹੀਨੇ ਦੀ ਵਿਕਰੀ ਨੂੰ ਬਾਰਾਂ ਨਾਲ ਗੁਣਾ ਕਰੋ। ਤੁਸੀਂ ਮੌਜੂਦਾ ਵਿਕਰੀ ਅਤੇ ਸਾਲਾਨਾ ਵਾਧਾ ਪ੍ਰਤੀਸ਼ਤ ਵੀ ਭਰ ਸਕਦੇ ਹੋ।","ਸੁਝਾਅ ਡੱਬਾ ਤੁਹਾਡੀ ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਦੇ ਆਧਾਰ ’ਤੇ ਇੱਕ ਅੰਦਾਜ਼ਨ ਅੰਕੜਾ ਦਿਖਾਉਂਦਾ ਹੈ; ਇਹ ਸੁਝਾਅ ਭਰੋ ਦਬਾਓ, ਫਿਰ ਕਰਜ਼ਾ ਲੈਣ ਵਾਲੇ ਦਾ ਆਪਣਾ ਅੰਦਾਜ਼ਾ ਪਾਓ।","ਅਸਲੀ ਰਹੋ: ਬੈਂਕ ਤੁਹਾਡੀ ਵਿਕਰੀ ਦੀ ਤੁਲਨਾ ਤੁਹਾਡੀ ਸਮਰੱਥਾ ਅਤੇ ਪਿਛਲੇ ਰਿਕਾਰਡ ਨਾਲ ਕਰਦਾ ਹੈ।"]],
+  f:[["Year 1 = normal month × 12 (average of a good and a slow month)","Yearly growth: 8–15% for a stable unit; up to 20–25% only for a new unit still ramping up","Do not inflate: sales must fit your machine capacity, shop size and market","Existing unit: Year 1 should be close to last year’s actual (app warns above a big jump)","A new unit usually starts at 50–70% of capacity"],
+     ["वर्ष 1 = सामान्य माह × 12 (अच्छे और कमज़ोर माह का औसत)","वार्षिक वृद्धि: स्थिर इकाई हेतु 8–15%; नई इकाई जो अभी बढ़ रही है उसके लिए ही 20–25% तक","बढ़ा-चढ़ाकर न लिखें: बिक्री आपकी मशीन क्षमता, दुकान के आकार और बाज़ार से मेल खानी चाहिए","चालू इकाई: वर्ष 1 पिछले वास्तविक के निकट हो (बड़ा उछाल होने पर ऐप चेतावनी देता है)","नई इकाई सामान्यतः क्षमता के 50–70% से शुरू होती है"],
+     ["ਸਾਲ 1 = ਆਮ ਮਹੀਨਾ × 12 (ਚੰਗੇ ਤੇ ਮੰਦੇ ਮਹੀਨੇ ਦੀ ਔਸਤ)","ਸਾਲਾਨਾ ਵਾਧਾ: ਸਥਿਰ ਇਕਾਈ ਲਈ 8–15%; ਨਵੀਂ ਇਕਾਈ ਜੋ ਅਜੇ ਵਧ ਰਹੀ ਹੈ ਉਸ ਲਈ ਹੀ 20–25% ਤੱਕ","ਵਧਾ-ਚੜ੍ਹਾ ਕੇ ਨਾ ਲਿਖੋ: ਵਿਕਰੀ ਤੁਹਾਡੀ ਮਸ਼ੀਨ ਸਮਰੱਥਾ, ਦੁਕਾਨ ਦੇ ਆਕਾਰ ਅਤੇ ਬਾਜ਼ਾਰ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਹੋਵੇ","ਚਾਲੂ ਇਕਾਈ: ਸਾਲ 1 ਪਿਛਲੇ ਅਸਲ ਅੰਕੜੇ ਦੇ ਨੇੜੇ ਹੋਵੇ (ਵੱਡੀ ਛਾਲ ਹੋਵੇ ਤਾਂ ਐਪ ਚੇਤਾਵਨੀ ਦਿੰਦੀ ਹੈ)","ਨਵੀਂ ਇਕਾਈ ਆਮ ਤੌਰ ’ਤੇ ਸਮਰੱਥਾ ਦੇ 50–70% ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ"]] },
+
+{ t:["Step 5 – Interest and repayment","चरण 5 – ब्याज और चुकौती","ਪੜਾਅ 5 – ਵਿਆਜ ਅਤੇ ਅਦਾਇਗੀ"],
+  scr:["Step 5 of 5","चरण 5 / 5","ਪੜਾਅ 5 / 5"],
+  rows:[{l:["Interest rate (% a year)","ब्याज दर (% वार्षिक)","ਵਿਆਜ ਦਰ (% ਸਾਲਾਨਾ)"],v:"10.5",c:"fill"},
+        {l:["Repayment period (years)","चुकौती अवधि (वर्ष)","ਅਦਾਇਗੀ ਮਿਆਦ (ਸਾਲ)"],v:"5",c:"fill"},
+        {l:["Moratorium (months)","अधिस्थगन (माह)","ਮੋਹਲਤ (ਮਹੀਨੇ)"],v:"6",c:"fill"},
+        {l:["Instalments","किस्तें","ਕਿਸ਼ਤਾਂ"],v:["Monthly","मासिक","ਮਹੀਨਾਵਾਰ"],c:"fill"},
+        {l:["Indicative EMI","सांकेतिक ईएमआई","ਅੰਦਾਜ਼ਨ ਕਿਸ਼ਤ"],v:["Calculated for you","आपके लिए गणना","ਤੁਹਾਡੇ ਲਈ ਗਿਣਤੀ"],c:"auto"}],
+  n:[["In the last step, enter the interest rate the bank is likely to charge, the repayment period in years, and the moratorium in months.","Choose monthly instalments for regular daily income, or quarterly for seasonal income.","The app shows an indicative EMI immediately so you can judge affordability."],
+     ["अंतिम चरण में बैंक द्वारा संभावित ब्याज दर, चुकौती अवधि वर्षों में और अधिस्थगन माहों में भरें।","नियमित रोज़ की आय हो तो मासिक किस्तें, और मौसमी आय हो तो तिमाही किस्तें चुनें।","ऐप तुरंत सांकेतिक ईएमआई दिखाता है ताकि आप वहन-क्षमता परख सकें।"],
+     ["ਆਖ਼ਰੀ ਪੜਾਅ ਵਿੱਚ ਬੈਂਕ ਵੱਲੋਂ ਸੰਭਾਵਿਤ ਵਿਆਜ ਦਰ, ਅਦਾਇਗੀ ਦੀ ਮਿਆਦ ਸਾਲਾਂ ਵਿੱਚ ਅਤੇ ਮੋਹਲਤ ਮਹੀਨਿਆਂ ਵਿੱਚ ਭਰੋ।","ਨਿਯਮਿਤ ਰੋਜ਼ ਦੀ ਆਮਦਨ ਹੋਵੇ ਤਾਂ ਮਹੀਨਾਵਾਰ ਕਿਸ਼ਤਾਂ, ਅਤੇ ਮੌਸਮੀ ਆਮਦਨ ਹੋਵੇ ਤਾਂ ਤਿਮਾਹੀ ਕਿਸ਼ਤਾਂ ਚੁਣੋ।","ਐਪ ਤੁਰੰਤ ਅੰਦਾਜ਼ਨ ਕਿਸ਼ਤ ਦਿਖਾਉਂਦੀ ਹੈ ਤਾਂ ਜੋ ਤੁਸੀਂ ਸਮਰੱਥਾ ਪਰਖ ਸਕੋ।"]],
+  f:[["Interest: usually about 9–12% for MSME / Mudra; SHG-linked loans are often cheaper – use your branch’s quote","Period: machinery 5–7 years; vehicle 3–5; shop or service set-up 3–5","Moratorium: 3–6 months for a new unit; 0–3 for a running unit; up to 6–12 for processing units","Monthly for shops and services; Quarterly for seasonal or agri-processing income"],
+     ["ब्याज: MSME / मुद्रा हेतु सामान्यतः लगभग 9–12%; SHG से जुड़े ऋण अक्सर सस्ते – शाखा की दर भरें","अवधि: मशीनरी 5–7 वर्ष; वाहन 3–5; दुकान या सेवा की स्थापना 3–5","अधिस्थगन: नई इकाई 3–6 माह; चालू इकाई 0–3; प्रसंस्करण इकाई 6–12 माह तक","दुकान व सेवाओं हेतु मासिक; मौसमी या कृषि-प्रसंस्करण आय हेतु तिमाही"],
+     ["ਵਿਆਜ: MSME / ਮੁਦਰਾ ਲਈ ਆਮ ਤੌਰ ’ਤੇ ਲਗਭਗ 9–12%; SHG ਨਾਲ ਜੁੜੇ ਕਰਜ਼ੇ ਅਕਸਰ ਸਸਤੇ – ਸ਼ਾਖਾ ਦੀ ਦਰ ਭਰੋ","ਮਿਆਦ: ਮਸ਼ੀਨਰੀ 5–7 ਸਾਲ; ਵਾਹਨ 3–5; ਦੁਕਾਨ ਜਾਂ ਸੇਵਾ ਦੀ ਸ਼ੁਰੂਆਤ 3–5","ਮੋਹਲਤ: ਨਵੀਂ ਇਕਾਈ 3–6 ਮਹੀਨੇ; ਚਾਲੂ ਇਕਾਈ 0–3; ਪ੍ਰੋਸੈਸਿੰਗ ਇਕਾਈ 6–12 ਮਹੀਨੇ ਤੱਕ","ਦੁਕਾਨਾਂ ਤੇ ਸੇਵਾਵਾਂ ਲਈ ਮਹੀਨਾਵਾਰ; ਮੌਸਮੀ ਜਾਂ ਖੇਤੀ-ਪ੍ਰੋਸੈਸਿੰਗ ਆਮਦਨ ਲਈ ਤਿਮਾਹੀ"]] },
+
+{ t:["Review the assumptions","मान्यताओं की समीक्षा","ਮੰਨੀਆਂ ਹੋਈਆਂ ਕੀਮਤਾਂ ਦੀ ਸਮੀਖਿਆ"],
+  scr:["Assumptions used","प्रयुक्त मान्यताएँ","ਵਰਤੀਆਂ ਮੰਨੀਆਂ ਕੀਮਤਾਂ"],
+  rows:[{l:["Cost of sales (% of sales)","बिक्री लागत (बिक्री का %)","ਵਿਕਰੀ ਲਾਗਤ (ਵਿਕਰੀ ਦਾ %)"],v:"55",c:"def"},
+        {l:["Employee cost (%)","कर्मचारी व्यय (%)","ਕਰਮਚਾਰੀ ਖ਼ਰਚਾ (%)"],v:"15",c:"def"},
+        {l:["Stock holding (days)","स्टॉक अवधि (दिन)","ਸਟਾਕ ਰੱਖਣ ਦੇ ਦਿਨ"],v:"15",c:"def"},
+        {l:["Depreciation (% a year)","मूल्यह्रास (% वार्षिक)","ਘਿਸਾਈ (% ਸਾਲਾਨਾ)"],v:"15",c:"def"},
+        {l:["Existing unit","चालू इकाई","ਚਾਲੂ ਇਕਾਈ"],v:["Use Actual Ratios","वास्तविक अनुपात लागू करें","ਅਸਲ ਅਨੁਪਾਤ ਵਰਤੋ"],c:"fill"}],
+  n:[["The blue assumptions are pre-filled for your activity model, so in most cases you can simply continue.","Change a value only when you have a reason, for example your own cost of raw material. A changed value is marked Modified.","For an existing unit, press Use Actual Ratios to copy last year’s real percentages and days into the assumptions."],
+     ["नीली मान्यताएँ आपकी गतिविधि के मॉडल के अनुसार पहले से भरी होती हैं, इसलिए अधिकतर मामलों में आप सीधे आगे बढ़ सकते हैं।","मान तभी बदलें जब कारण हो, जैसे आपके कच्चे माल की अपनी लागत। बदला हुआ मान Modified चिह्नित होता है।","चालू इकाई हेतु वास्तविक अनुपात लागू करें दबाएँ, इससे पिछले वर्ष के वास्तविक प्रतिशत व दिन मान्यताओं में आ जाते हैं।"],
+     ["ਨੀਲੀਆਂ ਮੰਨੀਆਂ ਕੀਮਤਾਂ ਤੁਹਾਡੇ ਕੰਮ ਦੇ ਮਾਡਲ ਮੁਤਾਬਕ ਪਹਿਲਾਂ ਤੋਂ ਭਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਜ਼ਿਆਦਾਤਰ ਮਾਮਲਿਆਂ ਵਿੱਚ ਤੁਸੀਂ ਸਿੱਧਾ ਅੱਗੇ ਵਧ ਸਕਦੇ ਹੋ।","ਕੀਮਤ ਤਾਂ ਹੀ ਬਦਲੋ ਜਦੋਂ ਕਾਰਨ ਹੋਵੇ, ਜਿਵੇਂ ਤੁਹਾਡੇ ਕੱਚੇ ਮਾਲ ਦੀ ਆਪਣੀ ਲਾਗਤ। ਬਦਲੀ ਹੋਈ ਕੀਮਤ Modified ਨਿਸ਼ਾਨ ਵਾਲੀ ਹੁੰਦੀ ਹੈ।","ਚਾਲੂ ਇਕਾਈ ਲਈ ਅਸਲ ਅਨੁਪਾਤ ਵਰਤੋ ਦਬਾਓ, ਇਸ ਨਾਲ ਪਿਛਲੇ ਸਾਲ ਦੇ ਅਸਲ ਪ੍ਰਤੀਸ਼ਤ ਤੇ ਦਿਨ ਮੰਨੀਆਂ ਕੀਮਤਾਂ ਵਿੱਚ ਆ ਜਾਂਦੇ ਹਨ।"]],
+  f:[["New unit: leave blue defaults unless you have real quotes or records","Existing unit: tap “Use Actual Ratios”, then check the flagged rows","“Reset to defaults” undoes all your changes","Never make costs look smaller just to improve the result – the bank will cross-check"],
+     ["नई इकाई: असली कोटेशन/रिकॉर्ड न हों तो नीले डिफ़ॉल्ट रहने दें","चालू इकाई: “वास्तविक अनुपात लागू करें” दबाएँ, फिर चिह्नित पंक्तियाँ जाँचें","“डिफ़ॉल्ट पर रीसेट” से सभी बदलाव वापस हो जाते हैं","परिणाम सुधारने के लिए लागत कम न दिखाएँ – बैंक मिलान करेगा"],
+     ["ਨਵੀਂ ਇਕਾਈ: ਅਸਲੀ ਕੋਟੇਸ਼ਨ/ਰਿਕਾਰਡ ਨਾ ਹੋਣ ਤਾਂ ਨੀਲੇ ਮੁੱਢਲੇ ਮੁੱਲ ਰਹਿਣ ਦਿਓ","ਚਾਲੂ ਇਕਾਈ: “ਅਸਲ ਅਨੁਪਾਤ ਵਰਤੋ” ਦਬਾਓ, ਫਿਰ ਨਿਸ਼ਾਨ ਲੱਗੀਆਂ ਸਤਰਾਂ ਜਾਂਚੋ","“ਮੁੱਢਲੇ ਮੁੱਲ ’ਤੇ ਰੀਸੈੱਟ” ਨਾਲ ਸਾਰੇ ਬਦਲਾਅ ਵਾਪਸ ਹੋ ਜਾਂਦੇ ਹਨ","ਨਤੀਜਾ ਸੁਧਾਰਨ ਲਈ ਲਾਗਤ ਘੱਟ ਨਾ ਦਿਖਾਓ – ਬੈਂਕ ਮਿਲਾਨ ਕਰੇਗਾ"]] },
+
+{ t:["Project cost and means of finance","परियोजना लागत और वित्त के साधन","ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ ਅਤੇ ਵਿੱਤ ਦੇ ਸਾਧਨ"],
+  scr:["Project cost","परियोजना लागत","ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ"],
+  rows:[{l:["Land (%) – 0 if rented","भूमि (%) – किराये पर हो तो 0","ਜ਼ਮੀਨ (%) – ਕਿਰਾਏ ’ਤੇ ਹੋਵੇ ਤਾਂ 0"],v:"0",c:"def"},
+        {l:["Machinery (%)","मशीनरी (%)","ਮਸ਼ੀਨਰੀ (%)"],v:"55",c:"def"},
+        {l:["Promoter margin on fixed assets (%)","स्थिर संपत्ति पर प्रवर्तक मार्जिन (%)","ਸਥਿਰ ਸੰਪਤੀ ’ਤੇ ਆਪਣਾ ਹਿੱਸਾ (%)"],v:"25",c:"def"},
+        {l:["Total project cost","कुल परियोजना लागत","ਕੁੱਲ ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ"],v:["Calculated","गणना की गई","ਗਿਣਤੀ ਕੀਤੀ"],c:"auto"},
+        {l:["Cost = Means of finance","लागत = वित्त के साधन","ਲਾਗਤ = ਵਿੱਤ ਦੇ ਸਾਧਨ"],v:"✓",c:"auto"}],
+  n:[["This screen splits the fixed-asset cost into land, building, machinery, furniture and other items.","Set land to zero if you rent your premises, and adjust the percentages to match your real purchases.","The promoter margin is your own contribution. The app shows total project cost and checks that it equals the means of finance."],
+     ["यह स्क्रीन स्थिर संपत्ति की लागत को भूमि, भवन, मशीनरी, फर्नीचर और अन्य मदों में बाँटती है।","यदि परिसर किराये का है तो भूमि शून्य रखें, और प्रतिशत अपनी वास्तविक खरीद के अनुसार बदलें।","प्रवर्तक मार्जिन आपका अपना योगदान है। ऐप कुल परियोजना लागत दिखाता है और जाँचता है कि वह वित्त के साधनों के बराबर है।"],
+     ["ਇਹ ਸਕਰੀਨ ਸਥਿਰ ਸੰਪਤੀ ਦੀ ਲਾਗਤ ਨੂੰ ਜ਼ਮੀਨ, ਇਮਾਰਤ, ਮਸ਼ੀਨਰੀ, ਫਰਨੀਚਰ ਅਤੇ ਹੋਰ ਮੱਦਾਂ ਵਿੱਚ ਵੰਡਦੀ ਹੈ।","ਜੇ ਥਾਂ ਕਿਰਾਏ ਦੀ ਹੈ ਤਾਂ ਜ਼ਮੀਨ ਸਿਫ਼ਰ ਰੱਖੋ, ਅਤੇ ਪ੍ਰਤੀਸ਼ਤ ਆਪਣੀ ਅਸਲ ਖ਼ਰੀਦ ਮੁਤਾਬਕ ਬਦਲੋ।","ਆਪਣਾ ਹਿੱਸਾ ਤੁਹਾਡਾ ਆਪਣਾ ਯੋਗਦਾਨ ਹੈ। ਐਪ ਕੁੱਲ ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ ਦਿਖਾਉਂਦੀ ਹੈ ਅਤੇ ਜਾਂਚਦੀ ਹੈ ਕਿ ਇਹ ਵਿੱਤ ਦੇ ਸਾਧਨਾਂ ਦੇ ਬਰਾਬਰ ਹੈ।"]],
+  f:[["Components must add up to 100% (the app shows the total)","Rented premises: Land 0%, and keep Building small","Promoter margin: the default is 25% – use the figure your bank asks for","Own contribution can be cash, existing tools or stock – keep proof ready"],
+     ["घटकों का योग 100% होना चाहिए (ऐप योग दिखाता है)","किराये का परिसर: भूमि 0%, भवन कम रखें","प्रवर्तक मार्जिन: डिफ़ॉल्ट 25% है – बैंक जितना माँगे उतना भरें","अपना योगदान नकद, मौजूदा औज़ार या स्टॉक हो सकता है – प्रमाण तैयार रखें"],
+     ["ਹਿੱਸਿਆਂ ਦਾ ਜੋੜ 100% ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ (ਐਪ ਜੋੜ ਦਿਖਾਉਂਦੀ ਹੈ)","ਕਿਰਾਏ ਦੀ ਥਾਂ: ਜ਼ਮੀਨ 0%, ਇਮਾਰਤ ਘੱਟ ਰੱਖੋ","ਆਪਣਾ ਹਿੱਸਾ: ਮੁੱਢਲਾ 25% ਹੈ – ਬੈਂਕ ਜਿੰਨਾ ਮੰਗੇ ਓਨਾ ਭਰੋ","ਆਪਣਾ ਯੋਗਦਾਨ ਨਕਦ, ਮੌਜੂਦਾ ਸੰਦ ਜਾਂ ਸਟਾਕ ਹੋ ਸਕਦਾ ਹੈ – ਸਬੂਤ ਤਿਆਰ ਰੱਖੋ"]] },
+
+{ t:["Read and print the report","रिपोर्ट देखें व प्रिंट करें","ਰਿਪੋਰਟ ਵੇਖੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ"],
+  scr:["Report","रिपोर्ट","ਰਿਪੋਰਟ"],
+  rows:[{l:["Application tab","आवेदन टैब","ਅਰਜ਼ੀ ਟੈਬ"],v:["Bank name · Place · Date","बैंक का नाम · स्थान · तिथि","ਬੈਂਕ ਦਾ ਨਾਂ · ਥਾਂ · ਤਾਰੀਖ਼"],c:"fill"},
+        {l:["Profit & loss · Balance sheet · Cash flow","लाभ-हानि · तुलन पत्र · नकद प्रवाह","ਨਫ਼ਾ-ਨੁਕਸਾਨ · ਬੈਲੇਂਸ ਸ਼ੀਟ · ਨਕਦ ਪ੍ਰਵਾਹ"],v:["3 years","3 वर्ष","3 ਸਾਲ"],c:"auto"},
+        {l:["DSCR · Ratios · Break-even","डीएससीआर · अनुपात · सम-विच्छेद","ਡੀਐਸਸੀਆਰ · ਅਨੁਪਾਤ · ਬਰੇਕ-ਈਵਨ"],v:["Calculated","गणना की गई","ਗਿਣਤੀ ਕੀਤੀ"],c:"auto"},
+        {l:["Calculation checklist","गणना जाँच सूची","ਗਿਣਤੀ ਜਾਂਚ ਸੂਚੀ"],v:["All checks passed ✓","सभी जाँच सफल ✓","ਸਾਰੀਆਂ ਜਾਂਚਾਂ ਪਾਸ ✓"],c:"auto"},
+        {l:["Print / Save PDF · Share","प्रिंट / पीडीएफ सहेजें · साझा करें","ਪ੍ਰਿੰਟ / ਪੀਡੀਐਫ਼ ਸੇਵ · ਸਾਂਝਾ ਕਰੋ"],v:"▶",c:"fill"}],
+  n:[["The report opens with tabs: application, summary, profit and loss, balance sheet, cash flow, DSCR, ratios, break-even and more.","Fill the bank name, place and date in the Application tab.","Open the Checklist tab and make sure every check is green before you print or share.","Credit appraisal and the final decision always remain with the lending bank."],
+     ["रिपोर्ट टैब के साथ खुलती है: आवेदन, सारांश, लाभ-हानि, तुलन पत्र, नकद प्रवाह, डीएससीआर, अनुपात, सम-विच्छेद आदि।","आवेदन टैब में बैंक का नाम, स्थान और तिथि भरें।","प्रिंट या साझा करने से पहले जाँच सूची टैब खोलकर देख लें कि सभी जाँच हरी हैं।","ऋण मूल्यांकन और अंतिम निर्णय सदैव ऋणदाता बैंक के पास ही रहता है।"],
+     ["ਰਿਪੋਰਟ ਟੈਬਾਂ ਨਾਲ ਖੁੱਲ੍ਹਦੀ ਹੈ: ਅਰਜ਼ੀ, ਸਾਰ, ਨਫ਼ਾ-ਨੁਕਸਾਨ, ਬੈਲੇਂਸ ਸ਼ੀਟ, ਨਕਦ ਪ੍ਰਵਾਹ, ਡੀਐਸਸੀਆਰ, ਅਨੁਪਾਤ, ਬਰੇਕ-ਈਵਨ ਆਦਿ।","ਅਰਜ਼ੀ ਟੈਬ ਵਿੱਚ ਬੈਂਕ ਦਾ ਨਾਂ, ਥਾਂ ਅਤੇ ਤਾਰੀਖ਼ ਭਰੋ।","ਪ੍ਰਿੰਟ ਜਾਂ ਸਾਂਝਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਜਾਂਚ ਸੂਚੀ ਟੈਬ ਖੋਲ੍ਹ ਕੇ ਵੇਖ ਲਓ ਕਿ ਸਾਰੀਆਂ ਜਾਂਚਾਂ ਹਰੀਆਂ ਹਨ।","ਕਰਜ਼ੇ ਦਾ ਮੁਲਾਂਕਣ ਅਤੇ ਆਖ਼ਰੀ ਫ਼ੈਸਲਾ ਹਮੇਸ਼ਾ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲੇ ਬੈਂਕ ਕੋਲ ਹੀ ਰਹਿੰਦਾ ਹੈ।"]],
+  f:[["DSCR: banks generally look for about 1.25 or more","If a check is red, go back and correct the input it points to","Print / Save PDF gives a full report; Share sends an HTML file","Sample (DEMO DATA) reports must never be submitted"],
+     ["डीएससीआर: बैंक सामान्यतः लगभग 1.25 या अधिक देखते हैं","कोई जाँच लाल हो तो वापस जाकर संबंधित प्रविष्टि सुधारें","प्रिंट / पीडीएफ पूरी रिपोर्ट देता है; साझा करें एचटीएमएल फ़ाइल भेजता है","नमूना (DEMO DATA) रिपोर्ट कभी जमा न करें"],
+     ["ਡੀਐਸਸੀਆਰ: ਬੈਂਕ ਆਮ ਤੌਰ ’ਤੇ ਲਗਭਗ 1.25 ਜਾਂ ਵੱਧ ਵੇਖਦੇ ਹਨ","ਕੋਈ ਜਾਂਚ ਲਾਲ ਹੋਵੇ ਤਾਂ ਵਾਪਸ ਜਾ ਕੇ ਸੰਬੰਧਿਤ ਐਂਟਰੀ ਠੀਕ ਕਰੋ","ਪ੍ਰਿੰਟ / ਪੀਡੀਐਫ਼ ਪੂਰੀ ਰਿਪੋਰਟ ਦਿੰਦਾ ਹੈ; ਸਾਂਝਾ ਕਰੋ ਇੱਕ ਐਚਟੀਐਮਐਲ ਫ਼ਾਈਲ ਭੇਜਦਾ ਹੈ","ਨਮੂਨਾ (DEMO DATA) ਰਿਪੋਰਟਾਂ ਕਦੇ ਜਮ੍ਹਾਂ ਨਾ ਕਰੋ"]] },
+
+{ t:["Save, back up and share","सहेजें, बैकअप लें व साझा करें","ਸੇਵ ਕਰੋ, ਬੈਕਅੱਪ ਲਓ ਅਤੇ ਸਾਂਝਾ ਕਰੋ"],
+  scr:["Dashboard","डैशबोर्ड","ਡੈਸ਼ਬੋਰਡ"],
+  rows:[{l:["Save","सहेजें","ਸੇਵ ਕਰੋ"],v:["Top button – saves on this phone","ऊपर का बटन – इसी फ़ोन में सहेजता है","ਉੱਪਰਲਾ ਬਟਨ – ਇਸੇ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ ਕਰਦਾ ਹੈ"],c:"fill"},
+        {l:["Export","निर्यात","ਐਕਸਪੋਰਟ"],v:["Project file (.json) as backup","बैकअप हेतु परियोजना फ़ाइल (.json)","ਬੈਕਅੱਪ ਲਈ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ (.json)"],c:"fill"},
+        {l:["Import","आयात","ਇੰਪੋਰਟ"],v:["Open the file on another phone","दूसरे फ़ोन में फ़ाइल खोलें","ਦੂਜੇ ਫ਼ੋਨ ਵਿੱਚ ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ"],c:"fill"},
+        {l:["Language","भाषा","ਭਾਸ਼ਾ"],v:["English ⇄ हिंदी","English ⇄ हिंदी","English ⇄ हिंदी"],c:"fill"}],
+  n:[["Press Save at the top to keep your project on this device. The app works fully offline.","Use Export to make a backup file, and Import to open it on another phone or computer.","You can switch the app between English and Hindi at any time with the language button.","That is all. Fill the amber boxes, review, check the checklist, and print. Good luck with your project."],
+     ["अपनी परियोजना इसी डिवाइस में रखने के लिए ऊपर सहेजें दबाएँ। ऐप पूरी तरह ऑफ़लाइन चलता है।","बैकअप फ़ाइल बनाने हेतु निर्यात और उसे दूसरे फ़ोन या कंप्यूटर में खोलने हेतु आयात का उपयोग करें।","भाषा बटन से आप ऐप को कभी भी अंग्रेज़ी और हिंदी के बीच बदल सकते हैं।","बस इतना ही। पीले बॉक्स भरें, समीक्षा करें, जाँच सूची देखें और प्रिंट करें। आपकी परियोजना के लिए शुभकामनाएँ।"],
+     ["ਆਪਣਾ ਪ੍ਰੋਜੈਕਟ ਇਸੇ ਡਿਵਾਈਸ ਵਿੱਚ ਰੱਖਣ ਲਈ ਉੱਪਰ ਸੇਵ ਕਰੋ ਦਬਾਓ। ਐਪ ਪੂਰੀ ਤਰ੍ਹਾਂ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦੀ ਹੈ।","ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਬਣਾਉਣ ਲਈ ਐਕਸਪੋਰਟ ਅਤੇ ਉਸ ਨੂੰ ਦੂਜੇ ਫ਼ੋਨ ਜਾਂ ਕੰਪਿਊਟਰ ਵਿੱਚ ਖੋਲ੍ਹਣ ਲਈ ਇੰਪੋਰਟ ਵਰਤੋ।","ਭਾਸ਼ਾ ਬਟਨ ਨਾਲ ਤੁਸੀਂ ਐਪ ਨੂੰ ਕਦੇ ਵੀ ਅੰਗਰੇਜ਼ੀ ਅਤੇ ਹਿੰਦੀ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹੋ।","ਬੱਸ ਇੰਨਾ ਹੀ। ਪੀਲੇ ਡੱਬੇ ਭਰੋ, ਸਮੀਖਿਆ ਕਰੋ, ਜਾਂਚ ਸੂਚੀ ਵੇਖੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ। ਤੁਹਾਡੇ ਪ੍ਰੋਜੈਕਟ ਲਈ ਸ਼ੁਭਕਾਮਨਾਵਾਂ।"]],
+  f:[["Save before you close the app or switch phones","Export a backup file after finishing each report","Data stays on your device – nothing is uploaded","Use “Remove Demo Projects” to clear the samples"],
+     ["ऐप बंद करने या फ़ोन बदलने से पहले सहेजें","हर रिपोर्ट पूरी होने पर बैकअप फ़ाइल निर्यात करें","डेटा आपके डिवाइस में ही रहता है – कुछ अपलोड नहीं होता","नमूने हटाने हेतु “नमूना परियोजनाएँ हटाएँ” दबाएँ"],
+     ["ਐਪ ਬੰਦ ਕਰਨ ਜਾਂ ਫ਼ੋਨ ਬਦਲਣ ਤੋਂ ਪਹਿਲਾਂ ਸੇਵ ਕਰੋ","ਹਰ ਰਿਪੋਰਟ ਪੂਰੀ ਹੋਣ ’ਤੇ ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਐਕਸਪੋਰਟ ਕਰੋ","ਡੇਟਾ ਤੁਹਾਡੇ ਡਿਵਾਈਸ ਵਿੱਚ ਹੀ ਰਹਿੰਦਾ ਹੈ – ਕੁਝ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ","ਨਮੂਨੇ ਹਟਾਉਣ ਲਈ “ਨਮੂਨਾ ਪ੍ਰੋਜੈਕਟ ਹਟਾਓ” ਦਬਾਓ"]] }
+];
+
+/* ====================== VIDEO GUIDE — player ====================== */
+const VG = { scene:0, sent:0, li:0, playing:false, voice:true, rate:1, token:0, timer:null, voices:[] };
+const VG_LANGS = [{k:'en',name:'English',tts:['en-in','en-gb','en']},{k:'hi',name:'हिन्दी',tts:['hi-in','hi']},{k:'pa',name:'ਪੰਜਾਬੀ',tts:['pa-in','pa-guru-in','pa']}];
+const VG_UI = {
+  title:["Video Guide – how to fill the data","वीडियो गाइड – डेटा कैसे भरें","ਵੀਡੀਓ ਗਾਈਡ – ਡੇਟਾ ਕਿਵੇਂ ਭਰਨਾ ਹੈ"],
+  fill:["What to fill","क्या भरें","ਕੀ ਭਰਨਾ ਹੈ"],
+  eg:["Example values are illustrative – use the borrower’s own figures.","उदाहरण केवल दिखाने हेतु हैं – उधारकर्ता के अपने आँकड़े भरें।","ਉਦਾਹਰਣਾਂ ਸਿਰਫ਼ ਦਿਖਾਉਣ ਲਈ ਹਨ – ਕਰਜ਼ਾ ਲੈਣ ਵਾਲੇ ਦੇ ਆਪਣੇ ਅੰਕੜੇ ਭਰੋ।"],
+  scene:["Scene","दृश्य","ਦ੍ਰਿਸ਼"], voiceOn:["Voice","आवाज़","ਆਵਾਜ਼"], speed:["Speed","गति","ਰਫ਼ਤਾਰ"],
+  noVoice:["No English voice was found on this device, so only captions are shown.","इस डिवाइस में हिंदी आवाज़ नहीं मिली, इसलिए केवल उपशीर्षक दिख रहे हैं। (फ़ोन की सेटिंग्स → टेक्स्ट-टू-स्पीच में हिंदी जोड़ें।)","ਇਸ ਡਿਵਾਈਸ ਵਿੱਚ ਪੰਜਾਬੀ ਆਵਾਜ਼ ਨਹੀਂ ਮਿਲੀ, ਇਸ ਲਈ ਸਿਰਫ਼ ਉਪਸਿਰਲੇਖ ਦਿਖ ਰਹੇ ਹਨ। (ਫ਼ੋਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ → ਟੈਕਸਟ-ਟੂ-ਸਪੀਚ ਵਿੱਚ ਪੰਜਾਬੀ ਜੋੜੋ।)"],
+  end:["End of guide. Press ⏮ or choose a scene to watch again.","गाइड समाप्त। दोबारा देखने हेतु ⏮ दबाएँ या कोई दृश्य चुनें।","ਗਾਈਡ ਖ਼ਤਮ। ਦੁਬਾਰਾ ਵੇਖਣ ਲਈ ⏮ ਦਬਾਓ ਜਾਂ ਕੋਈ ਦ੍ਰਿਸ਼ ਚੁਣੋ।"]
+};
+function vgAlive(){ return !!document.getElementById('vgStage'); }
+function vgStopAll(){ VG.token++; clearTimeout(VG.timer); try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(e){} }
+function vgLoadVoices(){ try{ VG.voices = (window.speechSynthesis && speechSynthesis.getVoices()) || []; }catch(e){ VG.voices=[]; } }
+function vgVoice(li){
+  const pref = VG_LANGS[li].tts;
+  for(const p of pref){ const v = VG.voices.find(v=>String(v.lang).replace('_','-').toLowerCase()===p); if(v) return v; }
+  for(const p of pref){ const v = VG.voices.find(v=>String(v.lang).replace('_','-').toLowerCase().startsWith(p.split('-')[0]+'-') || String(v.lang).toLowerCase()===p.split('-')[0]); if(v) return v; }
+  return null;
+}
+function vgRowsHtml(sc, li){
+  return sc.rows.map((r,i)=>{ const val = Array.isArray(r.v)?r.v[li]:(r.v||''); const d=(i*0.8).toFixed(1);
+    return `<div class="vg-row" style="animation-delay:${d}s"><span class="vg-l">${r.l[li]}</span><span class="vg-v ${r.c}"><span class="vg-type" style="animation-delay:${(i*0.8+0.35).toFixed(2)}s">${val}</span></span></div>`; }).join('');
+}
+function vgRenderStage(){
+  const sc = VG_SCENES[VG.scene], li = VG.li;
+  document.getElementById('vgStage').innerHTML =
+    `<div class="vg-screen"><div class="vg-bar"><b>${sc.scr[li]}</b><span>${VG.scene+1}/${VG_SCENES.length}</span></div>${vgRowsHtml(sc,li)}</div>`;
+  document.getElementById('vgTitle').textContent = (VG.scene+1)+'. '+sc.t[li];
+  document.getElementById('vgFillHead').textContent = '💡 '+VG_UI.fill[li];
+  document.getElementById('vgFill').innerHTML = sc.f[li].map(x=>`<li>${x}</li>`).join('');
+  document.getElementById('vgEg').textContent = VG_UI.eg[li];
+  document.getElementById('vgList').innerHTML = VG_SCENES.map((s,i)=>`<button class="vg-chip ${i===VG.scene?'on':''}" onclick="vgGo(${i})">${i+1}. ${s.t[li]}</button>`).join('');
+  document.getElementById('vgProg').innerHTML = VG_SCENES.map((s,i)=>`<i class="${i<VG.scene?'done':(i===VG.scene?'cur':'')}"></i>`).join('');
+  document.querySelectorAll('.vg-lang').forEach((b,i)=>b.classList.toggle('on',i===li));
+  document.getElementById('vgPlay').textContent = VG.playing ? '⏸' : '▶';
+  const nv = document.getElementById('vgNoVoice'); const has = !!vgVoice(li);
+  nv.textContent = (VG.voice && !has) ? VG_UI.noVoice[li] : ''; nv.style.display = (VG.voice && !has) ? 'block' : 'none';
+  vgCaption();
+}
+function vgCaption(){ const sc=VG_SCENES[VG.scene]; const s = sc.n[VG.li][Math.min(VG.sent, sc.n[VG.li].length-1)]; const el=document.getElementById('vgCap'); if(el) el.textContent = s; }
+function vgSay(){
+  if(!vgAlive()){ vgStopAll(); return; }
+  const t = ++VG.token; clearTimeout(VG.timer);
+  const sc = VG_SCENES[VG.scene], sents = sc.n[VG.li];
+  if(VG.sent >= sents.length){
+    VG.timer = setTimeout(()=>{ if(t!==VG.token||!VG.playing) return; if(VG.scene < VG_SCENES.length-1){ VG.scene++; VG.sent=0; vgRenderStage(); vgSay(); } else { VG.playing=false; VG.sent=sents.length-1; vgRenderStage(); document.getElementById('vgCap').textContent = VG_UI.end[VG.li]; } }, 1800/VG.rate);
+    return;
+  }
+  vgCaption();
+  const txt = sents[VG.sent], voice = (VG.voice && window.speechSynthesis) ? vgVoice(VG.li) : null;
+  const go = ()=>{ if(t!==VG.token||!VG.playing) return; VG.sent++; vgSay(); };
+  const est = Math.max(2400, txt.length*(VG.li===0?66:82)/VG.rate + 1000);
+  if(voice){
+    let done=false; const fin=()=>{ if(done) return; done=true; clearTimeout(VG.timer); VG.timer=setTimeout(go,300); };
+    try{ const u=new SpeechSynthesisUtterance(txt); u.voice=voice; u.lang=voice.lang; u.rate=VG.rate; u.onend=fin; u.onerror=fin; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){ fin(); }
+    VG.timer = setTimeout(fin, est*2.5+4000);
+  } else { VG.timer = setTimeout(go, est); }
+}
+function vgPlayPause(){
+  if(VG.playing){ VG.playing=false; vgStopAll(); }
+  else { if(VG.scene>=VG_SCENES.length-1 && VG.sent>=VG_SCENES[VG.scene].n[VG.li].length-1 && document.getElementById('vgCap').textContent===VG_UI.end[VG.li]){ VG.scene=0; VG.sent=0; vgRenderStage(); } VG.playing=true; vgSay(); }
+  document.getElementById('vgPlay').textContent = VG.playing ? '⏸' : '▶';
+}
+function vgGo(i){ VG.scene=Math.max(0,Math.min(VG_SCENES.length-1,i)); VG.sent=0; vgStopAll(); vgRenderStage(); if(VG.playing) vgSay(); }
+function vgLang(li){ VG.li=li; try{ localStorage.setItem('msme_vg_lang', String(li)); }catch(e){} const w=VG.playing; vgStopAll(); VG.sent=0; vgRenderStage(); if(w){ VG.playing=true; vgSay(); } }
+function vgVoiceToggle(){ VG.voice=!VG.voice; document.getElementById('vgVoiceBtn').classList.toggle('on',VG.voice); const w=VG.playing; vgStopAll(); vgRenderStage(); if(w){ VG.playing=true; vgSay(); } }
+function vgRate(v){ VG.rate=+v; if(VG.playing){ vgStopAll(); VG.playing=true; vgSay(); } }
+function openVideoGuide(){
+  vgStopAll(); VG.playing=false; VG.scene=0; VG.sent=0;
+  let saved=null; try{ saved=localStorage.getItem('msme_vg_lang'); }catch(e){}
+  VG.li = saved!==null ? +saved : (LANG==='hi'?1:0);
+  currentScreenRenderer = openVideoGuide;
+  if(!VG.obs){ VG.obs = new MutationObserver(()=>{ if(VG.playing && !vgAlive()){ VG.playing=false; vgStopAll(); } }); VG.obs.observe(document.getElementById('mainArea'),{childList:true}); }
+  document.getElementById('topbarSub').textContent = VG_UI.title[VG.li];
+  vgLoadVoices(); try{ if(window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{ vgLoadVoices(); if(vgAlive()) vgRenderStage(); }; }catch(e){}
+  document.getElementById('mainArea').innerHTML = `<div class="card vg">
+    <h2>▶ ${VG_UI.title[0]}<br><small>${VG_UI.title[1]} · ${VG_UI.title[2]}</small></h2>
+    <div class="vg-top">
+      ${VG_LANGS.map((l,i)=>`<button class="vg-lang" onclick="vgLang(${i})">${l.name}</button>`).join('')}
+      <button class="vg-lang on" id="vgVoiceBtn" onclick="vgVoiceToggle()">🔊</button>
+      <select id="vgRate" onchange="vgRate(this.value)" aria-label="speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option></select>
+    </div>
+    <div class="vg-prog" id="vgProg"></div>
+    <div class="vg-title" id="vgTitle"></div>
+    <div id="vgStage"></div>
+    <div class="vg-cap" id="vgCap"></div>
+    <div class="vg-ctl"><button onclick="vgGo(VG.scene-1)" aria-label="previous">⏮</button><button id="vgPlay" class="main" onclick="vgPlayPause()">▶</button><button onclick="vgGo(VG.scene+1)" aria-label="next">⏭</button></div>
+    <div class="vg-note" id="vgNoVoice"></div>
+    <div class="vg-fillbox"><h3 id="vgFillHead"></h3><ul id="vgFill"></ul><p class="muted small" id="vgEg"></p></div>
+    <div class="vg-list" id="vgList"></div>
+    <div class="btnrow"><button class="btn secondary" onclick="vgStopAll();goDashboard()">← ${LANG==='hi'?'डैशबोर्ड':'Dashboard'}</button><button class="btn gold" onclick="vgStopAll();startNewProject()">${LANG==='hi'?'अब अपनी परियोजना शुरू करें':'Start my project now'}</button></div>
+  </div>`;
+  vgRenderStage();
+  VG.playing = true; vgSay();
 }
 
 /* ---------------- Settings screen ---------------- */
@@ -1487,6 +1904,7 @@ function openHelpScreen(){
   const body = sections.map(s=>`<div id="${s[0]}" class="section-anchor"><h3>${s[1]}</h3>${s[2]}</div>`).join('');
   const html = `<div class="card">
     <h2>${tt('helpTitle')}</h2>
+    <div class="btnrow" style="margin:0 0 8px;"><button class="btn gold" onclick="openVideoGuide()">▶ Video Guide · वीडियो गाइड · ਵੀਡੀਓ ਗਾਈਡ</button></div>
     <p class="muted">${hi?"यह मार्गदर्शिका उधारकर्ता और उनकी सहायता करने वाले बैंक/क्षेत्रीय कर्मचारी दोनों के लिए है।":"This guide is written for both the borrower and the bank/field staff assisting them."}</p>
     <div class="help-toc">${toc}</div>
     ${body}
@@ -1607,10 +2025,10 @@ function filterActivityList(){
 function stepLoan(){
   const l = current.loan;
   return `${colorLegend()}<div class="grid fill-zone">
-    <div><label>${tt('totalLoanRequired')}</label><input type="number" min="0" id="w_loanTotal" value="${l.total||''}">${hint('totalLoanRequired')}</div>
+    <div><label>${tt('totalLoanRequired')}</label><input type="number" min="0" id="w_loanTotal" value="${l.total||''}" oninput="updateLoanSugg()">${hint('totalLoanRequired')}</div>
     <div><label>${tt('purposeOfLoan')}</label><select id="w_purpose">
       ${["New Business","Expansion","Working Capital","Machinery/Equipment","Vehicle","Composite Loan","Other"].map(o=>`<option ${l.purpose===o?'selected':''}>${o}</option>`).join('')}
-    </select></div>
+    </select>${sugg('purposeOfLoan')}</div>
     <div><label>${tt('termLoanAmount')}</label><input type="number" min="0" id="w_termLoan" value="${l.termLoan||''}">${hint('termLoanAmount')}</div>
     <div><label>${tt('wcAmount')}</label><input type="number" min="0" id="w_wcLoan" value="${l.wcLoan||''}">${hint('wcAmount')}</div>
   </div>
@@ -1645,7 +2063,7 @@ function stepLoanTerms(){
     <div><label>${tt('moratorium')}</label><input type="number" min="0" id="w_mora" value="${t.moratoriumMonths}" onchange="wizardTermsPreview()">${hint('moratorium')}</div>
     <div><label>${tt('instalmentFreq')}</label><select id="w_freq">
       ${["Monthly","Quarterly"].map(o=>`<option ${t.instalmentFreq===o?'selected':''}>${o}</option>`).join('')}
-    </select></div>
+    </select>${sugg('instalmentFreq')}</div>
   </div>
   <p class="muted small">${tt('loanTermsNote')}</p>
   <div class="emi-box" id="emiPreviewBox">${tt('emiPreview')}: ${inr(previewEmi)} ${tt('perMonth')} — ${tt('emiFullNote')}</div>`;
@@ -5329,8 +5747,8 @@ const AI_KB = [
     en:"Term Loan funds fixed assets (machinery, building, vehicle); Working Capital Finance funds day-to-day stock and receivables. If you don't know the split, leave both fields blank — the app derives an indicative split using the Turnover Method and your Total Loan Requested.",
     hi:"मीयादी ऋण स्थिर संपत्तियों (मशीनरी, भवन, वाहन) हेतु है; कार्यशील पूंजी वित्त रोज़मर्रा के स्टॉक व प्राप्तियों हेतु। विभाजन ज्ञात न हो तो दोनों फ़ील्ड खाली छोड़ें — ऐप टर्नओवर पद्धति व कुल आवेदित ऋण के आधार पर सांकेतिक विभाजन निकाल देगा।" },
   { kw:["sample project","demo project","load sample"],
-    en:"Dashboard → 'Load Sample Projects' adds 47 ready-made demo projects (labelled DEMO DATA), one per business type plus SHG/JLG, Partnership and Private Limited examples. Use 'Remove Demo Projects' to clear them again without touching your own saved work.",
-    hi:"डैशबोर्ड → 'नमूना परियोजनाएँ लोड करें' 47 तैयार नमूना परियोजनाएँ (DEMO DATA चिह्नित) जोड़ता है — हर व्यवसाय प्रकार हेतु एक, साथ ही SHG/JLG, Partnership व Private Limited उदाहरण भी। अपनी सहेजी गई परियोजनाओं को बिना छुए इन्हें हटाने हेतु 'नमूना परियोजनाएँ हटाएँ' उपयोग करें।" },
+    en:"Dashboard → 'Load Sample Projects' adds 76 ready-made demo projects (labelled DEMO DATA), one per business type plus SHG/JLG, Partnership and Private Limited examples. Use 'Remove Demo Projects' to clear them again without touching your own saved work.",
+    hi:"डैशबोर्ड → 'नमूना परियोजनाएँ लोड करें' 76 तैयार नमूना परियोजनाएँ (DEMO DATA चिह्नित) जोड़ता है — हर व्यवसाय प्रकार हेतु एक, साथ ही SHG/JLG, Partnership व Private Limited उदाहरण भी। अपनी सहेजी गई परियोजनाओं को बिना छुए इन्हें हटाने हेतु 'नमूना परियोजनाएँ हटाएँ' उपयोग करें।" },
   { kw:["growth mode","direct sales","sales projection"],
     en:"Sales Projection offers two modes: 'Direct' (type Year 1/2/3 sales yourself) or 'Growth %' (type this year's sales once plus a growth rate; Years 2 and 3 are compounded automatically). Switch modes with the pill buttons at the top of that step.",
     hi:"बिक्री अनुमान में दो विकल्प हैं: 'प्रत्यक्ष' (वर्ष 1/2/3 की बिक्री स्वयं टाइप करें) अथवा 'वृद्धि %' (केवल इस वर्ष की बिक्री व वृद्धि दर टाइप करें; वर्ष 2 व 3 स्वतः संयोजित होते हैं)। उस चरण के शीर्ष पर पिल बटनों से मोड बदलें।" },
@@ -5360,8 +5778,8 @@ function aiMatchOffline(query){
 }
 function aiContextTip(){
   const tips = {
-    dashboard: ["Use \"Load Sample Projects\" to explore 47 ready-made examples across every activity type, or start your own with \"+ New Project\".",
-      "47 तैयार नमूना उदाहरण देखने हेतु \"नमूना परियोजनाएँ लोड करें\" का उपयोग करें, अथवा \"+ नई परियोजना\" से अपनी शुरू करें।"],
+    dashboard: ["Use \"Load Sample Projects\" to explore 76 ready-made examples across every activity type, or start your own with \"+ New Project\".",
+      "76 तैयार नमूना उदाहरण देखने हेतु \"नमूना परियोजनाएँ लोड करें\" का उपयोग करें, अथवा \"+ नई परियोजना\" से अपनी शुरू करें।"],
     wizard1: ["Existing businesses should mark status \"Existing\" here to unlock last year's actual P&L/Balance Sheet entry.",
       "यदि व्यवसाय पहले से चल रहा है, तो स्थिति \"Existing\" चुनें — इससे पिछले वर्ष के वास्तविक लाभ-हानि/तुलन पत्र दर्ज करने का विकल्प खुलेगा।"],
     wizard2: ["Pick the closest business activity from the list; if yours isn't there, tick \"not listed\" and choose the nearest financial model.",
