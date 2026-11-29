@@ -2361,6 +2361,38 @@ document.addEventListener('change', function(ev){
   reconGate(scope);
 }, true);
 
+/* ============================================================
+   BANK VIABILITY CHECK — advisory (never blocks); explains weak points and offers one-click what-if fixes
+   ============================================================ */
+function viabilityCheck(c){
+  const out=[], hi=LANG==='hi', P=(x)=>(+x).toFixed(2);
+  const add=(lvl,en,hiT,fixes)=>out.push({lvl,en,hi:hiT,fixes:fixes||[]});
+  const tryTenure=(yrs)=>{ const q=JSON.parse(JSON.stringify(current)); q.loanTerms.tenureYears=yrs; try{ return calculate(q); }catch(e){ return null; } };
+  const dmin=c.minDscr, davg=c.avgDscr;
+  if(isFinite(dmin)){
+    if(dmin>=1.25) add('ok','DSCR is healthy: lowest year '+P(dmin)+', average '+P(davg)+' (banks look for 1.25 or more).','डीएससीआर ठीक है: सबसे कम वर्ष '+P(dmin)+', औसत '+P(davg)+' (बैंक 1.25 या अधिक चाहते हैं)।');
+    else{
+      const fixes=[]; const t0=current.loanTerms.tenureYears;
+      for(let y=t0+1;y<=Math.max(7,t0+1)&&y<=10;y++){ const r=tryTenure(y); if(r&&r.minDscr>=1.25){ fixes.push({en:'Extend tenure to '+y+' years (DSCR becomes '+P(r.minDscr)+')',hi:'अवधि '+y+' वर्ष करें (डीएससीआर '+P(r.minDscr)+')',fn:()=>{ current.loanTerms.tenureYears=y; }}); break; } }
+      if(current.loanTerms.moratoriumMonths>6){ const q=JSON.parse(JSON.stringify(current)); q.loanTerms.moratoriumMonths=6; try{ const r=calculate(q); if(r.minDscr>dmin) fixes.push({en:'Reduce moratorium to 6 months (DSCR '+P(r.minDscr)+')',hi:'मोराटोरियम 6 माह करें (डीएससीआर '+P(r.minDscr)+')',fn:()=>{ current.loanTerms.moratoriumMonths=6; }}); }catch(e){} }
+      add(dmin<1?'bad':'warn','Lowest-year DSCR is '+P(dmin)+' — below the 1.25 most banks expect. Repayment may be difficult in the weakest year.'+(fixes.length?'':' Consider a longer tenure, a smaller loan, or re-checking the sales estimate.'),'सबसे कमज़ोर वर्ष का डीएससीआर '+P(dmin)+' है — अधिकांश बैंकों की अपेक्षित 1.25 से कम।'+(fixes.length?'':' लंबी अवधि, छोटा ऋण या बिक्री अनुमान पुनः जाँचें।'),fixes);
+    }
+  }
+  if(c.pnl && c.pnl[0] && c.pnl[0].pat<0) add('bad','Year 1 shows a net loss ('+rcN(c.pnl[0].pat)+'). Re-check Year 1 sales — the unit must at least break even.','पहले वर्ष में शुद्ध हानि ('+rcN(c.pnl[0].pat)+') है। पहले वर्ष की बिक्री पुनः जाँचें — इकाई कम से कम बराबरी पर होनी चाहिए।');
+  const cr=c.ratios&&c.ratios[0]&&c.ratios[0].currentRatio; if(cr!=null&&isFinite(cr)){ if(cr<1.33) add(cr<1?'bad':'warn','Current ratio in Year 1 is '+P(cr)+' (banks prefer 1.33 or more). Raise own contribution to working capital or reduce short-term borrowing.','पहले वर्ष का चालू अनुपात '+P(cr)+' है (बैंक 1.33 या अधिक पसंद करते हैं)। कार्यशील पूँजी में अपना योगदान बढ़ाएँ।'); else add('ok','Current ratio is '+P(cr)+' (1.33 or more is preferred).','चालू अनुपात '+P(cr)+' है (1.33 या अधिक वांछित)।'); }
+  const tt3=c.ratios&&c.ratios[0]&&c.ratios[0].tolTnw; if(tt3!=null&&isFinite(tt3)&&tt3>4) add('warn','TOL/TNW is '+P(tt3)+' in Year 1 (above 4 is usually considered high leverage). A larger own contribution will lower it.','पहले वर्ष का TOL/TNW '+P(tt3)+' है (4 से ऊपर ऊँची उधारी मानी जाती है)। अधिक स्वयं-योगदान इसे घटाएगा।');
+  const m=c.meansOfFinance; if(m&&m.total>0){ const pc=m.promoterContribution/m.total*100; if(pc<10) add('warn','Promoter contribution is only '+pc.toFixed(0)+'% of project cost — banks usually expect 10–25% (lower for some schemes).','प्रवर्तक योगदान परियोजना लागत का केवल '+pc.toFixed(0)+'% है — बैंक सामान्यतः 10–25% चाहते हैं।'); }
+  if(current.sales && current.sales.mode==='direct'){ const y=c.sales; if(y&&y[0]>0&&y[1]/y[0]>1.5) add('warn','Sales jump '+Math.round((y[1]/y[0]-1)*100)+'% from Year 1 to Year 2 — banks may ask for justification.','बिक्री पहले से दूसरे वर्ष में '+Math.round((y[1]/y[0]-1)*100)+'% बढ़ती दिख रही है — बैंक औचित्य माँग सकता है।'); }
+  return out;
+}
+function viabilityHtml(c){
+  const items=viabilityCheck(c), hi=LANG==='hi'; window._vcItems=items;
+  const ic={ok:'✅',warn:'⚠️',bad:'⛔'};
+  return `<div class="card" style="margin:12px 0;border-left:5px solid #1a3a5c"><h3>${hi?'बैंक व्यवहार्यता जाँच':'Bank viability check'} <span class="muted small">(${hi?'सलाहकारी — रोकती नहीं':'advisory — does not block'})</span></h3>
+  ${items.map((it,i)=>`<div style="margin:8px 0;padding:8px 10px;border-radius:6px;background:${it.lvl==='ok'?'#eef7ef':it.lvl==='warn'?'#fff7e0':'#fdeceb'}">${ic[it.lvl]} ${hi?it.hi:it.en}${it.fixes.length?`<div class="rc-fixes" style="margin-top:6px">${it.fixes.map((f,j)=>`<button class="btn gold rc-fix" onclick="vcFix(${i},${j})">🔧 ${hi?f.hi:f.en}</button>`).join('')}</div>`:''}</div>`).join('')}</div>`;
+}
+function vcFix(i,j){ window._vcItems[i].fixes[j].fn(); renderProjectCost(); }
+
 function goToAssumptions(){ persistWizardStep(); if(!reconGate('all',goToAssumptions)) return; renderAssumptions(); }
 
 /* ============================================================
@@ -2488,6 +2520,7 @@ function renderProjectCost(){
       <tr><td>${tt('wcMargin')}</td><td>${inr(c.wcNwc)}</td></tr>
       <tr class="total"><td>${tt('totalProjectCostRow')}</td><td>${inr(c.totalProjectCost)}</td></tr>
     </table>
+    ${viabilityHtml(c)}
     <h3>${tt('meansOfFinanceTitle')}</h3>
     <table>
       <tr><th>${tt('sourceHdr')}</th><th>${tt('amountHdr')}</th></tr>
