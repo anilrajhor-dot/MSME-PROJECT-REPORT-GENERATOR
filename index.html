@@ -121,6 +121,7 @@ table tr.total td{font-weight:700;background:#f3efe2;}
 .zdc-h{font-weight:800;color:#1d7a3a;letter-spacing:.5px;font-size:16px}.zdc-b{margin:6px 0;font-size:13.5px}.zdc-f{display:flex;justify-content:space-between;font-size:13px;color:#14532d}.zdc-s{font-size:11px;color:#555;margin-top:4px}
 .mic{border:0;background:#f3e3b8;border-radius:50%;width:26px;height:26px;margin-left:8px;cursor:pointer;font-size:14px;vertical-align:middle;padding:0}.mic-on{background:#e74c3c;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.5}}.voice-bar{background:#eef3fa;border:1px solid #c9d6ea;border-radius:6px;padding:8px 10px;margin:0 0 10px;font-size:13px}.voice-bar select{width:auto;margin-left:6px;padding:3px}
+.guide-chip{margin:0 0 8px}.guide-chip .btn{font-size:13px;padding:7px 12px;width:100%;text-align:left}
 .rc-fixes{display:flex;flex-wrap:wrap;gap:6px;}.rc-fix{font-size:13px;}
 tr.mismatch-row td{background:#fdeceb;}
 .mismatch-box{background:#fdeceb;border-left:4px solid var(--red);padding:10px 12px;font-size:13px;margin:10px 0;border-radius:0 4px 4px 0;color:#7a2418;}
@@ -228,8 +229,10 @@ table.tbook td:nth-child(3),table.tbook th:nth-child(3){text-align:left;}
       <b id="topbarTitle">MSME Project Report Generator</b>
       <span id="topbarSub">Offline • v2.1</span>
     </div>
-    <div class="no-print" style="display:flex;gap:8px;">
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="nav-btn" id="backBtn" onclick="navBack()" style="display:none;">← Back</button>
       <button class="nav-btn lang-btn" id="langBtn" onclick="toggleLang()">हिंदी</button>
+      <button class="nav-btn" id="guideBtn" onclick="openGuideForScreen()">▶ Guide</button>
       <button class="nav-btn" id="booksBtn" onclick="renderBooksMenu()">Books</button>
       <button class="nav-btn" id="helpBtn" onclick="openHelpScreen()">Help</button>
       <button class="nav-btn" onclick="goDashboard()">Dashboard</button>
@@ -1526,6 +1529,20 @@ const VG_SCENES = [
      ["तैयार रखें: पहचान पत्र (आधार / वोटर आईडी) के अनुसार नाम","मोबाइल नंबर तथा राज्य व पिन सहित पूरा पता","मासिक बिक्री का मोटा अनुमान","आवश्यक ऋण राशि और उसका उद्देश्य","चालू इकाई हेतु: पिछले वर्ष का तुलन पत्र या आईटीआर"],
      ["ਤਿਆਰ ਰੱਖੋ: ਪਛਾਣ ਪੱਤਰ (ਆਧਾਰ / ਵੋਟਰ ਆਈਡੀ) ਅਨੁਸਾਰ ਨਾਂ","ਮੋਬਾਈਲ ਨੰਬਰ ਅਤੇ ਰਾਜ ਤੇ ਪਿੰਨ ਸਮੇਤ ਪੂਰਾ ਪਤਾ","ਮਹੀਨਾਵਾਰ ਵਿਕਰੀ ਦਾ ਮੋਟਾ ਅੰਦਾਜ਼ਾ","ਲੋੜੀਂਦੀ ਕਰਜ਼ਾ ਰਕਮ ਅਤੇ ਉਸ ਦਾ ਮਕਸਦ","ਚਾਲੂ ਇਕਾਈ ਲਈ: ਪਿਛਲੇ ਸਾਲ ਦੀ ਬੈਲੇਂਸ ਸ਼ੀਟ ਜਾਂ ਆਈਟੀਆਰ"]] },
 
+{ t:["Step-by-step roadmap","चरण-दर-चरण रूपरेखा","ਕਦਮ-ਦਰ-ਕਦਮ ਰੂਪ-ਰੇਖਾ"],
+  scr:["How to use the app","ऐप कैसे चलाएँ","ਐਪ ਕਿਵੇਂ ਵਰਤੀਏ"],
+  rows:[{l:["1. Start","1. शुरू करें","1. ਸ਼ੁਰੂ ਕਰੋ"],v:["Dashboard → + New Project","डैशबोर्ड → + नई परियोजना","ਡੈਸ਼ਬੋਰਡ → + ਨਵਾਂ ਪ੍ਰੋਜੈਕਟ"],c:"fill"},
+        {l:["2. Fill five steps","2. पाँच चरण भरें","2. ਪੰਜ ਪੜਾਅ ਭਰੋ"],v:["Borrower → Activity → Loan → Sales → Terms","उधारकर्ता → गतिविधि → ऋण → बिक्री → शर्तें","ਕਰਜ਼ਦਾਰ → ਕੰਮ → ਕਰਜ਼ਾ → ਵਿਕਰੀ → ਸ਼ਰਤਾਂ"],c:"fill"},
+        {l:["3. Review assumptions","3. मान्यताएँ जाँचें","3. ਧਾਰਨਾਵਾਂ ਜਾਂਚੋ"],v:["Blue boxes may be changed","नीले खाने बदले जा सकते हैं","ਨੀਲੇ ਖਾਨੇ ਬਦਲ ਸਕਦੇ ਹੋ"],c:"def"},
+        {l:["4. Project cost","4. परियोजना लागत","4. ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ"],v:["Fix any difference · check viability","अंतर ठीक करें · व्यवहार्यता देखें","ਫ਼ਰਕ ਠੀਕ ਕਰੋ · ਵਿਹਾਰਕਤਾ ਵੇਖੋ"],c:"auto"},
+        {l:["5. Report","5. रिपोर्ट","5. ਰਿਪੋਰਟ"],v:["Read · Print · Share","पढ़ें · छापें · भेजें","ਪੜ੍ਹੋ · ਛਾਪੋ · ਭੇਜੋ"],c:"auto"}],
+  n:[["Here is the whole journey in five moves. First, start a new project from the Dashboard, or open a sample.","Second, fill the five steps: borrower, activity, loan, sales and repayment terms. Third, review the assumptions the app has suggested.","Fourth, on the project cost screen fix any difference and check bank viability. Fifth, open the report, then read, print or share it."],
+     ["पूरी यात्रा पाँच कदमों में। पहले डैशबोर्ड से नई परियोजना शुरू करें, या कोई नमूना खोलें।","दूसरे, पाँच चरण भरें: उधारकर्ता, गतिविधि, ऋण, बिक्री और चुकौती शर्तें। तीसरे, ऐप की सुझाई मान्यताएँ जाँचें।","चौथे, परियोजना लागत स्क्रीन पर कोई अंतर ठीक करें और बैंक व्यवहार्यता देखें। पाँचवें, रिपोर्ट खोलकर पढ़ें, छापें या भेजें।"],
+     ["ਪੂਰਾ ਸਫ਼ਰ ਪੰਜ ਕਦਮਾਂ ਵਿੱਚ। ਪਹਿਲਾਂ ਡੈਸ਼ਬੋਰਡ ਤੋਂ ਨਵਾਂ ਪ੍ਰੋਜੈਕਟ ਸ਼ੁਰੂ ਕਰੋ, ਜਾਂ ਕੋਈ ਨਮੂਨਾ ਖੋਲ੍ਹੋ।","ਦੂਜਾ, ਪੰਜ ਪੜਾਅ ਭਰੋ: ਕਰਜ਼ਦਾਰ, ਕੰਮ, ਕਰਜ਼ਾ, ਵਿਕਰੀ ਅਤੇ ਵਾਪਸੀ ਦੀਆਂ ਸ਼ਰਤਾਂ। ਤੀਜਾ, ਐਪ ਦੀਆਂ ਸੁਝਾਈਆਂ ਧਾਰਨਾਵਾਂ ਜਾਂਚੋ।","ਚੌਥਾ, ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ ਸਕਰੀਨ ’ਤੇ ਕੋਈ ਫ਼ਰਕ ਠੀਕ ਕਰੋ ਅਤੇ ਬੈਂਕ ਵਿਹਾਰਕਤਾ ਵੇਖੋ। ਪੰਜਵਾਂ, ਰਿਪੋਰਟ ਖੋਲ੍ਹ ਕੇ ਪੜ੍ਹੋ, ਛਾਪੋ ਜਾਂ ਭੇਜੋ।"]],
+  f:[["Not sure? Load a sample project and explore","Use the ← Back button at the top any time","Tap ▶ Guide on any screen to watch this again"],
+     ["अनिश्चित हों तो नमूना परियोजना खोलकर देखें","ऊपर ← वापस बटन कभी भी दबाएँ","किसी भी स्क्रीन पर ▶ गाइड दबाकर यह दोबारा देखें"],
+     ["ਯਕੀਨ ਨਾ ਹੋਵੇ ਤਾਂ ਨਮੂਨਾ ਪ੍ਰੋਜੈਕਟ ਖੋਲ੍ਹ ਕੇ ਵੇਖੋ","ਉੱਪਰ ← ਵਾਪਸ ਬਟਨ ਕਦੇ ਵੀ ਦਬਾਓ","ਕਿਸੇ ਵੀ ਸਕਰੀਨ ’ਤੇ ▶ ਗਾਈਡ ਦਬਾ ਕੇ ਇਹ ਦੁਬਾਰਾ ਵੇਖੋ"]] },
+
 { t:["Start with a sample project","पहले एक नमूना परियोजना देखें","ਪਹਿਲਾਂ ਇੱਕ ਨਮੂਨਾ ਪ੍ਰੋਜੈਕਟ ਵੇਖੋ"],
   scr:["Dashboard","डैशबोर्ड","ਡੈਸ਼ਬੋਰਡ"],
   rows:[{l:["Button","बटन","ਬਟਨ"],v:["Load Sample Projects","नमूना परियोजनाएँ लोड करें","ਨਮੂਨਾ ਪ੍ਰੋਜੈਕਟ ਲੋਡ ਕਰੋ"],c:"fill"},
@@ -1762,6 +1779,33 @@ const VG_SCENES = [
   f:[["DSCR: banks generally look for about 1.25 or more","If a check is red, go back and correct the input it points to","Print / Save PDF gives a full report; Share sends an HTML file","Sample (DEMO DATA) reports must never be submitted"],
      ["डीएससीआर: बैंक सामान्यतः लगभग 1.25 या अधिक देखते हैं","कोई जाँच लाल हो तो वापस जाकर संबंधित प्रविष्टि सुधारें","प्रिंट / पीडीएफ पूरी रिपोर्ट देता है; साझा करें एचटीएमएल फ़ाइल भेजता है","नमूना (DEMO DATA) रिपोर्ट कभी जमा न करें"],
      ["ਡੀਐਸਸੀਆਰ: ਬੈਂਕ ਆਮ ਤੌਰ ’ਤੇ ਲਗਭਗ 1.25 ਜਾਂ ਵੱਧ ਵੇਖਦੇ ਹਨ","ਕੋਈ ਜਾਂਚ ਲਾਲ ਹੋਵੇ ਤਾਂ ਵਾਪਸ ਜਾ ਕੇ ਸੰਬੰਧਿਤ ਐਂਟਰੀ ਠੀਕ ਕਰੋ","ਪ੍ਰਿੰਟ / ਪੀਡੀਐਫ਼ ਪੂਰੀ ਰਿਪੋਰਟ ਦਿੰਦਾ ਹੈ; ਸਾਂਝਾ ਕਰੋ ਇੱਕ ਐਚਟੀਐਮਐਲ ਫ਼ਾਈਲ ਭੇਜਦਾ ਹੈ","ਨਮੂਨਾ (DEMO DATA) ਰਿਪੋਰਟਾਂ ਕਦੇ ਜਮ੍ਹਾਂ ਨਾ ਕਰੋ"]] },
+
+{ t:["Books of Accounts – prepare books","बहीखाते – तैयार करें","ਬਹੀ-ਖਾਤੇ – ਤਿਆਰ ਕਰੋ"],
+  scr:["Books menu","बहीखाते मेनू","ਬਹੀ-ਖਾਤੇ ਮੇਨੂ"],
+  rows:[{l:["1. Download blank Excel format","1. खाली एक्सेल प्रारूप डाउनलोड करें","1. ਖਾਲੀ ਐਕਸਲ ਫਾਰਮੈਟ ਡਾਊਨਲੋਡ ਕਰੋ"],v:["⬇ Button","⬇ बटन","⬇ ਬਟਨ"],c:"fill"},
+        {l:["2. Fill the yellow cells","2. पीले खाने भरें","2. ਪੀਲੇ ਖਾਨੇ ਭਰੋ"],v:["Unit, year, P&L, Balance Sheet","इकाई, वर्ष, लाभ-हानि, तुलन पत्र","ਇਕਾਈ, ਸਾਲ, ਲਾਭ-ਹਾਨੀ, ਬੈਲੇਂਸ ਸ਼ੀਟ"],c:"fill"},
+        {l:["3. Upload the sheet","3. शीट अपलोड करें","3. ਸ਼ੀਟ ਅੱਪਲੋਡ ਕਰੋ"],v:["Or CSV, PDF, photo, bank statement","या CSV, PDF, फोटो, बैंक विवरण","ਜਾਂ CSV, PDF, ਫੋਟੋ, ਬੈਂਕ ਸਟੇਟਮੈਂਟ"],c:"fill"},
+        {l:["4. App builds the books","4. ऐप बहीखाते बनाती है","4. ਐਪ ਬਹੀ-ਖਾਤੇ ਬਣਾਉਂਦੀ ਹੈ"],v:["Ledgers · Trial balance · Statements","खाताबही · तलपट · विवरण","ਖਾਤਾ-ਬਹੀ · ਟ੍ਰਾਇਲ ਬੈਲੇਂਸ · ਵਿਵਰਣ"],c:"auto"}],
+  n:[["The Books button prepares the books of accounts and financial statements of an existing unit.","Download the blank Excel format, fill the yellow cells with the unit name, year, profit and loss and balance sheet figures, and upload it.","You can also upload a CSV, PDF, photo or bank statement. The app reads it and builds the ledgers, trial balance and statements."],
+     ["बहीखाते बटन चालू इकाई के बहीखाते और वित्तीय विवरण तैयार करता है।","खाली एक्सेल प्रारूप डाउनलोड करें, पीले खानों में इकाई का नाम, वर्ष, लाभ-हानि और तुलन पत्र के आँकड़े भरें और अपलोड करें।","आप CSV, PDF, फोटो या बैंक विवरण भी अपलोड कर सकते हैं। ऐप उसे पढ़कर खाताबही, तलपट और विवरण बना देती है।"],
+     ["ਬਹੀ-ਖਾਤੇ ਬਟਨ ਚਾਲੂ ਇਕਾਈ ਦੇ ਬਹੀ-ਖਾਤੇ ਅਤੇ ਵਿੱਤੀ ਵੇਰਵੇ ਤਿਆਰ ਕਰਦਾ ਹੈ।","ਖਾਲੀ ਐਕਸਲ ਫਾਰਮੈਟ ਡਾਊਨਲੋਡ ਕਰੋ, ਪੀਲੇ ਖਾਨਿਆਂ ਵਿੱਚ ਇਕਾਈ ਦਾ ਨਾਂ, ਸਾਲ, ਲਾਭ-ਹਾਨੀ ਅਤੇ ਬੈਲੇਂਸ ਸ਼ੀਟ ਦੇ ਅੰਕੜੇ ਭਰੋ ਅਤੇ ਅੱਪਲੋਡ ਕਰੋ।","ਤੁਸੀਂ CSV, PDF, ਫੋਟੋ ਜਾਂ ਬੈਂਕ ਸਟੇਟਮੈਂਟ ਵੀ ਅੱਪਲੋਡ ਕਰ ਸਕਦੇ ਹੋ। ਐਪ ਉਸਨੂੰ ਪੜ੍ਹ ਕੇ ਖਾਤਾ-ਬਹੀ, ਟ੍ਰਾਇਲ ਬੈਲੇਂਸ ਅਤੇ ਵੇਰਵੇ ਬਣਾ ਦਿੰਦੀ ਹੈ।"]],
+  f:[["Unit name is a must; the sheet is read exactly","No file? Start without a file and type the lines","Use a clear photo or PDF for scanned statements"],
+     ["इकाई का नाम ज़रूरी है; शीट सटीक पढ़ी जाती है","फ़ाइल नहीं? बिना फ़ाइल शुरू करें और पंक्तियाँ टाइप करें","स्कैन विवरण के लिए साफ़ फोटो या PDF दें"],
+     ["ਇਕਾਈ ਦਾ ਨਾਂ ਜ਼ਰੂਰੀ ਹੈ; ਸ਼ੀਟ ਸਹੀ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ","ਫ਼ਾਈਲ ਨਹੀਂ? ਬਿਨਾਂ ਫ਼ਾਈਲ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਲਾਈਨਾਂ ਟਾਈਪ ਕਰੋ","ਸਕੈਨ ਸਟੇਟਮੈਂਟ ਲਈ ਸਾਫ਼ ਫੋਟੋ ਜਾਂ PDF ਦਿਓ"]] },
+
+{ t:["Books – view, print and share","बहीखाते – देखें, छापें, भेजें","ਬਹੀ-ਖਾਤੇ – ਵੇਖੋ, ਛਾਪੋ, ਭੇਜੋ"],
+  scr:["Saved books","सहेजे बहीखाते","ਸੰਭਾਲੇ ਬਹੀ-ਖਾਤੇ"],
+  rows:[{l:["View","देखें","ਵੇਖੋ"],v:["Books and statements","बहीखाते व विवरण","ਬਹੀ-ਖਾਤੇ ਅਤੇ ਵੇਰਵੇ"],c:"auto"},
+        {l:["Print","प्रिंट","ਪ੍ਰਿੰਟ"],v:["Choose Save as PDF","Save as PDF चुनें","Save as PDF ਚੁਣੋ"],c:"fill"},
+        {l:["Share","साझा करें","ਸਾਂਝਾ ਕਰੋ"],v:["WhatsApp / e-mail / file","व्हाट्सऐप / ईमेल / फ़ाइल","ਵਟਸਐਪ / ਈਮੇਲ / ਫ਼ਾਈਲ"],c:"fill"},
+        {l:["Balance sheet tallies?","तुलन पत्र मिलता है?","ਬੈਲੇਂਸ ਸ਼ੀਟ ਮਿਲਦੀ ਹੈ?"],v:["✓ Tallied / ✗ Fix it","✓ मिलान ठीक / ✗ ठीक करें","✓ ਮਿਲਾਨ ਠੀਕ / ✗ ਠੀਕ ਕਰੋ"],c:"auto"},
+        {l:["Demo data","डेमो डेटा","ਡੈਮੋ ਡਾਟਾ"],v:["Four ready-made sets","चार तैयार नमूने","ਚਾਰ ਤਿਆਰ ਨਮੂਨੇ"],c:"def"}],
+  n:[["Saved books are listed below. Tap View to open the books and statements, Print to save a PDF, or Share to send them by WhatsApp or e-mail.","Each row shows whether the balance sheet tallies. If it does not, the app shows the difference so you can fix it before printing.","To practise, load the demo books. Every output is marked reconstructed and unaudited."],
+     ["सहेजे बहीखाते नीचे सूची में दिखते हैं। देखें दबाकर बहीखाते और विवरण खोलें, प्रिंट से PDF सहेजें, या साझा करें से व्हाट्सऐप या ईमेल पर भेजें।","हर पंक्ति बताती है कि तुलन पत्र मिलता है या नहीं। न मिले तो ऐप अंतर दिखाती है ताकि छापने से पहले ठीक किया जा सके।","अभ्यास के लिए डेमो बहीखाते लोड करें। हर आउटपुट पर पुनर्निर्मित व अलेखापरीक्षित लिखा रहता है।"],
+     ["ਸੰਭਾਲੇ ਬਹੀ-ਖਾਤੇ ਹੇਠਾਂ ਸੂਚੀ ਵਿੱਚ ਦਿਖਦੇ ਹਨ। ਵੇਖੋ ਦਬਾ ਕੇ ਬਹੀ-ਖਾਤੇ ਅਤੇ ਵੇਰਵੇ ਖੋਲ੍ਹੋ, ਪ੍ਰਿੰਟ ਨਾਲ PDF ਸੰਭਾਲੋ, ਜਾਂ ਸਾਂਝਾ ਕਰੋ ਨਾਲ ਵਟਸਐਪ ਜਾਂ ਈਮੇਲ ’ਤੇ ਭੇਜੋ।","ਹਰ ਕਤਾਰ ਦੱਸਦੀ ਹੈ ਕਿ ਬੈਲੇਂਸ ਸ਼ੀਟ ਮਿਲਦੀ ਹੈ ਜਾਂ ਨਹੀਂ। ਨਾ ਮਿਲੇ ਤਾਂ ਐਪ ਫ਼ਰਕ ਦਿਖਾਉਂਦੀ ਹੈ ਤਾਂ ਜੋ ਛਾਪਣ ਤੋਂ ਪਹਿਲਾਂ ਠੀਕ ਕੀਤਾ ਜਾ ਸਕੇ।","ਅਭਿਆਸ ਲਈ ਡੈਮੋ ਬਹੀ-ਖਾਤੇ ਲੋਡ ਕਰੋ। ਹਰ ਆਉਟਪੁੱਟ ’ਤੇ ਪੁਨਰ-ਨਿਰਮਿਤ ਅਤੇ ਅਣ-ਆਡਿਟ ਲਿਖਿਆ ਰਹਿੰਦਾ ਹੈ।"]],
+  f:[["Fix any difference before printing","Print → choose Save as PDF","Demo books can be removed any time"],
+     ["छापने से पहले हर अंतर ठीक करें","प्रिंट → Save as PDF चुनें","डेमो बहीखाते कभी भी हटाए जा सकते हैं"],
+     ["ਛਾਪਣ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਫ਼ਰਕ ਠੀਕ ਕਰੋ","ਪ੍ਰਿੰਟ → Save as PDF ਚੁਣੋ","ਡੈਮੋ ਬਹੀ-ਖਾਤੇ ਕਦੇ ਵੀ ਹਟਾਏ ਜਾ ਸਕਦੇ ਹਨ"]] },
 
 { t:["Save, back up and share","सहेजें, बैकअप लें व साझा करें","ਸੇਵ ਕਰੋ, ਬੈਕਅੱਪ ਲਓ ਅਤੇ ਸਾਂਝਾ ਕਰੋ"],
   scr:["Dashboard","डैशबोर्ड","ਡੈਸ਼ਬੋਰਡ"],
@@ -2748,6 +2792,58 @@ function addMics(){
   }
 }
 new MutationObserver(()=>{ try{ addMics(); }catch(e){} }).observe(document.documentElement,{childList:true,subtree:true});
+
+/* ============================================================
+   NAVIGATION: universal Back button + "▶ Guide" (opens the video guide at the scene for the current screen)
+   ============================================================ */
+let _lastMain = null;
+function navBack(){
+  const r=currentScreenRenderer;
+  if(r===renderWizard){ if(wizardStep>1){ wizardBack(); } else goDashboard(); }
+  else if(r===renderAssumptions){ wizardStep=5; renderWizard(); }
+  else if(r===renderProjectCost){ renderAssumptions(); }
+  else if(r===drawReport){ renderProjectCost(); }
+  else if(r===renderBooksView||r===renderFsWorkspace||r===renderBankWorkspace){ renderBooksMenu(); }
+  else if(r===renderDashboard){ return; }
+  else { /* Help, Settings, Video Guide, Books menu: return to where the user came from */
+    const m=_lastMain; const go=f=>(f===drawReport?renderReportScreen:f)();
+    if(r===renderBooksMenu || !m || (!current && [renderWizard,renderAssumptions,renderProjectCost,drawReport,renderBooksView,renderFsWorkspace,renderBankWorkspace].includes(m))) { if(r===renderBooksMenu&&m&&m!==renderBooksMenu&&current&&[renderWizard,renderAssumptions,renderProjectCost,drawReport].includes(m)){ go(m); } else goDashboard(); }
+    else go(m);
+  }
+}
+function guideSceneFor(){
+  const r=currentScreenRenderer, ix=t=>Math.max(0,VG_SCENES.findIndex(s=>s.t[0]===t));
+  if(r===renderDashboard) return ix('Step-by-step roadmap');
+  if(r===renderWizard){
+    const ex=current&&current.borrower&&current.borrower.existing==='Existing';
+    return ix(['','Step 1 – Borrower details','Step 2 – Business activity','Step 3 – Loan requirement','Step 4 – Sales projection','Step 5 – Interest and repayment'][wizardStep]||'Step 1 – Borrower details');
+  }
+  if(r===renderAssumptions) return ix('Review the assumptions');
+  if(r===renderProjectCost) return ix('Project cost and means of finance');
+  if(r===drawReport) return ix('Read and print the report');
+  if(r===renderBooksMenu||r===renderBooksView||r===renderFsWorkspace||r===renderBankWorkspace) return ix(r===renderBooksMenu?'Books of Accounts – prepare books':'Books – view, print and share');
+  if(r===openSettingsScreen) return ix('Save, back up and share');
+  return 0;
+}
+function openGuideForScreen(){
+  const i=guideSceneFor(); const prev=currentScreenRenderer;
+  if(prev!==openVideoGuide && prev!==openHelpScreen && prev!==openSettingsScreen) _lastMain=prev;
+  if(currentScreenRenderer===renderWizard){ try{ persistWizardStep(); }catch(e){} }
+  openVideoGuide(); vgGo(i);
+}
+function navUi(){
+  const r=currentScreenRenderer, hi=LANG==='hi';
+  if([renderDashboard,renderWizard,renderAssumptions,renderProjectCost,drawReport,renderBooksMenu,renderBooksView,renderFsWorkspace,renderBankWorkspace].includes(r)) _lastMain=r;
+  const bb=document.getElementById('backBtn'); if(bb){ bb.style.display=(r&&r!==renderDashboard)?'':'none'; bb.textContent='← '+(hi?'वापस':'Back'); }
+  const gb=document.getElementById('guideBtn'); if(gb) gb.textContent='▶ '+(hi?'गाइड':'Guide');
+  const area=document.getElementById('mainArea');
+  if(area && r && r!==openVideoGuide && r!==openHelpScreen && !area.querySelector('.guide-chip')){
+    const d=document.createElement('div'); d.className='guide-chip no-print';
+    d.innerHTML=`<button class="btn secondary" onclick="openGuideForScreen()">▶ ${hi?'देखें: इस स्क्रीन का उपयोग कैसे करें (वीडियो गाइड)':'Watch: how to use this screen (video guide)'}</button>`;
+    area.insertBefore(d,area.firstChild);
+  }
+}
+window.addEventListener('DOMContentLoaded',()=>{ new MutationObserver(()=>{ try{ navUi(); }catch(e){} }).observe(document.getElementById('mainArea'),{childList:true}); });
 
 function goToAssumptions(){ persistWizardStep(); if(!reconGate('all',goToAssumptions)) return; renderAssumptions(); }
 
