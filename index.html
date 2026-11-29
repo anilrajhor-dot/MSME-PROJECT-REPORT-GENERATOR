@@ -108,6 +108,12 @@ table tr.total td{font-weight:700;background:#f3efe2;}
 .warn-box{background:#fdeceb;border-left:4px solid var(--red);padding:10px 12px;font-size:13px;margin:10px 0;border-radius:0 4px 4px 0;}
 .emi-box{background:#eef4ee;border-left:4px solid var(--green);padding:10px 12px;font-size:14px;margin:10px 0;border-radius:0 4px 4px 0;font-weight:700;color:var(--navy-dark);}
 .mismatch{color:var(--red);font-weight:800;}
+.rc-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:14px;}
+.rc-box{background:#fff;border-top:6px solid var(--red);border-radius:8px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.4);}
+.rc-box h3{color:var(--red);margin:0 0 6px;}
+.rc-item{background:#fdeceb;border-left:4px solid var(--red);padding:10px 12px;margin:10px 0;border-radius:0 4px 4px 0;}
+.rc-reason{font-weight:700;color:#7a2418;font-size:14px;margin-bottom:8px;}
+.rc-fixes{display:flex;flex-wrap:wrap;gap:6px;}.rc-fix{font-size:13px;}
 tr.mismatch-row td{background:#fdeceb;}
 .mismatch-box{background:#fdeceb;border-left:4px solid var(--red);padding:10px 12px;font-size:13px;margin:10px 0;border-radius:0 4px 4px 0;color:#7a2418;}
 .dev-credit{background:var(--navy);color:#fff;padding:10px 14px;border-radius:var(--radius);font-size:13px;font-weight:600;margin-bottom:14px;text-align:center;}
@@ -1609,6 +1615,19 @@ const VG_SCENES = [
      ["घटकों का योग 100% होना चाहिए (ऐप योग दिखाता है)","किराये का परिसर: भूमि 0%, भवन कम रखें","प्रवर्तक मार्जिन: डिफ़ॉल्ट 25% है – बैंक जितना माँगे उतना भरें","अपना योगदान नकद, मौजूदा औज़ार या स्टॉक हो सकता है – प्रमाण तैयार रखें"],
      ["ਹਿੱਸਿਆਂ ਦਾ ਜੋੜ 100% ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ (ਐਪ ਜੋੜ ਦਿਖਾਉਂਦੀ ਹੈ)","ਕਿਰਾਏ ਦੀ ਥਾਂ: ਜ਼ਮੀਨ 0%, ਇਮਾਰਤ ਘੱਟ ਰੱਖੋ","ਆਪਣਾ ਹਿੱਸਾ: ਮੁੱਢਲਾ 25% ਹੈ – ਬੈਂਕ ਜਿੰਨਾ ਮੰਗੇ ਓਨਾ ਭਰੋ","ਆਪਣਾ ਯੋਗਦਾਨ ਨਕਦ, ਮੌਜੂਦਾ ਸੰਦ ਜਾਂ ਸਟਾਕ ਹੋ ਸਕਦਾ ਹੈ – ਸਬੂਤ ਤਿਆਰ ਰੱਖੋ"]] },
 
+{ t:["Difference pop-up and Fix it","अंतर पॉप-अप व 'ठीक करें'","ਫ਼ਰਕ ਪੌਪ-ਅੱਪ ਅਤੇ 'ਠੀਕ ਕਰੋ'"],
+  scr:["Difference found","अंतर पाया गया","ਫ਼ਰਕ ਮਿਲਿਆ"],
+  rows:[{l:["Total loan vs Term + WC","कुल ऋण बनाम मीयादी + WC","ਕੁੱਲ ਕਰਜ਼ਾ ਬਨਾਮ ਮਿਆਦੀ + WC"],v:["Must be equal","बराबर होना चाहिए","ਬਰਾਬਰ ਹੋਣਾ ਚਾਹੀਦਾ"],c:"auto"},
+        {l:["Balance sheet","तुलन पत्र","ਬੈਲੇਂਸ ਸ਼ੀਟ"],v:["Assets = Net worth + Liabilities","संपत्ति = निवल मूल्य + देयताएँ","ਸੰਪਤੀ = ਨੈੱਟ ਵਰਥ + ਦੇਣਦਾਰੀਆਂ"],c:"auto"},
+        {l:["Fixed-asset split","स्थिर संपत्ति विभाजन","ਸਥਿਰ ਸੰਪਤੀ ਵੰਡ"],v:["Total 100%","कुल 100%","ਕੁੱਲ 100%"],c:"auto"},
+        {l:["Fix it button","ठीक करें बटन","ਠੀਕ ਕਰੋ ਬਟਨ"],v:["Corrects and continues","सुधारकर आगे बढ़ाता है","ਸੁਧਾਰ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦਾ"],c:"fill"}],
+  n:[["Whenever an entry does not match, a pop-up appears at once and tells you the reason with the exact amounts.","Press the Fix it button to correct the figure, or choose Go to field and change it yourself.","You cannot move to the next step, or make the report, until every difference is cleared."],
+     ["जब भी कोई प्रविष्टि मेल नहीं खाती, तुरंत पॉप-अप आता है और सही राशियों के साथ कारण बताता है।","आँकड़ा सुधारने के लिए ठीक करें बटन दबाएँ, या फ़ील्ड पर जाएँ चुनकर स्वयं बदलें।","जब तक हर अंतर दूर नहीं होता, आप अगले चरण पर नहीं जा सकते और रिपोर्ट नहीं बन सकती।"],
+     ["ਜਦੋਂ ਵੀ ਕੋਈ ਐਂਟਰੀ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ, ਪੌਪ-ਅੱਪ ਤੁਰੰਤ ਆਉਂਦਾ ਹੈ ਅਤੇ ਸਹੀ ਰਕਮਾਂ ਨਾਲ ਕਾਰਨ ਦੱਸਦਾ ਹੈ।","ਅੰਕੜਾ ਸੁਧਾਰਨ ਲਈ ਠੀਕ ਕਰੋ ਬਟਨ ਦਬਾਓ, ਜਾਂ ਫ਼ੀਲਡ ’ਤੇ ਜਾਓ ਚੁਣ ਕੇ ਆਪ ਬਦਲੋ।","ਜਦੋਂ ਤੱਕ ਹਰ ਫ਼ਰਕ ਦੂਰ ਨਹੀਂ ਹੁੰਦਾ, ਤੁਸੀਂ ਅਗਲੇ ਪੜਾਅ ’ਤੇ ਨਹੀਂ ਜਾ ਸਕਦੇ ਅਤੇ ਰਿਪੋਰਟ ਨਹੀਂ ਬਣ ਸਕਦੀ।"]],
+  f:[["Read which figure Fix it will change before pressing","If your original figure is right, correct the other figure","Existing units: keep the balance sheet tallied"],
+     ["दबाने से पहले पढ़ें कि ठीक करें किस आँकड़े को बदलेगा","यदि आपका मूल आँकड़ा सही है तो दूसरा आँकड़ा सुधारें","चालू इकाई: तुलन पत्र का मिलान रखें"],
+     ["ਦਬਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਪੜ੍ਹੋ ਕਿ ਠੀਕ ਕਰੋ ਕਿਹੜਾ ਅੰਕੜਾ ਬਦਲੇਗਾ","ਜੇ ਤੁਹਾਡਾ ਅੰਕੜਾ ਸਹੀ ਹੈ ਤਾਂ ਦੂਜਾ ਅੰਕੜਾ ਸੁਧਾਰੋ","ਚਾਲੂ ਇਕਾਈ: ਬੈਲੇਂਸ ਸ਼ੀਟ ਦਾ ਮੇਲ ਰੱਖੋ"]] },
+
 { t:["Read and print the report","रिपोर्ट देखें व प्रिंट करें","ਰਿਪੋਰਟ ਵੇਖੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ"],
   scr:["Report","रिपोर्ट","ਰਿਪੋਰਟ"],
   rows:[{l:["Application tab","आवेदन टैब","ਅਰਜ਼ੀ ਟੈਬ"],v:["Bank name · Place · Date","बैंक का नाम · स्थान · तिथि","ਬੈਂਕ ਦਾ ਨਾਂ · ਥਾਂ · ਤਾਰੀਖ਼"],c:"fill"},
@@ -1871,6 +1890,8 @@ function saveSettingsScreen(){
     interestRatePct:+val('s_rate'), tenureYears:+val('s_tenure'), moratoriumMonths:+val('s_mora'), instalmentFreq:"Monthly",
     loanMismatchTolerancePct:+val('s_loanTol'), maxSalesGrowthPct:+val('s_maxGrowth'), wcMethodDivergencePct:+val('s_wcDiv')
   };
+  { const sm=s.fixedAssetSplit, tot=Object.values(sm).reduce((a,b)=>a+b,0);
+    if(Math.abs(tot-100)>0.5){ const d=100-tot; showRecon([{custom:true,step:null,field:'s_land',en:'Default fixed-asset split adds up to '+tot+'%, not 100%. Difference: '+Math.abs(d)+'%.',hi:'डिफ़ॉल्ट स्थिर संपत्ति विभाजन '+tot+'% है, 100% नहीं। अंतर: '+Math.abs(d)+'%।',fixes:[{en:'Adjust "Other Fixed Assets" to '+(sm.other+d)+'%',hi:'"अन्य स्थिर संपत्ति" '+(sm.other+d)+'% करें',fn:()=>{ document.getElementById('s_other').value=sm.other+d; saveSettingsScreen(); }}]}]); return; } }
   saveSettingsObj(s);
   alert("Default assumptions saved.");
   goDashboard();
@@ -1912,6 +1933,13 @@ function openHelpScreen(){
     ["h_assump", hi?"मान्यताएँ (Assumptions)":"Assumptions",
       hi?`<p>चुनी गई गतिविधि के आधार पर, ऐप कर्मचारी लागत, किराया, बिजली, स्टॉक अवधि जैसी मान्यताएँ स्वतः भर देता है (नीले रंग में)। यदि वास्तविक आंकड़े अलग हों तो इन्हें बदला जा सकता है — बदलते ही पूरी रिपोर्ट तुरंत पुनर्गणित हो जाती है।</p>`
        :`<p>Based on the selected activity, the app fills in assumptions like employee cost, rent, electricity and stock days automatically (shown in blue). These can be changed if actual figures differ — the whole report recalculates instantly.</p>`],
+    ["h_recon", hi?"अंतर की जाँच व 'ठीक करें' (Fix it)":"Difference check & 'Fix it'",
+      hi?`<p>किसी भी प्रविष्टि में अंतर होते ही स्क्रीन पर <b>चेतावनी पॉप-अप</b> आता है, जिसमें कारण (वास्तविक राशियों सहित) और <b>ठीक करें</b> बटन होता है। अंतर ठीक किए बिना कोई चरण, समीक्षा या रिपोर्ट पूर्ण नहीं हो सकती।</p>
+       <p><b>कौन-सी जाँच:</b> कुल ऋण = मीयादी ऋण + कार्यशील पूँजी; शुद्ध लाभ ≤ बिक्री − लागत − व्यय − मूल्यह्रास − ब्याज; तुलन पत्र का मिलान (संपत्तियाँ = निवल मूल्य + देयताएँ); पिछले वर्ष/प्रारंभिक तुलन पत्र; मोराटोरियम &lt; अवधि; स्थिर संपत्ति विभाजन = 100% (परियोजना लागत व सेटिंग्स); अंतिम रिपोर्ट जाँच।</p>
+       <div class="staff-box"><b>सुझाव:</b> "ठीक करें" से पहले पढ़ें कि कौन-सा आँकड़ा बदलेगा। यदि आपका मूल आँकड़ा सही है तो "मैं खुद ठीक करूँगा" दबाकर दूसरा आँकड़ा सुधारें।</div>`
+       :`<p>The moment any entry does not reconcile, a <b>pop-up</b> appears with the reason (using your actual figures) and a <b>Fix it</b> button. No step, review or report can be completed until every difference is fixed.</p>
+       <p><b>What is checked:</b> Total loan = Term Loan + Working Capital; Net Profit ≤ Sales − Cost − Expenses − Depreciation − Interest; Balance Sheet tally (Assets = Net Worth + Liabilities); past-year / opening balance sheets; Moratorium &lt; tenure; Fixed-asset split = 100% (Project Cost and Settings); final report checks.</p>
+       <div class="staff-box"><b>Tip:</b> Read which figure the Fix button will change before pressing it. If your original figure is the correct one, choose "I will correct it myself" and amend the other figure instead.</div>`],
     ["h_report", hi?"रिपोर्ट के भाग":"Report Sections",
       hi?`<p>रिपोर्ट में एक <b>बैंक हेतु आवेदन पत्र</b> (बैंक नाम व स्थान संपादन-योग्य), आवरण पृष्ठ, कार्यकारी सारांश, लाभ-हानि, तुलन पत्र, नकदी प्रवाह, कार्यशील पूंजी, ऋण चुकौती अनुसूची, वित्तीय अनुपात, सम-विच्छेद विश्लेषण व एक तैयारी सूची शामिल है। "पूर्ण रिपोर्ट देखें" पर क्लिक कर सभी खंड एक साथ देखें और प्रिंट/पीडीएफ करें।</p>`
        :`<p>The report includes a <b>Loan Application to the Bank</b> (with editable bank name and place), Cover Page, Executive Summary, P&amp;L, Balance Sheet, Cash Flow, Working Capital, Repayment Schedule, Ratios, Break-even Analysis and a Readiness Checklist. Use "View Full Report" to see every section together and print/save as PDF.</p>`],
@@ -2118,6 +2146,7 @@ function wizardNext(){
     current.activityName = nm; current.activityModel = val('w_customModel');
   }
   if(wizardStep===3 && !val('w_loanTotal')){ alert("Please enter the total loan required. / कृपया कुल आवश्यक ऋण दर्ज करें।"); return; }
+  if(!reconGate(['','actuals','','loan','','terms'][wizardStep]||'none',wizardNext)) return;
   wizardStep++; renderWizard();
 }
 function persistWizardStep(){
@@ -2154,7 +2183,152 @@ function persistWizardStep(){
     current.loanTerms = { interestRatePct:Math.max(0,+val('w_rate')||0), tenureYears:Math.max(1,+val('w_tenure')||1), moratoriumMonths:Math.max(0,+val('w_mora')||0), instalmentFreq:val('w_freq') };
   }
 }
-function goToAssumptions(){ persistWizardStep(); renderAssumptions(); }
+/* ============================================================
+   RECONCILIATION GATE — any difference pops up with reason + Fix button; nothing completes while one exists
+   ============================================================ */
+function rcN(n){ return inr(Math.round(n)); }
+function rcSetSplit(s){ current.settings.fixedAssetSplit = s; }
+function validateEntries(scope){
+  const hi = LANG==='hi', out = [];
+  const add = (o)=>out.push(o);
+  if(!current) return out;
+  const all = scope==='all';
+  /* 1. Loan: Total = Term Loan + Working Capital */
+  if(all || scope==='loan'){
+    const L = current.loan||{}, T=R(L.total), tl=R(L.termLoan), wc=R(L.wcLoan);
+    if(T>0 && (tl>0||wc>0) && Math.abs(tl+wc-T)>=1){
+      const d = T-(tl+wc), fixes=[];
+      fixes.push({en:'Make Total = Term Loan + WC ('+rcN(tl+wc)+')', hi:'कुल = टर्म लोन + WC ('+rcN(tl+wc)+') करें', fn:()=>{ current.loan.total=tl+wc; }});
+      if(tl>0 && T-tl>=0) fixes.push({en:'Set WC Loan = Total − Term Loan ('+rcN(T-tl)+')', hi:'WC ऋण = कुल − टर्म लोन ('+rcN(T-tl)+') करें', fn:()=>{ current.loan.wcLoan=T-tl; }});
+      if(wc>0 && T-wc>=0) fixes.push({en:'Set Term Loan = Total − WC ('+rcN(T-wc)+')', hi:'टर्म लोन = कुल − WC ('+rcN(T-wc)+') करें', fn:()=>{ current.loan.termLoan=T-wc; }});
+      add({step:3, field:'w_loanTotal',
+        en:'Total Loan '+rcN(T)+' does not equal Term Loan '+rcN(tl)+' + Working Capital '+rcN(wc)+' = '+rcN(tl+wc)+'. Difference: '+rcN(Math.abs(d))+(d>0?' short':' excess')+'.',
+        hi:'कुल ऋण '+rcN(T)+' = टर्म लोन '+rcN(tl)+' + कार्यशील पूँजी '+rcN(wc)+' = '+rcN(tl+wc)+' के बराबर नहीं है। अंतर: '+rcN(Math.abs(d))+'।', fixes});
+    }
+  }
+  /* 2. Existing unit actuals */
+  if((all || scope==='actuals') && current.borrower && current.borrower.existing==='Existing' && current.actuals && R(current.actuals.sales)>0){
+    const a=current.actuals, tax=(getSettings().taxRatePct||0)/100;
+    const pbt = R(a.sales)-R(a.costOfSales)-R(a.operatingExpenses)-R(a.depreciation)-R(a.interestPaid);
+    if(R(a.netProfit)>pbt+1){
+      const np = Math.round(pbt>0? pbt*(1-tax) : pbt);
+      add({step:1, field:'w_ac_netProfit',
+        en:'Net Profit '+rcN(a.netProfit)+' is more than Sales − Cost of Sales − Expenses − Depreciation − Interest = '+rcN(pbt)+'. Profit cannot exceed this figure.',
+        hi:'शुद्ध लाभ '+rcN(a.netProfit)+' बिक्री − बिक्री लागत − व्यय − मूल्यह्रास − ब्याज = '+rcN(pbt)+' से अधिक है। लाभ इससे अधिक नहीं हो सकता।',
+        fixes:[{en:'Set Net Profit = '+rcN(np)+' (after tax)', hi:'शुद्ध लाभ = '+rcN(np)+' (कर के बाद) करें', fn:()=>{ current.actuals.netProfit=np; }}]});
+    }
+    const assets=R(a.netFixedAssets)+R(a.inventory)+R(a.receivables)+R(a.cashBank)+R(a.otherCurrentAssets);
+    const liab=R(a.netWorth)+R(a.termLoanOS)+R(a.wcBorrowingOS)+R(a.tradeCreditors)+R(a.otherCurrentLiab);
+    if(assets>0 && Math.abs(assets-liab)>=2){
+      const nw=assets-(R(a.termLoanOS)+R(a.wcBorrowingOS)+R(a.tradeCreditors)+R(a.otherCurrentLiab));
+      const fx=[{en:'Set Net Worth = '+rcN(nw)+' (balancing figure)', hi:'निवल मूल्य = '+rcN(nw)+' (संतुलन राशि) करें', fn:()=>{ current.actuals.netWorth=nw; }}];
+      const cash=R(a.cashBank)+(liab-assets);
+      if(cash>=0) fx.push({en:'Set Cash & Bank = '+rcN(cash)+' instead', hi:'इसके बजाय नकद व बैंक = '+rcN(cash)+' करें', fn:()=>{ current.actuals.cashBank=cash; }});
+      add({step:1, field:'w_ac_netWorth',
+        en:'Balance Sheet does not tally: Assets '+rcN(assets)+' vs Net Worth + Liabilities '+rcN(liab)+'. Difference: '+rcN(Math.abs(assets-liab))+'.',
+        hi:'तुलन पत्र नहीं मिल रहा: संपत्तियाँ '+rcN(assets)+' बनाम निवल मूल्य + देयताएँ '+rcN(liab)+'। अंतर: '+rcN(Math.abs(assets-liab))+'।', fixes:fx});
+    }
+    /* past-year / opening balance sheets and books */
+    try{
+      const B = buildBooks(current);
+      if(B.enabled && B.errors && B.errors.length){
+        B.errors.forEach(e=>{
+          const fixes = (e.fix && e.fix.set) ? [{en:'Fix automatically', hi:'अपने-आप ठीक करें', fn:()=>{ const h=getHistory(current); const o=e.fix.set==='actuals'?current.actuals:h[e.fix.set];
+            o.netWorth=R(o.netFixedAssets)+R(o.inventory)+R(o.receivables)+R(o.cashBank)+R(o.otherCurrentAssets)-R(o.termLoanOS)-R(o.wcBorrowingOS)-R(o.tradeCreditors)-R(o.otherCurrentLiab); if(e.fix.set==='opening') h.openingAssumed=false; }}] : [];
+          add({step:1, field:null, en:e.en, hi:e.hi, fixes});
+        });
+      }
+    }catch(x){}
+  }
+  /* 3. Loan terms */
+  if((all || scope==='terms') && current.loanTerms){
+    const t=current.loanTerms, mo=t.tenureYears*12;
+    if(t.moratoriumMonths>=mo){
+      const m=Math.min(6,Math.floor(mo/2));
+      add({step:5, field:'w_mora', en:'Moratorium '+t.moratoriumMonths+' months is not less than total tenure '+mo+' months — no repayment period is left.',
+        hi:'मोराटोरियम '+t.moratoriumMonths+' माह कुल अवधि '+mo+' माह से कम नहीं है — चुकौती के लिए कोई अवधि नहीं बचती।',
+        fixes:[{en:'Set moratorium to '+m+' months', hi:'मोराटोरियम '+m+' माह करें', fn:()=>{ t.moratoriumMonths=m; }},
+               {en:'Set tenure to '+Math.ceil((t.moratoriumMonths+12)/12)+' years', hi:'अवधि '+Math.ceil((t.moratoriumMonths+12)/12)+' वर्ष करें', fn:()=>{ t.tenureYears=Math.ceil((t.moratoriumMonths+12)/12); }}]});
+    }
+  }
+  /* 4. Fixed-asset split must be 100% */
+  if(all || scope==='split'){
+    const sp=current.settings.fixedAssetSplit, keys=['land','building','machinery','furniture','vehicle','preliminary','other'];
+    const sum=keys.reduce((s,k)=>s+R(sp[k]),0);
+    if(Math.abs(sum-100)>0.5){
+      const d=100-sum, fixes=[];
+      if(R(sp.other)+d>=0) fixes.push({en:'Adjust "Other Fixed Assets" by '+(d>0?'+':'')+d+'% to make 100%', hi:'"अन्य स्थिर संपत्ति" में '+(d>0?'+':'')+d+'% समायोजित कर 100% करें', fn:()=>{ const n=Object.assign({},sp); n.other=R(sp.other)+d; rcSetSplit(n); }});
+      if(sum>0) fixes.push({en:'Scale all components proportionally to 100%', hi:'सभी घटकों को अनुपात में 100% करें', fn:()=>{ const n={}; let t=0; keys.forEach(k=>{ n[k]=Math.round(R(sp[k])*100/sum); t+=n[k]; }); n.machinery+=100-t; rcSetSplit(n); }});
+      add({step:'pc', field:'pc_land', en:'Fixed-asset split adds up to '+sum.toFixed(0)+'%, not 100%. Difference: '+Math.abs(d).toFixed(0)+'%.', hi:'स्थिर संपत्ति का विभाजन '+sum.toFixed(0)+'% है, 100% नहीं। अंतर: '+Math.abs(d).toFixed(0)+'%।', fixes});
+    }
+  }
+  /* 5. Final gate: whole-report checks */
+  if(scope==='final'){
+    const c=calculate(current);
+    c.checklist.filter(x=>!x.pass && !x.info && x.key!=='chkReady').forEach(x=>{
+      add({step:null, field:null, en:'Report check failed: '+CHK_LABELS[x.key][0], hi:'रिपोर्ट जाँच विफल: '+CHK_LABELS[x.key][1], fixes:[]});
+    });
+  }
+  return out;
+}
+/* Popup */
+let _rcIssues=[];
+function closeRecon(){ const m=document.getElementById('rcModal'); if(m) m.remove(); }
+function showRecon(issues, onClear){
+  closeRecon(); _rcIssues=issues; window._rcOnClear=onClear||null;
+  const hi=LANG==='hi';
+  const body=issues.map((it,i)=>`<div class="rc-item"><div class="rc-reason">⚠ ${hi?it.hi:it.en}</div>
+    <div class="rc-fixes">${it.fixes.map((f,j)=>`<button class="btn gold rc-fix" onclick="rcFix(${i},${j})">🔧 ${hi?'ठीक करें':'Fix it'}: ${hi?f.hi:f.en}</button>`).join('')}
+    ${it.field||it.step?`<button class="btn secondary" onclick="rcGoto(${i})">${hi?'फ़ील्ड पर जाएँ':'Go to field'}</button>`:''}</div></div>`).join('');
+  const m=document.createElement('div'); m.id='rcModal'; m.className='rc-overlay';
+  m.innerHTML=`<div class="rc-box" role="alertdialog"><h3>⛔ ${hi?'अंतर पाया गया — आगे नहीं बढ़ सकते':'Difference found — cannot continue'}</h3>
+    <p class="small">${hi?'जब तक अंतर ठीक नहीं होता, यह प्रविष्टि पूर्ण नहीं मानी जाएगी।':'This entry cannot be completed until the difference is fixed.'}</p>${body}
+    <div class="btnrow"><button class="btn secondary" onclick="closeRecon()">${hi?'मैं खुद ठीक करूँगा':'I will correct it myself'}</button></div></div>`;
+  document.body.appendChild(m);
+}
+function rcFix(i,j){
+  const it=_rcIssues[i]; if(!it) return;
+  it.fixes[j].fn();
+  if(it.custom){ closeRecon(); return; }
+  if(currentScreenRenderer===renderWizard){ renderWizard(); }
+  else if(currentScreenRenderer) currentScreenRenderer();
+  const scope=window._rcScope||'all', cb=window._rcOnClear;
+  const left=validateEntries(scope);
+  if(left.length) showRecon(left, cb); else { closeRecon(); if(cb){ window._rcOnClear=null; cb(); } }
+}
+function rcGoto(i){
+  const it=_rcIssues[i]; closeRecon();
+  if(it.step==='pc'){ if(currentScreenRenderer!==renderProjectCost) renderProjectCost(); }
+  else if(typeof it.step==='number' && currentScreenRenderer===renderWizard && wizardStep!==it.step){ wizardStep=it.step; renderWizard(); }
+  else if(typeof it.step==='number' && currentScreenRenderer!==renderWizard){ wizardStep=it.step; renderWizard(); }
+  setTimeout(()=>{ const e=it.field&&document.getElementById(it.field); if(e){ e.scrollIntoView({block:'center'}); e.focus(); e.style.outline='3px solid #c0392b'; } },60);
+}
+/* Run a gate: returns true if clear; else shows popup */
+function reconGate(scope, onClear){
+  window._rcScope=scope;
+  const iss=validateEntries(scope);
+  if(iss.length){ showRecon(iss,onClear); return false; }
+  return true;
+}
+/* Immediate popup on edit */
+document.addEventListener('change', function(ev){
+  const t=ev.target; if(!t||!t.id||!current) return;
+  if(document.getElementById('rcModal')) return;
+  let scope=null;
+  if(currentScreenRenderer===renderWizard){
+    if(/^w_(loanTotal|termLoan|wcLoan)$/.test(t.id)) scope='loan';
+    else if(/^w_ac_/.test(t.id) || /^w_h[po]_/.test(t.id)) scope='actuals';
+    else if(/^w_(tenure|mora)$/.test(t.id)) scope='terms';
+    if(!scope) return;
+    persistWizardStep();
+  } else if(/^pc_/.test(t.id)){ return; /* handled in updateProjectCostSettings */ }
+  else return;
+  /* for live popups, wait until the related entries are all filled in */
+  if(scope==='actuals'){ const a=current.actuals||{}; if(!(R(a.sales)>0 && (R(a.netFixedAssets)||R(a.inventory)||R(a.cashBank)||R(a.receivables)) && R(a.netWorth)) && !/^w_ac_(sales|cos|opex|depr|interest|netProfit)$/.test(t.id)) return; }
+  reconGate(scope);
+}, true);
+
+function goToAssumptions(){ persistWizardStep(); if(!reconGate('all',goToAssumptions)) return; renderAssumptions(); }
 
 /* ============================================================
    ASSUMPTIONS REVIEW
@@ -2241,7 +2415,7 @@ function assumptionChanged(k){
 }
 function resetAssumptions(){ current.assumptions=null; renderAssumptions(); }
 
-function goToProjectCost(){ renderProjectCost(); }
+function goToProjectCost(){ if(!reconGate('all',goToProjectCost)) return; renderProjectCost(); }
 function renderProjectCost(){
   currentScreenRenderer = renderProjectCost;
   const c = calculate(current);
@@ -2307,6 +2481,7 @@ function updateProjectCostSettings(){
   };
   current.settings.promoterMarginFixedPct = +val('pc_promoterMargin')||0;
   renderProjectCost();
+  reconGate('split');
 }
 function resetProjectCostSettings(){
   const g = getSettings();
@@ -4977,6 +5152,7 @@ function printableSections(){
   return visibleSections(REPORT_SECTIONS).filter(row=>row[0]!=='checklist' && row[0]!=='books' && (row[0]!=='histfs' || booksOk));
 }
 function renderReportScreen(){
+  if(!reconGate('all',renderReportScreen) || !reconGate('final',renderReportScreen)) return;
   reportTab='application';
   const c = calculate(current);
   window._reportCalc = c;
@@ -5705,6 +5881,9 @@ let aiChatHistory = [];
 let aiBusy = false;
 
 const AI_KB = [
+  { kw:["difference","mismatch","fix it","does not tally","not tally","not equal","cannot continue","pop-up","popup","अंतर","मेल नहीं","ठीक करें"],
+    en:"If any entry does not reconcile, a pop-up shows the reason with your actual figures and a 'Fix it' button; nothing can be completed until it is fixed. Checks: Total Loan = Term Loan + Working Capital; Net Profit cannot exceed Sales − Cost − Expenses − Depreciation − Interest; Balance Sheet must tally (Assets = Net Worth + Liabilities); Moratorium must be shorter than the tenure; fixed-asset split must total 100%. Press 'Fix it' to apply the correction, or 'Go to field' / 'I will correct it myself' to change your own figure.",
+    hi:"यदि कोई प्रविष्टि मेल नहीं खाती तो पॉप-अप कारण (आपकी वास्तविक राशियों सहित) व 'ठीक करें' बटन दिखाता है; ठीक किए बिना कुछ भी पूर्ण नहीं होता। जाँच: कुल ऋण = मीयादी ऋण + कार्यशील पूँजी; शुद्ध लाभ बिक्री − लागत − व्यय − मूल्यह्रास − ब्याज से अधिक नहीं; तुलन पत्र का मिलान; मोराटोरियम अवधि से कम; स्थिर संपत्ति विभाजन 100%। 'ठीक करें' दबाएँ, या 'फ़ील्ड पर जाएँ' / 'मैं खुद ठीक करूँगा' से अपना आँकड़ा बदलें।" },
   { kw:["month wise","monthly","party wise","party-wise","debtors list","creditors list","individual sales","individual purchase","trial balance from","माहवार","पार्टी"],
     en:"A financial statement has only annual totals, so the app cannot know individual invoices. Instead the books post sales (by group), purchases, collections, payments and every expense month by month, so each ledger and the trial balance can be traced to monthly postings. Enter actual monthly sales / purchases (GST returns, sales register) in section 4b or the 'Monthly & Parties' sheet of the Excel format and the annual figure is split in that proportion; if empty, equal months are used. A party-wise debtors / creditors list (name, amount) must agree with the balance sheet and then gives every party its own ledger account; each expense line of the statements also has its own ledger. Party opening balances are not in the statements, so they are taken in proportion to year-end balances, and credit sales / purchases are shared in the same proportion — an allocation, stated in the books. Month-wise postings are an allocation, not actual dated invoices — the books say so. Only the bank-statement route uses real dated entries.",
     hi:"वित्तीय विवरण में केवल वार्षिक योग होते हैं, इसलिए ऐप अलग-अलग बिल नहीं जान सकता। इसके बजाय बहीखाते बिक्री (समूह-वार), क्रय, वसूली, भुगतान व हर व्यय माह-दर-माह दर्शाते हैं, ताकि हर खाताबही व तलपट माहवार प्रविष्टियों तक खोजा जा सके। वास्तविक माहवार बिक्री / क्रय (जीएसटी रिटर्न, बिक्री रजिस्टर) खंड 4b या एक्सेल प्रारूप की 'Monthly & Parties' शीट में भरें तो वार्षिक आंकड़ा उसी अनुपात में बँटता है; खाली हो तो समान माह। पार्टी-वार देनदार / लेनदार सूची (नाम, राशि) अनुसूची बनती है जो तुलन पत्र से मिलनी चाहिए। माहवार प्रविष्टियाँ आवंटन हैं, वास्तविक दिनांकित बिल नहीं — बहीखाते यह लिखते हैं। केवल बैंक स्टेटमेंट मार्ग में असली दिनांकित प्रविष्टियाँ होती हैं।" },
