@@ -117,6 +117,10 @@ table tr.total td{font-weight:700;background:#f3efe2;}
 .rc-box h3{color:var(--red);margin:0 0 6px;}
 .rc-item{background:#fdeceb;border-left:4px solid var(--red);padding:10px 12px;margin:10px 0;border-radius:0 4px 4px 0;}
 .rc-reason{font-weight:700;color:#7a2418;font-size:14px;margin-bottom:8px;}
+.zdc{border:3px double #1d7a3a;border-radius:8px;padding:12px 16px;margin:18px auto;max-width:720px;background:#f4fbf5;text-align:left}
+.zdc-h{font-weight:800;color:#1d7a3a;letter-spacing:.5px;font-size:16px}.zdc-b{margin:6px 0;font-size:13.5px}.zdc-f{display:flex;justify-content:space-between;font-size:13px;color:#14532d}.zdc-s{font-size:11px;color:#555;margin-top:4px}
+.mic{border:0;background:#f3e3b8;border-radius:50%;width:26px;height:26px;margin-left:8px;cursor:pointer;font-size:14px;vertical-align:middle;padding:0}.mic-on{background:#e74c3c;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.5}}.voice-bar{background:#eef3fa;border:1px solid #c9d6ea;border-radius:6px;padding:8px 10px;margin:0 0 10px;font-size:13px}.voice-bar select{width:auto;margin-left:6px;padding:3px}
 .rc-fixes{display:flex;flex-wrap:wrap;gap:6px;}.rc-fix{font-size:13px;}
 tr.mismatch-row td{background:#fdeceb;}
 .mismatch-box{background:#fdeceb;border-left:4px solid var(--red);padding:10px 12px;font-size:13px;margin:10px 0;border-radius:0 4px 4px 0;color:#7a2418;}
@@ -700,7 +704,7 @@ function blankProject(){
   return {
     id:uid(), version:APP_VERSION, isDemo:false, createdAt:new Date().toISOString(),
     borrower:{ name:"", business:"", constitution:"Proprietorship", address:"", mobile:"",
-      existing:"New", experience:"", udyam:"", gstin:"", bank:"" },
+      existing:"New", experience:"", udyam:"", gstin:"", bank:"", gender:"", category:"", area:"", shg:"" },
     activityCategory:"", activityName:"", activityModel:"", customActivity:false,
     loan:{ total:0, purpose:"New Business", termLoan:0, wcLoan:0 },
     sales:{ mode:"direct", y1:0, y2:0, y3:0, currentSales:0, growthPct:10 },
@@ -1646,6 +1650,31 @@ const VG_SCENES = [
      ["घटकों का योग 100% होना चाहिए (ऐप योग दिखाता है)","किराये का परिसर: भूमि 0%, भवन कम रखें","प्रवर्तक मार्जिन: डिफ़ॉल्ट 25% है – बैंक जितना माँगे उतना भरें","अपना योगदान नकद, मौजूदा औज़ार या स्टॉक हो सकता है – प्रमाण तैयार रखें"],
      ["ਹਿੱਸਿਆਂ ਦਾ ਜੋੜ 100% ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ (ਐਪ ਜੋੜ ਦਿਖਾਉਂਦੀ ਹੈ)","ਕਿਰਾਏ ਦੀ ਥਾਂ: ਜ਼ਮੀਨ 0%, ਇਮਾਰਤ ਘੱਟ ਰੱਖੋ","ਆਪਣਾ ਹਿੱਸਾ: ਮੁੱਢਲਾ 25% ਹੈ – ਬੈਂਕ ਜਿੰਨਾ ਮੰਗੇ ਓਨਾ ਭਰੋ","ਆਪਣਾ ਯੋਗਦਾਨ ਨਕਦ, ਮੌਜੂਦਾ ਸੰਦ ਜਾਂ ਸਟਾਕ ਹੋ ਸਕਦਾ ਹੈ – ਸਬੂਤ ਤਿਆਰ ਰੱਖੋ"]] },
 
+{ t:["Speak instead of typing","टाइप करने की जगह बोलें","ਟਾਈਪ ਕਰਨ ਦੀ ਥਾਂ ਬੋਲੋ"],
+  scr:["Voice entry","आवाज़ से भरना","ਆਵਾਜ਼ ਨਾਲ ਭਰਨਾ"],
+  rows:[{l:["Tap the mic beside a field","फ़ील्ड के पास माइक दबाएँ","ਫ਼ੀਲਡ ਕੋਲ ਮਾਈਕ ਦਬਾਓ"],v:["🎤","🎤","🎤"],c:"fill"},
+        {l:["Choose language","भाषा चुनें","ਭਾਸ਼ਾ ਚੁਣੋ"],v:["English / हिन्दी / ਪੰਜਾਬੀ","English / हिन्दी / ਪੰਜਾਬੀ","English / हिन्दी / ਪੰਜਾਬੀ"],c:"def"},
+        {l:["You say","आप बोलें","ਤੁਸੀਂ ਬੋਲੋ"],v:["five lakh fifty thousand","पाँच लाख पचास हज़ार","ਪੰਜ ਲੱਖ ਪੰਜਾਹ ਹਜ਼ਾਰ"],c:"fill"},
+        {l:["App fills the field","ऐप फ़ील्ड भरती है","ਐਪ ਫ਼ੀਲਡ ਭਰਦੀ ਹੈ"],v:["₹ 5,50,000","₹ 5,50,000","₹ 5,50,000"],c:"auto"}],
+  n:[["Instead of typing, tap the microphone beside any field and speak the answer.","Choose English, Hindi or Punjabi, and say the amount naturally, like five lakh fifty thousand.","The app converts the words into the number and fills the field. It needs internet and Chrome, Edge or Safari."],
+     ["टाइप करने की जगह किसी भी फ़ील्ड के पास माइक दबाएँ और उत्तर बोलें।","अंग्रेज़ी, हिन्दी या पंजाबी चुनें और राशि सहज रूप से बोलें, जैसे पाँच लाख पचास हज़ार।","ऐप शब्दों को संख्या में बदलकर फ़ील्ड भर देती है। इसके लिए इंटरनेट और क्रोम, एज या सफ़ारी चाहिए।"],
+     ["ਟਾਈਪ ਕਰਨ ਦੀ ਥਾਂ ਕਿਸੇ ਵੀ ਫ਼ੀਲਡ ਕੋਲ ਮਾਈਕ ਦਬਾਓ ਅਤੇ ਜਵਾਬ ਬੋਲੋ।","ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ ਜਾਂ ਪੰਜਾਬੀ ਚੁਣੋ ਅਤੇ ਰਕਮ ਸੌਖੇ ਢੰਗ ਨਾਲ ਬੋਲੋ, ਜਿਵੇਂ ਪੰਜ ਲੱਖ ਪੰਜਾਹ ਹਜ਼ਾਰ।","ਐਪ ਸ਼ਬਦਾਂ ਨੂੰ ਅੰਕ ਵਿੱਚ ਬਦਲ ਕੇ ਫ਼ੀਲਡ ਭਰ ਦਿੰਦੀ ਹੈ। ਇਸ ਲਈ ਇੰਟਰਨੈੱਟ ਅਤੇ ਕਰੋਮ, ਐਜ ਜਾਂ ਸਫ਼ਾਰੀ ਚਾਹੀਦਾ ਹੈ।"]],
+  f:[["Speak clearly in a quiet place","Check the number the app filled","Mobile numbers: say digits one by one"],
+     ["शांत जगह पर साफ़ बोलें","ऐप द्वारा भरी संख्या जाँच लें","मोबाइल नंबर: अंक एक-एक करके बोलें"],
+     ["ਸ਼ਾਂਤ ਥਾਂ ’ਤੇ ਸਾਫ਼ ਬੋਲੋ","ਐਪ ਵੱਲੋਂ ਭਰਿਆ ਅੰਕ ਜਾਂਚ ਲਓ","ਮੋਬਾਈਲ ਨੰਬਰ: ਅੰਕ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਬੋਲੋ"]] },
+
+{ t:["Go back and open saved projects","पीछे जाएँ व सहेजी परियोजनाएँ खोलें","ਪਿੱਛੇ ਜਾਓ ਅਤੇ ਸੰਭਾਲੇ ਪ੍ਰੋਜੈਕਟ ਖੋਲ੍ਹੋ"],
+  scr:["Projects","परियोजनाएँ","ਪ੍ਰੋਜੈਕਟ"],
+  rows:[{l:["← Projects button","← परियोजनाएँ बटन","← ਪ੍ਰੋਜੈਕਟ ਬਟਨ"],v:["Back to the list","सूची पर वापस","ਸੂਚੀ ’ਤੇ ਵਾਪਸ"],c:"auto"},
+        {l:["Open saved project…","सहेजी परियोजना खोलें…","ਸੰਭਾਲਿਆ ਪ੍ਰੋਜੈਕਟ ਖੋਲ੍ਹੋ…"],v:["Pick from the list","सूची से चुनें","ਸੂਚੀ ਵਿੱਚੋਂ ਚੁਣੋ"],c:"fill"},
+        {l:["Unsaved changes?","बिना सहेजे बदलाव?","ਬਿਨਾਂ ਸੰਭਾਲੇ ਬਦਲਾਅ?"],v:["Save & leave / Leave / Stay","सहेजें व जाएँ / जाएँ / रुकें","ਸੰਭਾਲੋ ਤੇ ਜਾਓ / ਜਾਓ / ਰੁਕੋ"],c:"def"}],
+  n:[["At the top of the first step, the Projects button takes you back to your saved list.","The Open saved project box lets you jump straight into any earlier project, new or existing.","If you have unsaved changes, the app asks whether to save and leave, leave without saving, or stay."],
+     ["पहले चरण के ऊपर परियोजनाएँ बटन आपको सहेजी सूची पर वापस ले जाता है।","सहेजी परियोजना खोलें बॉक्स से आप किसी भी पुरानी परियोजना में सीधे जा सकते हैं, नई हो या चालू।","बिना सहेजे बदलाव हों तो ऐप पूछती है: सहेजकर जाएँ, बिना सहेजे जाएँ या यहीं रुकें।"],
+     ["ਪਹਿਲੇ ਪੜਾਅ ਦੇ ਉੱਪਰ ਪ੍ਰੋਜੈਕਟ ਬਟਨ ਤੁਹਾਨੂੰ ਸੰਭਾਲੀ ਸੂਚੀ ’ਤੇ ਵਾਪਸ ਲੈ ਜਾਂਦਾ ਹੈ।","ਸੰਭਾਲਿਆ ਪ੍ਰੋਜੈਕਟ ਖੋਲ੍ਹੋ ਡੱਬੇ ਨਾਲ ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਪੁਰਾਣੇ ਪ੍ਰੋਜੈਕਟ ਵਿੱਚ ਸਿੱਧੇ ਜਾ ਸਕਦੇ ਹੋ, ਨਵਾਂ ਹੋਵੇ ਜਾਂ ਚਾਲੂ।","ਜੇ ਬਦਲਾਅ ਸੰਭਾਲੇ ਨਾ ਹੋਣ ਤਾਂ ਐਪ ਪੁੱਛਦੀ ਹੈ: ਸੰਭਾਲ ਕੇ ਜਾਓ, ਬਿਨਾਂ ਸੰਭਾਲੇ ਜਾਓ ਜਾਂ ਇੱਥੇ ਹੀ ਰੁਕੋ।"]],
+  f:[["Save before leaving a half-filled project","Existing units: past-year figures are kept too"],
+     ["अधूरी परियोजना छोड़ने से पहले सहेजें","चालू इकाई: पिछले वर्ष के आँकड़े भी सहेजे जाते हैं"],
+     ["ਅਧੂਰਾ ਪ੍ਰੋਜੈਕਟ ਛੱਡਣ ਤੋਂ ਪਹਿਲਾਂ ਸੰਭਾਲੋ","ਚਾਲੂ ਇਕਾਈ: ਪਿਛਲੇ ਸਾਲ ਦੇ ਅੰਕੜੇ ਵੀ ਸੰਭਾਲੇ ਜਾਂਦੇ ਹਨ"]] },
+
 { t:["Difference pop-up and Fix it","अंतर पॉप-अप व 'ठीक करें'","ਫ਼ਰਕ ਪੌਪ-ਅੱਪ ਅਤੇ 'ਠੀਕ ਕਰੋ'"],
   scr:["Difference found","अंतर पाया गया","ਫ਼ਰਕ ਮਿਲਿਆ"],
   rows:[{l:["Total loan vs Term + WC","कुल ऋण बनाम मीयादी + WC","ਕੁੱਲ ਕਰਜ਼ਾ ਬਨਾਮ ਮਿਆਦੀ + WC"],v:["Must be equal","बराबर होना चाहिए","ਬਰਾਬਰ ਹੋਣਾ ਚਾਹੀਦਾ"],c:"auto"},
@@ -1659,6 +1688,67 @@ const VG_SCENES = [
      ["दबाने से पहले पढ़ें कि ठीक करें किस आँकड़े को बदलेगा","यदि आपका मूल आँकड़ा सही है तो दूसरा आँकड़ा सुधारें","चालू इकाई: तुलन पत्र का मिलान रखें"],
      ["ਦਬਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਪੜ੍ਹੋ ਕਿ ਠੀਕ ਕਰੋ ਕਿਹੜਾ ਅੰਕੜਾ ਬਦਲੇਗਾ","ਜੇ ਤੁਹਾਡਾ ਅੰਕੜਾ ਸਹੀ ਹੈ ਤਾਂ ਦੂਜਾ ਅੰਕੜਾ ਸੁਧਾਰੋ","ਚਾਲੂ ਇਕਾਈ: ਬੈਲੇਂਸ ਸ਼ੀਟ ਦਾ ਮੇਲ ਰੱਖੋ"]] },
 
+{ t:["Bank viability check","बैंक व्यवहार्यता जाँच","ਬੈਂਕ ਵਿਹਾਰਕਤਾ ਜਾਂਚ"],
+  scr:["Project Cost screen","परियोजना लागत स्क्रीन","ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ ਸਕਰੀਨ"],
+  rows:[{l:["DSCR (lowest year)","डीएससीआर (सबसे कम वर्ष)","ਡੀਐਸਸੀਆਰ (ਸਭ ਤੋਂ ਘੱਟ ਸਾਲ)"],v:["1.36 ✅","1.36 ✅","1.36 ✅"],c:"auto"},
+        {l:["Current ratio","चालू अनुपात","ਚਾਲੂ ਅਨੁਪਾਤ"],v:["1.28 ⚠️","1.28 ⚠️","1.28 ⚠️"],c:"auto"},
+        {l:["Weak DSCR?","कमज़ोर डीएससीआर?","ਕਮਜ਼ੋਰ ਡੀਐਸਸੀਆਰ?"],v:["Extend tenure to 5 years","अवधि 5 वर्ष करें","ਮਿਆਦ 5 ਸਾਲ ਕਰੋ"],c:"fill"}],
+  n:[["Before you generate the report, the Project Cost screen shows a bank viability check.","It marks DSCR, current ratio, Year 1 profit and promoter contribution in green, amber or red.","If DSCR is weak, tap a suggested fix such as a longer tenure and watch the figures improve. This check advises you but never blocks you."],
+     ["रिपोर्ट बनाने से पहले परियोजना लागत स्क्रीन पर बैंक व्यवहार्यता जाँच दिखती है।","यह डीएससीआर, चालू अनुपात, पहले वर्ष का लाभ और प्रवर्तक योगदान को हरे, पीले या लाल में दिखाती है।","डीएससीआर कमज़ोर हो तो सुझाया गया उपाय, जैसे लंबी अवधि, दबाएँ और आँकड़े सुधरते देखें। यह जाँच सलाह देती है, रोकती नहीं।"],
+     ["ਰਿਪੋਰਟ ਬਣਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ ਸਕਰੀਨ ’ਤੇ ਬੈਂਕ ਵਿਹਾਰਕਤਾ ਜਾਂਚ ਦਿਖਦੀ ਹੈ।","ਇਹ ਡੀਐਸਸੀਆਰ, ਚਾਲੂ ਅਨੁਪਾਤ, ਪਹਿਲੇ ਸਾਲ ਦਾ ਮੁਨਾਫ਼ਾ ਅਤੇ ਪ੍ਰਮੋਟਰ ਹਿੱਸਾ ਹਰੇ, ਪੀਲੇ ਜਾਂ ਲਾਲ ਵਿੱਚ ਦਿਖਾਉਂਦੀ ਹੈ।","ਜੇ ਡੀਐਸਸੀਆਰ ਕਮਜ਼ੋਰ ਹੋਵੇ ਤਾਂ ਸੁਝਾਇਆ ਹੱਲ, ਜਿਵੇਂ ਲੰਮੀ ਮਿਆਦ, ਦਬਾਓ ਅਤੇ ਅੰਕੜੇ ਸੁਧਰਦੇ ਵੇਖੋ। ਇਹ ਜਾਂਚ ਸਲਾਹ ਦਿੰਦੀ ਹੈ, ਰੋਕਦੀ ਨਹੀਂ।"]],
+  f:[["DSCR of 1.25 or more is comfortable","Current ratio of 1.33 or more is preferred","Try a fix before generating the report"],
+     ["डीएससीआर 1.25 या अधिक सुरक्षित है","चालू अनुपात 1.33 या अधिक वांछित है","रिपोर्ट बनाने से पहले उपाय आज़माएँ"],
+     ["ਡੀਐਸਸੀਆਰ 1.25 ਜਾਂ ਵੱਧ ਸੁਰੱਖਿਅਤ ਹੈ","ਚਾਲੂ ਅਨੁਪਾਤ 1.33 ਜਾਂ ਵੱਧ ਚੰਗਾ ਹੈ","ਰਿਪੋਰਟ ਬਣਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਹੱਲ ਅਜ਼ਮਾਓ"]] },
+
+{ t:["Scheme matching","योजना मिलान","ਸਕੀਮ ਮੇਲ"],
+  scr:["Report tab: Scheme Matching","रिपोर्ट टैब: योजना मिलान","ਰਿਪੋਰਟ ਟੈਬ: ਸਕੀਮ ਮੇਲ"],
+  rows:[{l:["Fill in Borrower Details","उधारकर्ता विवरण भरें","ਕਰਜ਼ਦਾਰ ਵੇਰਵੇ ਭਰੋ"],v:["Gender · Category · Rural/Urban","लिंग · श्रेणी · ग्रामीण/शहरी","ਲਿੰਗ · ਸ਼੍ਰੇਣੀ · ਪੇਂਡੂ/ਸ਼ਹਿਰੀ"],c:"fill"},
+        {l:["PMEGP","पीएमईजीपी","ਪੀਐਮਈਜੀਪੀ"],v:["Subsidy 35% ✅","अनुदान 35% ✅","ਸਬਸਿਡੀ 35% ✅"],c:"auto"},
+        {l:["MUDRA · CGTMSE","मुद्रा · सीजीटीएमएसई","ਮੁਦਰਾ · ਸੀਜੀਟੀਐਮਐਸਈ"],v:["Likely eligible","संभावित पात्र","ਸੰਭਾਵੀ ਯੋਗ"],c:"auto"},
+        {l:["Documents to keep ready","तैयार रखने योग्य दस्तावेज़","ਤਿਆਰ ਰੱਖਣ ਵਾਲੇ ਦਸਤਾਵੇਜ਼"],v:["Checklist per scheme","हर योजना की सूची","ਹਰ ਸਕੀਮ ਦੀ ਸੂਚੀ"],c:"auto"}],
+  n:[["Fill gender, category and rural or urban in Borrower Details so the app can match schemes.","Open the Scheme Matching tab to see which of PMEGP, MUDRA, CGTMSE, PM-FME, PM Vishwakarma, Stand-Up India or NRLM may fit.","Each scheme shows the likely subsidy and a document checklist. Please confirm current limits with the bank before applying."],
+     ["उधारकर्ता विवरण में लिंग, श्रेणी और ग्रामीण या शहरी भरें ताकि ऐप योजनाएँ मिला सके।","योजना मिलान टैब खोलकर देखें कि पीएमईजीपी, मुद्रा, सीजीटीएमएसई, पीएम-एफएमई, पीएम विश्वकर्मा, स्टैंड-अप इंडिया या एनआरएलएम में से कौन-सी लागू हो सकती है।","हर योजना में संभावित अनुदान और दस्तावेज़ों की सूची दिखती है। आवेदन से पहले बैंक से वर्तमान सीमाओं की पुष्टि करें।"],
+     ["ਕਰਜ਼ਦਾਰ ਵੇਰਵਿਆਂ ਵਿੱਚ ਲਿੰਗ, ਸ਼੍ਰੇਣੀ ਅਤੇ ਪੇਂਡੂ ਜਾਂ ਸ਼ਹਿਰੀ ਭਰੋ ਤਾਂ ਜੋ ਐਪ ਸਕੀਮਾਂ ਮਿਲਾ ਸਕੇ।","ਸਕੀਮ ਮੇਲ ਟੈਬ ਖੋਲ੍ਹ ਕੇ ਵੇਖੋ ਕਿ ਪੀਐਮਈਜੀਪੀ, ਮੁਦਰਾ, ਸੀਜੀਟੀਐਮਐਸਈ, ਪੀਐਮ-ਐਫਐਮਈ, ਪੀਐਮ ਵਿਸ਼ਵਕਰਮਾ, ਸਟੈਂਡ-ਅੱਪ ਇੰਡੀਆ ਜਾਂ ਐਨਆਰਐਲਐਮ ਵਿੱਚੋਂ ਕਿਹੜੀ ਲਾਗੂ ਹੋ ਸਕਦੀ ਹੈ।","ਹਰ ਸਕੀਮ ਵਿੱਚ ਸੰਭਾਵੀ ਸਬਸਿਡੀ ਅਤੇ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਸੂਚੀ ਦਿਖਦੀ ਹੈ। ਅਰਜ਼ੀ ਤੋਂ ਪਹਿਲਾਂ ਬੈਂਕ ਤੋਂ ਮੌਜੂਦਾ ਹੱਦਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।"]],
+  f:[["Pick the right category for exact subsidy","Results are indicative, not a sanction"],
+     ["सटीक अनुदान के लिए सही श्रेणी चुनें","परिणाम संकेतात्मक हैं, स्वीकृति नहीं"],
+     ["ਸਹੀ ਸਬਸਿਡੀ ਲਈ ਸਹੀ ਸ਼੍ਰੇਣੀ ਚੁਣੋ","ਨਤੀਜੇ ਸੰਕੇਤਕ ਹਨ, ਮਨਜ਼ੂਰੀ ਨਹੀਂ"]] },
+
+{ t:["Zero-Difference Certificate","शून्य-अंतर प्रमाणपत्र","ਜ਼ੀਰੋ-ਫ਼ਰਕ ਪ੍ਰਮਾਣ ਪੱਤਰ"],
+  scr:["Cover Page","आवरण पृष्ठ","ਕਵਰ ਪੰਨਾ"],
+  rows:[{l:["All checks passed","सभी जाँच उत्तीर्ण","ਸਾਰੀਆਂ ਜਾਂਚਾਂ ਪਾਸ"],v:["✔ Balance sheet ₹0 difference","✔ तुलन पत्र ₹0 अंतर","✔ ਬੈਲੇਂਸ ਸ਼ੀਟ ₹0 ਫ਼ਰਕ"],c:"auto"},
+        {l:["Reference code","संदर्भ कोड","ਹਵਾਲਾ ਕੋਡ"],v:["ZDC-8E833649-261129","ZDC-8E833649-261129","ZDC-8E833649-261129"],c:"auto"},
+        {l:["If any figure changes","किसी आँकड़े के बदलने पर","ਜੇ ਕੋਈ ਅੰਕੜਾ ਬਦਲੇ"],v:["Code changes","कोड बदल जाता है","ਕੋਡ ਬਦਲ ਜਾਂਦਾ ਹੈ"],c:"def"}],
+  n:[["When every reconciliation check passes, the cover page carries a Zero-Difference Certificate.","It lists what was verified, such as loan structure, project cost equal to finance, and a balance sheet with zero difference in all three years.","The reference code is made from your figures, so it changes if any figure is edited. It certifies arithmetic only, not loan approval."],
+     ["जब हर मिलान जाँच उत्तीर्ण हो जाती है, आवरण पृष्ठ पर शून्य-अंतर प्रमाणपत्र लगता है।","इसमें बताया जाता है कि क्या जाँचा गया, जैसे ऋण संरचना, परियोजना लागत बराबर वित्त, और तीनों वर्षों में शून्य अंतर वाला तुलन पत्र।","संदर्भ कोड आपके आँकड़ों से बनता है, इसलिए कोई आँकड़ा बदलते ही कोड बदल जाता है। यह केवल अंकगणित का प्रमाण है, ऋण स्वीकृति का नहीं।"],
+     ["ਜਦੋਂ ਹਰ ਮਿਲਾਨ ਜਾਂਚ ਪਾਸ ਹੋ ਜਾਂਦੀ ਹੈ, ਕਵਰ ਪੰਨੇ ’ਤੇ ਜ਼ੀਰੋ-ਫ਼ਰਕ ਪ੍ਰਮਾਣ ਪੱਤਰ ਲੱਗਦਾ ਹੈ।","ਇਸ ਵਿੱਚ ਦੱਸਿਆ ਜਾਂਦਾ ਹੈ ਕਿ ਕੀ ਜਾਂਚਿਆ ਗਿਆ, ਜਿਵੇਂ ਕਰਜ਼ਾ ਬਣਤਰ, ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ ਬਰਾਬਰ ਵਿੱਤ, ਅਤੇ ਤਿੰਨਾਂ ਸਾਲਾਂ ਵਿੱਚ ਜ਼ੀਰੋ ਫ਼ਰਕ ਵਾਲੀ ਬੈਲੇਂਸ ਸ਼ੀਟ।","ਹਵਾਲਾ ਕੋਡ ਤੁਹਾਡੇ ਅੰਕੜਿਆਂ ਤੋਂ ਬਣਦਾ ਹੈ, ਇਸ ਲਈ ਕੋਈ ਅੰਕੜਾ ਬਦਲਦਿਆਂ ਹੀ ਕੋਡ ਬਦਲ ਜਾਂਦਾ ਹੈ। ਇਹ ਸਿਰਫ਼ ਗਣਿਤ ਦਾ ਪ੍ਰਮਾਣ ਹੈ, ਕਰਜ਼ਾ ਮਨਜ਼ੂਰੀ ਦਾ ਨਹੀਂ।"]],
+  f:[["Print the cover page with the report","Edit a figure and the code changes"],
+     ["रिपोर्ट के साथ आवरण पृष्ठ छापें","कोई आँकड़ा बदलें तो कोड बदलता है"],
+     ["ਰਿਪੋਰਟ ਨਾਲ ਕਵਰ ਪੰਨਾ ਛਾਪੋ","ਕੋਈ ਅੰਕੜਾ ਬਦਲੋ ਤਾਂ ਕੋਡ ਬਦਲਦਾ ਹੈ"]] },
+
+{ t:["Stress test and benchmark check","तनाव परीक्षण व मानक जाँच","ਤਣਾਅ ਟੈਸਟ ਅਤੇ ਮਾਪਦੰਡ ਜਾਂਚ"],
+  scr:["Report tabs: Stress Test · Benchmark Check","रिपोर्ट टैब: तनाव परीक्षण · मानक जाँच","ਰਿਪੋਰਟ ਟੈਬ: ਤਣਾਅ ਟੈਸਟ · ਮਾਪਦੰਡ ਜਾਂਚ"],
+  rows:[{l:["Sales −10% / −20%","बिक्री −10% / −20%","ਵਿਕਰੀ −10% / −20%"],v:["DSCR shown","डीएससीआर दिखता है","ਡੀਐਸਸੀਆਰ ਦਿਖਦਾ ਹੈ"],c:"auto"},
+        {l:["Cost +5% / +10% · Interest +2","लागत +5% / +10% · ब्याज +2","ਲਾਗਤ +5% / +10% · ਵਿਆਜ +2"],v:["DSCR shown","डीएससीआर दिखता है","ਡੀਐਸਸੀਆਰ ਦਿਖਦਾ ਹੈ"],c:"auto"},
+        {l:["Sales can fall by","बिक्री गिर सकती है","ਵਿਕਰੀ ਡਿੱਗ ਸਕਦੀ ਹੈ"],v:["before DSCR < 1.25","डीएससीआर 1.25 से नीचे जाने तक","ਡੀਐਸਸੀਆਰ 1.25 ਤੋਂ ਹੇਠਾਂ ਜਾਣ ਤੱਕ"],c:"auto"},
+        {l:["Benchmark check","मानक जाँच","ਮਾਪਦੰਡ ਜਾਂਚ"],v:["Warns if figures look unrealistic","आँकड़े अवास्तविक हों तो चेतावनी","ਅੰਕੜੇ ਗ਼ੈਰ-ਵਾਜਬ ਹੋਣ ਤਾਂ ਚੇਤਾਵਨੀ"],c:"def"}],
+  n:[["The Stress Test tab re-runs the whole projection if sales fall, costs rise or interest goes up.","It shows the DSCR for each case, and how far sales can fall before repayment is at risk.","The Benchmark Check tab warns when your figures look unrealistic for the activity, so you can justify them before the banker asks."],
+     ["तनाव परीक्षण टैब बिक्री घटने, लागत बढ़ने या ब्याज बढ़ने पर पूरा अनुमान दोबारा चलाता है।","यह हर स्थिति का डीएससीआर दिखाता है और यह भी कि चुकौती खतरे में आने से पहले बिक्री कितनी गिर सकती है।","मानक जाँच टैब चेतावनी देता है जब आपके आँकड़े इस गतिविधि के लिए अवास्तविक लगें, ताकि बैंकर के पूछने से पहले आप औचित्य तैयार रखें।"],
+     ["ਤਣਾਅ ਟੈਸਟ ਟੈਬ ਵਿਕਰੀ ਘਟਣ, ਲਾਗਤ ਵਧਣ ਜਾਂ ਵਿਆਜ ਵਧਣ ’ਤੇ ਪੂਰਾ ਅੰਦਾਜ਼ਾ ਦੁਬਾਰਾ ਚਲਾਉਂਦਾ ਹੈ।","ਇਹ ਹਰ ਹਾਲਤ ਦਾ ਡੀਐਸਸੀਆਰ ਦਿਖਾਉਂਦਾ ਹੈ ਅਤੇ ਇਹ ਵੀ ਕਿ ਵਾਪਸੀ ਖ਼ਤਰੇ ਵਿੱਚ ਆਉਣ ਤੋਂ ਪਹਿਲਾਂ ਵਿਕਰੀ ਕਿੰਨੀ ਡਿੱਗ ਸਕਦੀ ਹੈ।","ਮਾਪਦੰਡ ਜਾਂਚ ਟੈਬ ਚੇਤਾਵਨੀ ਦਿੰਦਾ ਹੈ ਜਦੋਂ ਤੁਹਾਡੇ ਅੰਕੜੇ ਇਸ ਕੰਮ ਲਈ ਗ਼ੈਰ-ਵਾਜਬ ਲੱਗਣ, ਤਾਂ ਜੋ ਬੈਂਕਰ ਦੇ ਪੁੱਛਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਕਾਰਨ ਤਿਆਰ ਰੱਖੋ।"]],
+  f:[["Aim for DSCR above 1.0 even in the stress cases","Keep a reason ready for every warning"],
+     ["तनाव की स्थितियों में भी डीएससीआर 1.0 से ऊपर रखें","हर चेतावनी का कारण तैयार रखें"],
+     ["ਤਣਾਅ ਵਾਲੀਆਂ ਹਾਲਤਾਂ ਵਿੱਚ ਵੀ ਡੀਐਸਸੀਆਰ 1.0 ਤੋਂ ਉੱਪਰ ਰੱਖੋ","ਹਰ ਚੇਤਾਵਨੀ ਦਾ ਕਾਰਨ ਤਿਆਰ ਰੱਖੋ"]] },
+
+{ t:["Share on WhatsApp","WhatsApp पर भेजें","ਵਟਸਐਪ ’ਤੇ ਭੇਜੋ"],
+  scr:["Summary tab","सारांश टैब","ਸਾਰ ਟੈਬ"],
+  rows:[{l:["📲 Share summary on WhatsApp","📲 सारांश WhatsApp पर भेजें","📲 ਸਾਰ ਵਟਸਐਪ ’ਤੇ ਭੇਜੋ"],v:["Tap the button","बटन दबाएँ","ਬਟਨ ਦਬਾਓ"],c:"fill"},
+        {l:["Message contains","संदेश में","ਸੁਨੇਹੇ ਵਿੱਚ"],v:["Loan · Sales · DSCR","ऋण · बिक्री · डीएससीआर","ਕਰਜ਼ਾ · ਵਿਕਰੀ · ਡੀਐਸਸੀਆਰ"],c:"auto"},
+        {l:["Also included","साथ में","ਨਾਲ ਹੀ"],v:["Viability result · Certificate code","व्यवहार्यता परिणाम · प्रमाणपत्र कोड","ਵਿਹਾਰਕਤਾ ਨਤੀਜਾ · ਪ੍ਰਮਾਣ ਕੋਡ"],c:"auto"}],
+  n:[["On the Summary tab, or on the Project Cost screen, tap Share summary on WhatsApp.","A short message is prepared with the loan, sales, profit, DSCR, the viability result and the certificate code.","Choose a contact, and the borrower or the banker gets the key figures instantly."],
+     ["सारांश टैब या परियोजना लागत स्क्रीन पर सारांश WhatsApp पर भेजें बटन दबाएँ।","ऋण, बिक्री, लाभ, डीएससीआर, व्यवहार्यता परिणाम और प्रमाणपत्र कोड के साथ एक छोटा संदेश तैयार हो जाता है।","कोई संपर्क चुनें, और उधारकर्ता या बैंकर को मुख्य आँकड़े तुरंत मिल जाते हैं।"],
+     ["ਸਾਰ ਟੈਬ ਜਾਂ ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ ਸਕਰੀਨ ’ਤੇ ਸਾਰ ਵਟਸਐਪ ’ਤੇ ਭੇਜੋ ਬਟਨ ਦਬਾਓ।","ਕਰਜ਼ਾ, ਵਿਕਰੀ, ਮੁਨਾਫ਼ਾ, ਡੀਐਸਸੀਆਰ, ਵਿਹਾਰਕਤਾ ਨਤੀਜਾ ਅਤੇ ਪ੍ਰਮਾਣ ਕੋਡ ਨਾਲ ਇੱਕ ਛੋਟਾ ਸੁਨੇਹਾ ਤਿਆਰ ਹੋ ਜਾਂਦਾ ਹੈ।","ਕੋਈ ਸੰਪਰਕ ਚੁਣੋ, ਅਤੇ ਕਰਜ਼ਦਾਰ ਜਾਂ ਬੈਂਕਰ ਨੂੰ ਮੁੱਖ ਅੰਕੜੇ ਤੁਰੰਤ ਮਿਲ ਜਾਂਦੇ ਹਨ।"]],
+  f:[["Share only with people who should see the figures","The full report is still printed or saved as PDF"],
+     ["केवल उन्हीं को भेजें जिन्हें आँकड़े दिखाने हों","पूरी रिपोर्ट फिर भी PDF में छापी या सहेजी जाती है"],
+     ["ਸਿਰਫ਼ ਉਨ੍ਹਾਂ ਨੂੰ ਭੇਜੋ ਜਿਨ੍ਹਾਂ ਨੂੰ ਅੰਕੜੇ ਦਿਖਾਉਣੇ ਹਨ","ਪੂਰੀ ਰਿਪੋਰਟ ਫਿਰ ਵੀ PDF ਵਿੱਚ ਛਾਪੀ ਜਾਂ ਸੰਭਾਲੀ ਜਾਂਦੀ ਹੈ"]] },
 { t:["Read and print the report","रिपोर्ट देखें व प्रिंट करें","ਰਿਪੋਰਟ ਵੇਖੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ"],
   scr:["Report","रिपोर्ट","ਰਿਪੋਰਟ"],
   rows:[{l:["Application tab","आवेदन टैब","ਅਰਜ਼ੀ ਟੈਬ"],v:["Bank name · Place · Date","बैंक का नाम · स्थान · तिथि","ਬੈਂਕ ਦਾ ਨਾਂ · ਥਾਂ · ਤਾਰੀਖ਼"],c:"fill"},
@@ -1971,6 +2061,19 @@ function openHelpScreen(){
        :`<p>The moment any entry does not reconcile, a <b>pop-up</b> appears with the reason (using your actual figures) and a <b>Fix it</b> button. No step, review or report can be completed until every difference is fixed.</p>
        <p><b>What is checked:</b> Total loan = Term Loan + Working Capital; Net Profit ≤ Sales − Cost − Expenses − Depreciation − Interest; Balance Sheet tally (Assets = Net Worth + Liabilities); past-year / opening balance sheets; Moratorium &lt; tenure; Fixed-asset split = 100% (Project Cost and Settings); final report checks.</p>
        <div class="staff-box"><b>Tip:</b> Read which figure the Fix button will change before pressing it. If your original figure is the correct one, choose "I will correct it myself" and amend the other figure instead.</div>`],
+    ["h_smart", hi?"विशेष सुविधाएँ: योजना मिलान, प्रमाणपत्र, तनाव परीक्षण, आवाज़, WhatsApp":"Smart features: schemes, certificate, stress test, voice, WhatsApp",
+      hi?`<ul><li><b>योजना मिलान:</b> रिपोर्ट टैब में बताता है कि PMEGP, मुद्रा, CGTMSE, PM-FME, PM विश्वकर्मा, स्टैंड-अप इंडिया या NRLM में से कौन-सी योजना संभव है, अनुदान राशि व दस्तावेज़ सूची सहित। सटीक परिणाम हेतु उधारकर्ता विवरण में लिंग, श्रेणी, क्षेत्र भरें।</li>
+      <li><b>शून्य-अंतर प्रमाणपत्र:</b> सभी जाँच उत्तीर्ण होने पर आवरण पृष्ठ पर संदर्भ कोड के साथ आता है; आँकड़े बदलने पर कोड बदल जाता है।</li>
+      <li><b>तनाव परीक्षण:</b> बिक्री −10%/−20%, लागत +5%/+10%, ब्याज +2 अंक पर डीएससीआर, और बिक्री कितनी गिर सकती है।</li>
+      <li><b>मानक जाँच:</b> आँकड़े इस गतिविधि के सामान्य दायरे में हैं या नहीं (रोकती नहीं)।</li>
+      <li><b>आवाज़ से भरना:</b> फ़ील्ड के पास 🎤 दबाएँ, भाषा चुनें (English / हिन्दी / ਪੰਜਾਬੀ) और बोलें — "डेढ़ लाख", "five lakh fifty thousand"। इंटरनेट व Chrome/Edge/Safari चाहिए।</li>
+      <li><b>WhatsApp सारांश:</b> सारांश टैब या परियोजना लागत स्क्रीन पर बटन से मुख्य आँकड़े भेजें।</li></ul>`
+       :`<ul><li><b>Scheme Matching:</b> a report tab showing which of PMEGP, MUDRA, CGTMSE, PM-FME, PM Vishwakarma, Stand-Up India or NRLM may fit, with subsidy amount and a document checklist. Fill gender, category and area in Borrower Details for exact results.</li>
+      <li><b>Zero-Difference Certificate:</b> appears on the cover page with a reference code once every check passes; the code changes if any figure changes.</li>
+      <li><b>Stress Test:</b> DSCR with sales −10% / −20%, cost +5% / +10%, interest +2 points, and how far sales can fall.</li>
+      <li><b>Benchmark Check:</b> whether your figures sit in the usual corridor for this activity (advisory only).</li>
+      <li><b>Voice entry:</b> tap 🎤 beside a field, pick the language (English / हिन्दी / ਪੰਜਾਬੀ) and speak — "five lakh fifty thousand", "डेढ़ लाख". Needs internet and Chrome / Edge / Safari.</li>
+      <li><b>WhatsApp summary:</b> share the key figures from the Summary tab or the Project Cost screen.</li></ul>`],
     ["h_report", hi?"रिपोर्ट के भाग":"Report Sections",
       hi?`<p>रिपोर्ट में एक <b>बैंक हेतु आवेदन पत्र</b> (बैंक नाम व स्थान संपादन-योग्य), आवरण पृष्ठ, कार्यकारी सारांश, लाभ-हानि, तुलन पत्र, नकदी प्रवाह, कार्यशील पूंजी, ऋण चुकौती अनुसूची, वित्तीय अनुपात, सम-विच्छेद विश्लेषण व एक तैयारी सूची शामिल है। "पूर्ण रिपोर्ट देखें" पर क्लिक कर सभी खंड एक साथ देखें और प्रिंट/पीडीएफ करें।</p>`
        :`<p>The report includes a <b>Loan Application to the Bank</b> (with editable bank name and place), Cover Page, Executive Summary, P&amp;L, Balance Sheet, Cash Flow, Working Capital, Repayment Schedule, Ratios, Break-even Analysis and a Readiness Checklist. Use "View Full Report" to see every section together and print/save as PDF.</p>`],
@@ -2047,6 +2150,10 @@ function stepBorrower(){
     <div><label>${tt('constitution')}</label><select id="w_constitution">
       ${["Proprietorship","Partnership","SHG/JLG","Private Limited","LLP","Other"].map(o=>`<option ${b.constitution===o?'selected':''}>${o}</option>`).join('')}
     </select></div>
+    <div><label>${L2('Gender','लिंग')}</label><select id="w_gender">${[['','—'],['Female',L2('Female','महिला')],['Male',L2('Male','पुरुष')],['Other',L2('Other','अन्य')]].map(([v,n])=>`<option value="${v}" ${(b.gender||'')===v?'selected':''}>${n}</option>`).join('')}</select><div class="hint small">${L2('Used only to match schemes (e.g. PMEGP, Stand-Up India).','केवल योजना मिलान हेतु (जैसे पीएमईजीपी, स्टैंड-अप इंडिया)।')}</div></div>
+    <div><label>${L2('Social / special category','सामाजिक / विशेष श्रेणी')}</label><select id="w_category">${[['','—'],['General',L2('General','सामान्य')],['SC','SC'],['ST','ST'],['OBC','OBC'],['Minority',L2('Minority','अल्पसंख्यक')],['Ex-Serviceman',L2('Ex-Serviceman','पूर्व सैनिक')],['PwD',L2('Person with disability','दिव्यांग')]].map(([v,n])=>`<option value="${v}" ${(b.category||'')===v?'selected':''}>${n}</option>`).join('')}</select></div>
+    <div><label>${L2('Location of unit','इकाई का क्षेत्र')}</label><select id="w_area">${[['','—'],['Rural',L2('Rural','ग्रामीण')],['Urban',L2('Urban','शहरी')]].map(([v,n])=>`<option value="${v}" ${(b.area||'')===v?'selected':''}>${n}</option>`).join('')}</select></div>
+    <div><label>${L2('SHG / JLG member?','एसएचजी / जेएलजी सदस्य?')}</label><select id="w_shg">${[['','—'],['Yes',L2('Yes','हाँ')],['No',L2('No','नहीं')]].map(([v,n])=>`<option value="${v}" ${(b.shg||'')===v?'selected':''}>${n}</option>`).join('')}</select></div>
     <div><label>${tt('mobile')}</label><input type="tel" id="w_mobile" value="${escapeHtml(b.mobile)}">${hint('mobile')}</div>
     <div style="grid-column:1/-1;"><label>${tt('address')}</label><textarea id="w_address" rows="2">${escapeHtml(b.address)}</textarea>${hint('address')}</div>
     <div><label>${tt('businessStatus')}</label><select id="w_existing" onchange="borrowerStatusChanged()">
@@ -2186,7 +2293,8 @@ function persistWizardStep(){
   if(wizardStep===1){
     current.borrower = { name:val('w_name'), business:val('w_business'), constitution:val('w_constitution'),
       address:val('w_address'), mobile:val('w_mobile'), existing:val('w_existing'), experience:val('w_experience'),
-      udyam:val('w_udyam'), gstin:val('w_gstin'), bank:val('w_bank') };
+      udyam:val('w_udyam'), gstin:val('w_gstin'), bank:val('w_bank'),
+      gender:val('w_gender'), category:val('w_category'), area:val('w_area'), shg:val('w_shg') };
     if(current.borrower.existing==='Existing' && document.getElementById('w_ac_sales')){
       current.actuals = { sales:+val('w_ac_sales')||0, costOfSales:+val('w_ac_cos')||0, operatingExpenses:+val('w_ac_opex')||0,
         depreciation:+val('w_ac_depr')||0, interestPaid:+val('w_ac_interest')||0, netProfit:+val('w_ac_netProfit')||0,
@@ -2369,7 +2477,7 @@ function viabilityCheck(c){
   const add=(lvl,en,hiT,fixes)=>out.push({lvl,en,hi:hiT,fixes:fixes||[]});
   const tryTenure=(yrs)=>{ const q=JSON.parse(JSON.stringify(current)); q.loanTerms.tenureYears=yrs; try{ return calculate(q); }catch(e){ return null; } };
   const dmin=c.minDscr, davg=c.avgDscr;
-  if(isFinite(dmin)){
+  if(Number.isFinite(dmin)){
     if(dmin>=1.25) add('ok','DSCR is healthy: lowest year '+P(dmin)+', average '+P(davg)+' (banks look for 1.25 or more).','डीएससीआर ठीक है: सबसे कम वर्ष '+P(dmin)+', औसत '+P(davg)+' (बैंक 1.25 या अधिक चाहते हैं)।');
     else{
       const fixes=[]; const t0=current.loanTerms.tenureYears;
@@ -2379,8 +2487,8 @@ function viabilityCheck(c){
     }
   }
   if(c.pnl && c.pnl[0] && c.pnl[0].pat<0) add('bad','Year 1 shows a net loss ('+rcN(c.pnl[0].pat)+'). Re-check Year 1 sales — the unit must at least break even.','पहले वर्ष में शुद्ध हानि ('+rcN(c.pnl[0].pat)+') है। पहले वर्ष की बिक्री पुनः जाँचें — इकाई कम से कम बराबरी पर होनी चाहिए।');
-  const cr=c.ratios&&c.ratios[0]&&c.ratios[0].currentRatio; if(cr!=null&&isFinite(cr)){ if(cr<1.33) add(cr<1?'bad':'warn','Current ratio in Year 1 is '+P(cr)+' (banks prefer 1.33 or more). Raise own contribution to working capital or reduce short-term borrowing.','पहले वर्ष का चालू अनुपात '+P(cr)+' है (बैंक 1.33 या अधिक पसंद करते हैं)। कार्यशील पूँजी में अपना योगदान बढ़ाएँ।'); else add('ok','Current ratio is '+P(cr)+' (1.33 or more is preferred).','चालू अनुपात '+P(cr)+' है (1.33 या अधिक वांछित)।'); }
-  const tt3=c.ratios&&c.ratios[0]&&c.ratios[0].tolTnw; if(tt3!=null&&isFinite(tt3)&&tt3>4) add('warn','TOL/TNW is '+P(tt3)+' in Year 1 (above 4 is usually considered high leverage). A larger own contribution will lower it.','पहले वर्ष का TOL/TNW '+P(tt3)+' है (4 से ऊपर ऊँची उधारी मानी जाती है)। अधिक स्वयं-योगदान इसे घटाएगा।');
+  const cr=c.ratios&&c.ratios[0]&&c.ratios[0].currentRatio; if(cr!=null&&Number.isFinite(cr)){ if(cr<1.33) add(cr<1?'bad':'warn','Current ratio in Year 1 is '+P(cr)+' (banks prefer 1.33 or more). Raise own contribution to working capital or reduce short-term borrowing.','पहले वर्ष का चालू अनुपात '+P(cr)+' है (बैंक 1.33 या अधिक पसंद करते हैं)। कार्यशील पूँजी में अपना योगदान बढ़ाएँ।'); else add('ok','Current ratio is '+P(cr)+' (1.33 or more is preferred).','चालू अनुपात '+P(cr)+' है (1.33 या अधिक वांछित)।'); }
+  const tt3=c.ratios&&c.ratios[0]&&c.ratios[0].tolTnw; if(tt3!=null&&Number.isFinite(tt3)&&tt3>4) add('warn','TOL/TNW is '+P(tt3)+' in Year 1 (above 4 is usually considered high leverage). A larger own contribution will lower it.','पहले वर्ष का TOL/TNW '+P(tt3)+' है (4 से ऊपर ऊँची उधारी मानी जाती है)। अधिक स्वयं-योगदान इसे घटाएगा।');
   const m=c.meansOfFinance; if(m&&m.total>0){ const pc=m.promoterContribution/m.total*100; if(pc<10) add('warn','Promoter contribution is only '+pc.toFixed(0)+'% of project cost — banks usually expect 10–25% (lower for some schemes).','प्रवर्तक योगदान परियोजना लागत का केवल '+pc.toFixed(0)+'% है — बैंक सामान्यतः 10–25% चाहते हैं।'); }
   if(current.sales && current.sales.mode==='direct'){ const y=c.sales; if(y&&y[0]>0&&y[1]/y[0]>1.5) add('warn','Sales jump '+Math.round((y[1]/y[0]-1)*100)+'% from Year 1 to Year 2 — banks may ask for justification.','बिक्री पहले से दूसरे वर्ष में '+Math.round((y[1]/y[0]-1)*100)+'% बढ़ती दिख रही है — बैंक औचित्य माँग सकता है।'); }
   return out;
@@ -2389,9 +2497,257 @@ function viabilityHtml(c){
   const items=viabilityCheck(c), hi=LANG==='hi'; window._vcItems=items;
   const ic={ok:'✅',warn:'⚠️',bad:'⛔'};
   return `<div class="card" style="margin:12px 0;border-left:5px solid #1a3a5c"><h3>${hi?'बैंक व्यवहार्यता जाँच':'Bank viability check'} <span class="muted small">(${hi?'सलाहकारी — रोकती नहीं':'advisory — does not block'})</span></h3>
-  ${items.map((it,i)=>`<div style="margin:8px 0;padding:8px 10px;border-radius:6px;background:${it.lvl==='ok'?'#eef7ef':it.lvl==='warn'?'#fff7e0':'#fdeceb'}">${ic[it.lvl]} ${hi?it.hi:it.en}${it.fixes.length?`<div class="rc-fixes" style="margin-top:6px">${it.fixes.map((f,j)=>`<button class="btn gold rc-fix" onclick="vcFix(${i},${j})">🔧 ${hi?f.hi:f.en}</button>`).join('')}</div>`:''}</div>`).join('')}</div>`;
+  ${(()=>{ const sm=schemeMatch(c).filter(x=>x.st==='likely').map(x=>x.name.split(' (')[0]); return sm.length?`<p class="small" style="margin:6px 0">🏛 <b>${hi?'संभावित योजनाएँ':'Schemes you may qualify for'}:</b> ${sm.join(', ')} — ${hi?'विवरण रिपोर्ट के "योजना मिलान" में':'details in the report tab "Scheme Matching"'}.</p>`:''; })()}
+  ${items.map((it,i)=>`<div style="margin:8px 0;padding:8px 10px;border-radius:6px;background:${it.lvl==='ok'?'#eef7ef':it.lvl==='warn'?'#fff7e0':'#fdeceb'}">${ic[it.lvl]} ${hi?it.hi:it.en}${it.fixes.length?`<div class="rc-fixes" style="margin-top:6px">${it.fixes.map((f,j)=>`<button class="btn gold rc-fix" onclick="vcFix(${i},${j})">🔧 ${hi?f.hi:f.en}</button>`).join('')}</div>`:''}</div>`).join('')}${shareBar()}</div>`;
 }
 function vcFix(i,j){ window._vcItems[i].fixes[j].fn(); renderProjectCost(); }
+
+/* ============================================================
+   UNIQUE FEATURES: Scheme matching · Zero-Difference Certificate · Stress test ·
+   Benchmark check · Voice entry · WhatsApp summary
+   ============================================================ */
+function L2(en,hiT){ return LANG==='hi'?hiT:en; }
+function actType(){
+  const c=(current.activityCategory||'')+' '+(current.activityModel||'');
+  if(/manuf|foodProcessing|bakery|textile|furniture|engineering|construction/i.test(c)) return 'mfg';
+  if(/serv|repair|transport|foodServices/i.test(c)) return 'svc';
+  if(/trad|retail|hardware|agri/i.test(c)) return 'trd';
+  return 'oth';
+}
+/* ---------- 1. SCHEME MATCHING ---------- */
+const SCHEME_NOTE = {en:'Indicative screening on commonly published scheme norms. Limits, subsidy rates and eligibility change from time to time — confirm with the bank / implementing agency before applying.',
+  hi:'यह सामान्यतः प्रकाशित योजना मानदंडों पर आधारित संकेतात्मक जाँच है। सीमाएँ, अनुदान दर व पात्रता बदलती रहती हैं — आवेदन से पहले बैंक / कार्यान्वयन एजेंसी से पुष्टि करें।'};
+const DOCS_COMMON = {en:['Aadhaar & PAN','Passport photos','Address proof','Bank statement (6 months)','Udyam registration / shop licence','Project report (this report)','Quotations for machinery / assets','Rent agreement / ownership proof of premises'],
+  hi:['आधार व पैन','पासपोर्ट फोटो','पते का प्रमाण','बैंक विवरण (6 माह)','उद्यम पंजीकरण / दुकान लाइसेंस','परियोजना रिपोर्ट (यही रिपोर्ट)','मशीनरी / संपत्ति के कोटेशन','परिसर का किराया करार / स्वामित्व प्रमाण']};
+function schemeMatch(c){
+  const b=current.borrower, T=actType(), loan=+current.loan.total||0, cost=c.totalProjectCost||0, ex=b.existing==='Existing';
+  const special = b.gender==='Female' || ['SC','ST','OBC','Minority','Ex-Serviceman','PwD'].includes(b.category);
+  const unknownProfile = !b.gender && !b.category;
+  const nm=(current.activityName||'')+' '+(current.activityModel||'');
+  const out=[]; const add=o=>out.push(o);
+  /* MUDRA */
+  if(T!=='oth'||true){
+    const tier = loan<=50000?'Shishu':loan<=500000?'Kishor':loan<=1000000?'Tarun':loan<=2000000?'Tarun Plus':null;
+    add({key:'mudra',name:'PM MUDRA Yojana',st: loan>0&&loan<=1000000?'likely':(tier?'check':'no'),
+      en: tier?('Loan '+rcN(loan)+' falls in the '+tier+' band (non-farm income-generating activity). Collateral-free; no subsidy.'+(tier==='Tarun Plus'?' Tarun Plus is meant for borrowers who have repaid an earlier Tarun loan.':'')):('Loan '+rcN(loan)+' is above the MUDRA ceiling.'),
+      hi: tier?('ऋण '+rcN(loan)+' '+tier+' श्रेणी में आता है (गैर-कृषि आय-सृजक गतिविधि)। बिना गारंटी; कोई अनुदान नहीं।'+(tier==='Tarun Plus'?' तरुण प्लस उन उधारकर्ताओं के लिए है जिन्होंने पहले तरुण ऋण चुकाया हो।':'')):('ऋण '+rcN(loan)+' मुद्रा की सीमा से अधिक है।'),
+      docs:{en:['MUDRA application form (bank)','Caste / category certificate if applicable'],hi:['मुद्रा आवेदन पत्र (बैंक)','जाति / श्रेणी प्रमाणपत्र (यदि लागू)']}});
+  }
+  /* PMEGP */
+  { const lim = T==='mfg'?5000000:2000000; let st='likely', en, hi;
+    if(ex){ st='no'; en='PMEGP is for new units only — this is an existing unit.'; hi='पीएमईजीपी केवल नई इकाइयों के लिए है — यह चालू इकाई है।'; }
+    else if(T==='trd'){ st='no'; en='Pure trading / retail activity is not covered under PMEGP.'; hi='केवल व्यापार / खुदरा गतिविधि पीएमईजीपी में शामिल नहीं है।'; }
+    else if(cost>lim){ st='no'; en='Project cost '+rcN(cost)+' exceeds the PMEGP ceiling of '+rcN(lim)+' for this activity type.'; hi='परियोजना लागत '+rcN(cost)+' इस गतिविधि के लिए पीएमईजीपी सीमा '+rcN(lim)+' से अधिक है।'; }
+    else{
+      const rate = special ? {u:25,r:35} : {u:15,r:25}; const own = special?5:10;
+      const sub = (p)=>rcN(cost*p/100);
+      const areaTxt = b.area==='Rural' ? ('Rural: subsidy '+rate.r+'% = '+sub(rate.r)) : b.area==='Urban' ? ('Urban: subsidy '+rate.u+'% = '+sub(rate.u)) : ('Subsidy '+rate.u+'% (urban) = '+sub(rate.u)+' or '+rate.r+'% (rural) = '+sub(rate.r));
+      const areaHi = b.area==='Rural' ? ('ग्रामीण: अनुदान '+rate.r+'% = '+sub(rate.r)) : b.area==='Urban' ? ('शहरी: अनुदान '+rate.u+'% = '+sub(rate.u)) : ('अनुदान '+rate.u+'% (शहरी) = '+sub(rate.u)+' या '+rate.r+'% (ग्रामीण) = '+sub(rate.r));
+      if(unknownProfile||!b.area) st='check';
+      en='New '+(T==='mfg'?'manufacturing':'service')+' unit within the ceiling. '+(special?'Special category':'General category')+' — '+areaTxt+'; own contribution '+own+'%. '+(unknownProfile||!b.area?'Fill gender, category and area in Borrower Details for the exact rate.':'');
+      hi='नई '+(T==='mfg'?'विनिर्माण':'सेवा')+' इकाई, सीमा के भीतर। '+(special?'विशेष श्रेणी':'सामान्य श्रेणी')+' — '+areaHi+'; स्वयं-योगदान '+own+'%। '+(unknownProfile||!b.area?'सटीक दर हेतु उधारकर्ता विवरण में लिंग, श्रेणी व क्षेत्र भरें।':'');
+    }
+    add({key:'pmegp',name:'PMEGP (KVIC / KVIB / DIC)',st,en,hi,docs:{en:['Apply online on the PMEGP e-portal','Education proof (8th pass needed above ₹10 lakh manufacturing / ₹5 lakh service)','Caste / special-category certificate','Rural-area / EDP training certificate'],hi:['पीएमईजीपी ई-पोर्टल पर ऑनलाइन आवेदन','शिक्षा प्रमाण (विनिर्माण ₹10 लाख / सेवा ₹5 लाख से ऊपर 8वीं पास आवश्यक)','जाति / विशेष श्रेणी प्रमाणपत्र','ग्रामीण क्षेत्र / ईडीपी प्रशिक्षण प्रमाणपत्र']}}); }
+  /* PMFME */
+  { const food=/foodProcessing|bakery|pickle|jam|juice|squash|papad|masala|atta|flour|oil|sweet|namkeen|snack|dairy|paneer|ghee|dal|rice|spice|sea ?buckthorn|honey|candy|chutney/i.test(nm);
+    if(food){ const sub=Math.min(cost*0.35,1000000);
+      add({key:'pmfme',name:'PM-FME (Micro Food Processing)',st:ex?'likely':'check',
+        en:'Food-processing activity. Credit-linked subsidy of 35% of eligible project cost, up to ₹10 lakh = about '+rcN(sub)+' (mainly for upgrading existing micro food units; new units usually come through group / ODOP routes). Own contribution at least 10%.',
+        hi:'खाद्य प्रसंस्करण गतिविधि। पात्र परियोजना लागत का 35% ऋण-सम्बद्ध अनुदान, अधिकतम ₹10 लाख = लगभग '+rcN(sub)+' (मुख्यतः चालू सूक्ष्म खाद्य इकाइयों के उन्नयन हेतु; नई इकाइयाँ प्रायः समूह / ओडीओपी मार्ग से)। स्वयं-योगदान कम से कम 10%।',
+        docs:{en:['FSSAI licence / registration','Udyam registration','Detailed project report (this report)'],hi:['एफएसएसएआई लाइसेंस / पंजीकरण','उद्यम पंजीकरण','विस्तृत परियोजना रिपोर्ट (यही रिपोर्ट)']}}); } }
+  /* CGTMSE */
+  add({key:'cgtmse',name:'CGTMSE (collateral-free cover)',st: loan>0&&loan<=20000000?'likely':'check',
+    en:'Eligible micro / small enterprises can get a collateral-free term loan / working capital against a credit guarantee, subject to the bank\'s discretion and a guarantee fee. Your loan of '+rcN(loan)+' is '+(loan<=20000000?'within':'above')+' the commonly applied ₹2 crore band; confirm the current ceiling.',
+    hi:'पात्र सूक्ष्म / लघु उद्यम ऋण गारंटी के आधार पर बिना जमानत मीयादी ऋण / कार्यशील पूँजी पा सकते हैं (बैंक के विवेक व गारंटी शुल्क सहित)। आपका ऋण '+rcN(loan)+' सामान्यतः लागू ₹2 करोड़ की सीमा '+(loan<=20000000?'के भीतर':'से ऊपर')+' है; वर्तमान सीमा की पुष्टि करें।',
+    docs:{en:['Udyam registration','No-collateral request in the application'],hi:['उद्यम पंजीकरण','आवेदन में बिना-जमानत का अनुरोध']}});
+  /* PM Vishwakarma */
+  { const trade=/tailor|stitch|boutique|carpent|furniture|wood|potter|blacksmith|locksmith|cobbler|shoe|footwear repair|mason|basket|broom|mat weav|doll|toy|barber|garland|washer|laundry|dhobi|goldsmith|jewel|sculpt|stone carv|boat|fishing net|armour|toolkit|hammer/i.test(nm);
+    if(trade) add({key:'pmv',name:'PM Vishwakarma',st:'check',
+      en:'Your activity matches one of the traditional artisan trades. Concessional 5% loan: ₹1 lakh first tranche, then ₹2 lakh, with skill training, toolkit incentive and digital-incentive support'+(loan>300000?'. Note: your loan '+rcN(loan)+' is above the scheme\'s ₹3 lakh limit — only that part is covered.':'.'),
+      hi:'आपकी गतिविधि पारंपरिक कारीगर व्यवसायों में से एक से मेल खाती है। 5% रियायती ऋण: पहली किस्त ₹1 लाख, फिर ₹2 लाख; साथ में कौशल प्रशिक्षण, टूलकिट प्रोत्साहन व डिजिटल प्रोत्साहन'+(loan>300000?'। ध्यान दें: आपका ऋण '+rcN(loan)+' योजना की ₹3 लाख सीमा से अधिक है — केवल उतना भाग शामिल होगा।':'।'),
+      docs:{en:['PM Vishwakarma registration via CSC (PM Vishwakarma ID card)','Proof of traditional family trade','Age 18+'],hi:['सीएससी के माध्यम से पीएम विश्वकर्मा पंजीकरण (आईडी कार्ड)','पारंपरिक पारिवारिक व्यवसाय का प्रमाण','आयु 18+']}}); }
+  /* Stand-Up India */
+  { const elig=(b.gender==='Female'||b.category==='SC'||b.category==='ST'); const inRange=loan>=1000000&&loan<=10000000;
+    let st,en,hi;
+    if(ex){ st='no'; en='Stand-Up India supports greenfield (new) enterprises — this is an existing unit.'; hi='स्टैंड-अप इंडिया नई (ग्रीनफ़ील्ड) इकाइयों के लिए है — यह चालू इकाई है।'; }
+    else if(!inRange){ st='no'; en='Stand-Up India covers loans of ₹10 lakh to ₹1 crore; your loan is '+rcN(loan)+'.'; hi='स्टैंड-अप इंडिया ₹10 लाख से ₹1 करोड़ के ऋण के लिए है; आपका ऋण '+rcN(loan)+' है।'; }
+    else if(unknownProfile){ st='check'; en='Loan size fits. Open only to women and SC/ST entrepreneurs — fill gender and category in Borrower Details.'; hi='ऋण राशि उपयुक्त है। केवल महिला व अनुसूचित जाति/जनजाति उद्यमियों के लिए — उधारकर्ता विवरण में लिंग व श्रेणी भरें।'; }
+    else if(!elig){ st='no'; en='Stand-Up India is for women and SC/ST entrepreneurs.'; hi='स्टैंड-अप इंडिया महिला व अनुसूचित जाति/जनजाति उद्यमियों के लिए है।'; }
+    else { st='likely'; en='New enterprise, eligible category and loan within ₹10 lakh – ₹1 crore. Promoter contribution of at least 10% is expected.'; hi='नई इकाई, पात्र श्रेणी और ऋण ₹10 लाख – ₹1 करोड़ के भीतर। कम से कम 10% प्रवर्तक योगदान अपेक्षित।'; }
+    add({key:'sui',name:'Stand-Up India',st,en,hi,docs:{en:['Category certificate (SC/ST) if applicable','Apply via standupmitra portal / bank branch'],hi:['श्रेणी प्रमाणपत्र (अ.जा./अ.ज.जा.) यदि लागू','स्टैंडअप मित्र पोर्टल / बैंक शाखा से आवेदन']}}); }
+  /* NRLM / SHG */
+  { const shg = b.constitution==='SHG/JLG' || b.shg==='Yes';
+    add({key:'nrlm',name:'DAY-NRLM / SHG-linked loan',st:shg?'likely':'no',
+      en: shg?'SHG / JLG member: eligible for an SHG-linked enterprise loan through the bank branch, with the SHG–VO–CLF support system and any interest subvention available in your State (check with the SRLM / block mission manager).':'Applies to SHG / JLG members — mark "SHG member = Yes" in Borrower Details if this applies.',
+      hi: shg?'एसएचजी / जेएलजी सदस्य: बैंक शाखा के माध्यम से एसएचजी-सम्बद्ध उद्यम ऋण हेतु पात्र, एसएचजी–वीओ–सीएलएफ सहायता तथा आपके राज्य में उपलब्ध ब्याज सहायता सहित (एसआरएलएम / ब्लॉक मिशन प्रबंधक से जाँचें)।':'यह एसएचजी / जेएलजी सदस्यों पर लागू है — यदि लागू हो तो उधारकर्ता विवरण में "एसएचजी सदस्य = हाँ" चुनें।',
+      docs:{en:['SHG resolution for the loan','SHG passbook / grading','Micro Credit Plan'],hi:['ऋण हेतु एसएचजी प्रस्ताव','एसएचजी पासबुक / ग्रेडिंग','माइक्रो क्रेडिट प्लान']}}); }
+  return out;
+}
+function rSchemes(c){
+  const hi=LANG==='hi', all=schemeMatch(c), on=all.filter(x=>x.st!=='no'), off=all.filter(x=>x.st==='no');
+  const badge={likely:['#1d7a3a',L2('Likely eligible','संभावित पात्र')],check:['#b8860b',L2('Check eligibility','पात्रता जाँचें')]};
+  const card=x=>`<div style="border:1px solid #d9d2bd;border-left:5px solid ${badge[x.st][0]};border-radius:6px;padding:10px 12px;margin:10px 0">
+    <b>${x.name}</b> <span style="background:${badge[x.st][0]};color:#fff;border-radius:10px;padding:1px 9px;font-size:12px;margin-left:6px">${badge[x.st][1]}</span>
+    <p style="margin:6px 0">${hi?x.hi:x.en}</p><details><summary class="small">${L2('Documents to keep ready','तैयार रखने योग्य दस्तावेज़')}</summary><ul class="small">${(hi?x.docs.hi:x.docs.en).map(d=>'<li>'+d+'</li>').join('')}</ul></details></div>`;
+  return `<h3>${L2('Scheme Matching — what this borrower may qualify for','योजना मिलान — इस उधारकर्ता के लिए संभावित योजनाएँ')}</h3>
+  <p class="muted small">${hi?SCHEME_NOTE.hi:SCHEME_NOTE.en}</p>
+  ${on.map(card).join('')||'<p>'+L2('No scheme matched on the details entered.','दर्ज विवरण पर कोई योजना मेल नहीं खाती।')+'</p>'}
+  <h4>${L2('Common documents for every application','हर आवेदन के सामान्य दस्तावेज़')}</h4><ul class="small">${(hi?DOCS_COMMON.hi:DOCS_COMMON.en).map(d=>'<li>'+d+'</li>').join('')}</ul>
+  ${off.length?`<details><summary class="small">${L2('Not applicable (with reason)','लागू नहीं (कारण सहित)')}</summary><ul class="small">${off.map(x=>`<li><b>${x.name}</b> — ${hi?x.hi:x.en}</li>`).join('')}</ul></details>`:''}`;
+}
+/* ---------- 2. ZERO-DIFFERENCE CERTIFICATE ---------- */
+function fnv(str,seed){ let h=seed>>>0; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h.toString(16).toUpperCase().padStart(8,'0'); }
+function certInfo(c){
+  try{
+    if(validateEntries('all').length) return null;
+    const chk=c.checklist.filter(x=>!x.info); if(!chk.every(x=>x.pass)) return null;
+    const key=JSON.stringify([current.borrower.name,current.borrower.business,current.loan,Math.round(c.totalProjectCost),c.pnl.map(r=>Math.round(r.sales)+'/'+Math.round(r.pat)),c.balanceSheet.map(b=>Math.round(b.diff)),Math.round(c.minDscr*100)]);
+    const d=new Date(), ds=d.getFullYear().toString().slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+    return {n:chk.length, code:'ZDC-'+fnv(key,2166136261)+'-'+ds, date:d.toLocaleDateString(LANG==='hi'?'hi-IN':'en-IN')};
+  }catch(e){ return null; }
+}
+function certHtml(c){
+  const z=certInfo(c); if(!z) return '';
+  const hi=LANG==='hi';
+  return `<div class="zdc"><div class="zdc-h">✔ ${hi?'शून्य-अंतर प्रमाणपत्र':'ZERO-DIFFERENCE CERTIFICATE'}</div>
+  <div class="zdc-b">${hi?`इस रिपोर्ट के सभी <b>${z.n}</b> मिलान व गणना जाँच उत्तीर्ण हैं: ऋण संरचना (कुल = मीयादी + कार्यशील पूँजी), परियोजना लागत = वित्त के साधन, तुलन पत्र तीनों वर्षों में <b>₹0 अंतर</b>, नकदी प्रवाह, चुकौती अनुसूची शून्य पर समाप्त।`:`All <b>${z.n}</b> reconciliation and calculation checks in this report passed: loan structure (Total = Term + Working Capital), Project Cost = Means of Finance, Balance Sheet <b>₹0 difference</b> in all three years, Cash Flow, and the repayment schedule closing to nil.`}</div>
+  <div class="zdc-f"><span>${hi?'संदर्भ':'Ref'}: <b>${z.code}</b></span><span>${z.date}</span></div>
+  <div class="zdc-s">${hi?'किसी भी आँकड़े के बदलने पर संदर्भ कोड बदल जाता है। यह अंकगणितीय संगति का प्रमाण है, ऋण स्वीकृति या पात्रता का नहीं।':'The reference code changes if any figure changes. This certifies arithmetic consistency only — not credit approval or eligibility.'}</div></div>`;
+}
+/* ---------- 3. STRESS TEST ---------- */
+function stressRun(sm,cm,ir){
+  const q=JSON.parse(JSON.stringify(current)), base=getSalesSeries(current), a=getAssumptions(current);
+  q.sales={mode:'direct',y1:base[0]*sm,y2:base[1]*sm,y3:base[2]*sm,currentSales:0,growthPct:0};
+  if(cm) q.assumptions=Object.assign({},q.assumptions||{},{costOfSales:a.costOfSales*(1+cm)});
+  if(ir) q.loanTerms.interestRatePct=(+q.loanTerms.interestRatePct)+ir;
+  return calculate(q);
+}
+function salesFallLimit(target){
+  if(stressRun(1,0,0).minDscr<target) return null;
+  let lo=0.2,hi=1; if(stressRun(lo,0,0).minDscr>=target) return 80;
+  for(let i=0;i<14;i++){ const m=(lo+hi)/2; if(stressRun(m,0,0).minDscr>=target) hi=m; else lo=m; }
+  return Math.floor((1-hi)*1000)/10;
+}
+function stressData(){
+  const sc=[[L2('Base case','आधार स्थिति'),1,0,0],[L2('Sales −10%','बिक्री −10%'),0.9,0,0],[L2('Sales −20%','बिक्री −20%'),0.8,0,0],
+    [L2('Material cost +5%','सामग्री लागत +5%'),1,0.05,0],[L2('Material cost +10%','सामग्री लागत +10%'),1,0.10,0],[L2('Interest rate +2 pts','ब्याज दर +2 अंक'),1,0,2],
+    [L2('Sales −10% and cost +5%','बिक्री −10% व लागत +5%'),0.9,0.05,0]];
+  return {rows:sc.map(([n,s,cm,ir])=>{ const r=stressRun(s,cm,ir); return {n,pat:r.pnl[0].pat,min:r.minDscr,avg:r.avgDscr}; }), lim1:salesFallLimit(1.0), lim125:salesFallLimit(1.25)};
+}
+function rStress(c){
+  const hi=LANG==='hi', d=stressData(), P=x=>Number.isFinite(x)?(+x).toFixed(2):'–';
+  const v=x=>x>=1.25?'✅':x>=1?'⚠️':'⛔';
+  const lim=(x,t)=>x===null?L2('already below '+t+' in the base case','आधार स्थिति में ही '+t+' से कम'):(x>=80?L2('more than 80%','80% से अधिक'):x.toFixed(1)+'%');
+  return `<h3>${L2('Stress Test — can the unit still repay if things go wrong?','तनाव परीक्षण — प्रतिकूल स्थिति में भी क्या इकाई चुका पाएगी?')}</h3>
+  <p class="muted small">${L2('Each row re-runs the whole projection (profit, cash flow, repayment) with the change shown. DSCR of 1.25 or more is comfortable; below 1.00 means repayment is not covered in the weakest year.','हर पंक्ति में दिए गए बदलाव के साथ पूरा अनुमान (लाभ, नकदी प्रवाह, चुकौती) दोबारा चलाया गया है। डीएससीआर 1.25 या अधिक सुरक्षित है; 1.00 से कम का अर्थ है सबसे कमज़ोर वर्ष में चुकौती पूरी नहीं।')}</p>
+  <table><tr><th>${L2('Scenario','परिदृश्य')}</th><th>${L2('Year 1 profit after tax','पहले वर्ष का कर-पश्चात लाभ')}</th><th>${L2('Lowest DSCR','न्यूनतम डीएससीआर')}</th><th>${L2('Average DSCR','औसत डीएससीआर')}</th><th></th></tr>
+  ${d.rows.map(r=>`<tr><td>${r.n}</td><td>${inr(r.pat)}</td><td>${P(r.min)}</td><td>${P(r.avg)}</td><td>${v(r.min)}</td></tr>`).join('')}</table>
+  <div class="staff-box"><b>${L2('Safety margin','सुरक्षा मार्जिन')}:</b> ${L2('sales can fall by','बिक्री गिर सकती है')} <b>${lim(d.lim125,'1.25')}</b> ${L2('before DSCR drops below 1.25, and by','इससे पहले कि डीएससीआर 1.25 से नीचे जाए, और')} <b>${lim(d.lim1,'1.00')}</b> ${L2('before it drops below 1.00 (repayment not covered).','इससे पहले कि 1.00 से नीचे जाए (चुकौती पूरी न हो)।')}</div>`;
+}
+/* ---------- 4. BENCHMARK CHECK ---------- */
+function benchItems(c){
+  const items=[], a=getAssumptions(current), base=MODELS[current.activityModel], T=actType(), ex=current.borrower.existing==='Existing';
+  const sumOp=o=>['employee','rent','electricity','transport','admin','selling','repairs','otherOpex'].reduce((s,k)=>s+(+o[k]||0),0);
+  const add=(lvl,en,hiT)=>items.push({lvl,en,hi:hiT});
+  if(base){
+    const d=a.costOfSales-base.costOfSales;
+    if(Math.abs(d)>12) add('warn','Cost of sales is '+a.costOfSales+'% — '+Math.abs(d).toFixed(0)+' points '+(d>0?'higher':'lower')+' than the usual '+base.costOfSales+'% for this activity. A lower figure inflates profit; please be ready to justify it.','बिक्री लागत '+a.costOfSales+'% है — इस गतिविधि के सामान्य '+base.costOfSales+'% से '+Math.abs(d).toFixed(0)+' अंक '+(d>0?'अधिक':'कम')+'। कम आँकड़ा लाभ बढ़ाता है; औचित्य तैयार रखें।');
+    const od=sumOp(a)-sumOp(base);
+    if(od<-8) add('warn','Operating expenses are '+sumOp(a).toFixed(0)+'% of sales — '+Math.abs(od).toFixed(0)+' points below the usual '+sumOp(base).toFixed(0)+'%. Check that rent, labour and power are not understated.','परिचालन व्यय बिक्री का '+sumOp(a).toFixed(0)+'% है — सामान्य '+sumOp(base).toFixed(0)+'% से '+Math.abs(od).toFixed(0)+' अंक कम। जाँचें कि किराया, मज़दूरी व बिजली कम तो नहीं दर्शाई।');
+  }
+  const s=c.pnl[0].sales, npm=s>0?c.pnl[0].pat/s*100:0, cor={trd:[0.5,10],mfg:[1,25],svc:[2,40],oth:[0.5,35]}[T];
+  if(s>0&&npm>cor[1]) add('warn','Net margin of '+npm.toFixed(1)+'% is above the typical '+cor[0]+'–'+cor[1]+'% for this type of activity — bankers may question it.','शुद्ध मार्जिन '+npm.toFixed(1)+'% इस प्रकार की गतिविधि के सामान्य '+cor[0]+'–'+cor[1]+'% से अधिक है — बैंक प्रश्न कर सकता है।');
+  else if(s>0&&npm<cor[0]) add('warn','Net margin of '+npm.toFixed(1)+'% is below the typical '+cor[0]+'–'+cor[1]+'% — the unit may be too thin to absorb shocks.','शुद्ध मार्जिन '+npm.toFixed(1)+'% सामान्य '+cor[0]+'–'+cor[1]+'% से कम है — इकाई झटके सहने के लिए कमज़ोर हो सकती है।');
+  const S=c.sales; if(S[1]>0&&S[2]/S[1]>1.4) add('warn','Sales rise '+Math.round((S[2]/S[1]-1)*100)+'% from Year 2 to Year 3 — more than 40% a year needs strong justification.','बिक्री दूसरे से तीसरे वर्ष में '+Math.round((S[2]/S[1]-1)*100)+'% बढ़ती है — 40% से अधिक वार्षिक वृद्धि का मज़बूत औचित्य चाहिए।');
+  if(ex && current.actuals && +current.actuals.sales>0){
+    const a0=current.actuals, jump=S[0]/a0.sales;
+    if(jump>1.6) add('warn','Year 1 projected sales are '+jump.toFixed(1)+'× last year\'s actual sales ('+rcN(a0.sales)+'). Banks usually accept 10–30% growth unless the loan itself adds big capacity.','पहले वर्ष की अनुमानित बिक्री पिछले वर्ष की वास्तविक बिक्री ('+rcN(a0.sales)+') की '+jump.toFixed(1)+' गुना है। जब तक ऋण से बड़ी क्षमता न जुड़े, बैंक सामान्यतः 10–30% वृद्धि मानते हैं।');
+    const anp=a0.netProfit/a0.sales*100; if(s>0&&npm>anp+8) add('warn','Projected net margin ('+npm.toFixed(1)+'%) is much higher than the actual last year ('+anp.toFixed(1)+'%). Explain what will improve.','अनुमानित शुद्ध मार्जिन ('+npm.toFixed(1)+'%) पिछले वर्ष के वास्तविक ('+anp.toFixed(1)+'%) से काफ़ी अधिक है। बताएँ कि क्या सुधरेगा।');
+  }
+  return items;
+}
+function rBench(c){
+  const hi=LANG==='hi', it=benchItems(c);
+  return `<h3>${L2('Benchmark Check — do the numbers look realistic?','मानक जाँच — क्या आँकड़े यथार्थवादी लगते हैं?')}</h3>
+  <p class="muted small">${L2('Compares your figures with the usual corridor for this activity and, for an existing unit, with last year\'s actuals. These are indicative corridors, not official norms; they never block the report.','आपके आँकड़ों की तुलना इस गतिविधि के सामान्य दायरे से, और चालू इकाई में पिछले वर्ष के वास्तविक आँकड़ों से की गई है। ये संकेतात्मक दायरे हैं, आधिकारिक मानक नहीं; ये रिपोर्ट को रोकते नहीं।')}</p>
+  ${it.length?it.map(x=>`<div style="margin:8px 0;padding:8px 10px;border-radius:6px;background:#fff7e0">⚠️ ${hi?x.hi:x.en}</div>`).join(''):`<div style="padding:8px 10px;border-radius:6px;background:#eef7ef">✅ ${L2('All key figures are within the usual corridors for this activity.','सभी प्रमुख आँकड़े इस गतिविधि के सामान्य दायरे में हैं।')}</div>`}`;
+}
+/* ---------- 5. WHATSAPP SUMMARY ---------- */
+function summaryText(){
+  const c=calculate(current), hi=LANG==='hi', z=certInfo(c), v=viabilityCheck(c), bad=v.filter(x=>x.lvl!=='ok');
+  const dm=Number.isFinite(c.minDscr)?c.minDscr.toFixed(2):'–';
+  const L=[];
+  L.push('*'+(current.borrower.business||'')+'*'+(current.borrower.name?' — '+current.borrower.name:''));
+  L.push((hi?'गतिविधि: ':'Activity: ')+(current.activityName||''));
+  L.push((hi?'ऋण आवश्यक: ':'Loan required: ')+inr(current.loan.total)+' ('+(hi?'परियोजना लागत ':'project cost ')+inr(c.totalProjectCost)+')');
+  L.push((hi?'पहले वर्ष की बिक्री: ':'Year-1 sales: ')+inr(c.pnl[0].sales)+' | '+(hi?'कर-पश्चात लाभ: ':'PAT: ')+inr(c.pnl[0].pat));
+  L.push('DSCR: '+(hi?'न्यूनतम ':'lowest ')+dm+', '+(hi?'औसत ':'average ')+(Number.isFinite(c.avgDscr)?c.avgDscr.toFixed(2):'–'));
+  L.push(bad.length?('⚠ '+(hi?'ध्यान दें: ':'Watch: ')+bad.map(x=>hi?x.hi:x.en).join(' ')):('✅ '+(hi?'बैंक व्यवहार्यता जाँच ठीक।':'Bank viability check: healthy.')));
+  if(z) L.push('✔ '+(hi?'शून्य-अंतर प्रमाणपत्र: ':'Zero-Difference Certificate: ')+z.code);
+  L.push('— MSME Project Report Generator');
+  return L.join('\n');
+}
+function shareSummary(){
+  const t=summaryText();
+  if(navigator.share){ navigator.share({text:t}).catch(()=>{}); return; }
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+  try{ navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{}); }catch(e){}
+}
+function shareBar(){ return `<div class="no-print" style="margin:0 0 10px"><button class="btn gold" onclick="shareSummary()">📲 ${L2('Share summary on WhatsApp','सारांश WhatsApp पर भेजें')}</button></div>`; }
+/* ---------- 6. VOICE ENTRY ---------- */
+let VOICE_LANG='en-IN';
+const _DIG={'०':0,'१':1,'२':2,'३':3,'४':4,'५':5,'६':6,'७':7,'८':8,'९':9,'੦':0,'੧':1,'੨':2,'੩':3,'੪':4,'੫':5,'੬':6,'੭':7,'੮':8,'੯':9};
+const _NW={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,
+ 'एक':1,'दो':2,'तीन':3,'चार':4,'पाँच':5,'पांच':5,'छह':6,'छः':6,'सात':7,'आठ':8,'नौ':9,'दस':10,'बीस':20,'तीस':30,'चालीस':40,'पचास':50,'साठ':60,'सत्तर':70,'अस्सी':80,'नब्बे':90,
+ 'ਇੱਕ':1,'ਦੋ':2,'ਤਿੰਨ':3,'ਚਾਰ':4,'ਪੰਜ':5,'ਛੇ':6,'ਸੱਤ':7,'ਅੱਠ':8,'ਨੌਂ':9,'ਦਸ':10,'ਵੀਹ':20,'ਤੀਹ':30,'ਚਾਲੀ':40,'ਪੰਜਾਹ':50,'ਸੱਠ':60,'ਸੱਤਰ':70,'ਅੱਸੀ':80,'ਨੱਬੇ':90};
+function _wordsToDigits(t){ return t.split(/\s+/).map(w=>(w in _NW)?String(_NW[w]):w).join(' '); }
+function parseSpokenNumber(t){
+  t=_wordsToDigits((t||'').toLowerCase()).replace(/[०-९੦-੯]/g,d=>_DIG[d]).replace(/[₹,]/g,'').replace(/rupees?|rs\.?|रुपये|रुपए|रुपया|ਰੁਪਏ/g,' ');
+  const U=[[/crore|करोड़|करोड|ਕਰੋੜ/,1e7],[/lakh|lac|लाख|ਲੱਖ/,1e5],[/thousand|हज़ार|हजार|ਹਜ਼ਾਰ|ਹਜ਼ਾਰ/,1e3],[/hundred|सौ|ਸੌ/,100]];
+  const mult=w=>{ for(const [r,m] of U) if(r.test(w)) return m; return 1; };
+  const UW='(crore|करोड़|करोड|ਕਰੋੜ|lakhs?|lac|लाख|ਲੱਖ|thousand|हज़ार|हजार|ਹਜ਼ਾਰ|hundred|सौ|ਸੌ|k)?';
+  let tot=0, found=false, m;
+  const half=/(डेढ़|डेढ|ਡੇਢ|ढाई|ਢਾਈ|ਅਢਾਈ|सवा|ਸਵਾ|one and a half|two and a half)\s*([^\s\d]*)/g;
+  while((m=half.exec(t))){ const v=/डेढ|ਡੇਢ|one and a half/.test(m[1])?1.5:/ढाई|ਢਾਈ|ਅਢਾਈ|two and a half/.test(m[1])?2.5:1.25; tot+=v*mult(m[2]); found=true; }
+  t=t.replace(half,' ');
+  const re=new RegExp('(\\d+(?:\\.\\d+)?)\\s*'+UW,'g');
+  while((m=re.exec(t))){ const u=m[2]; tot+=parseFloat(m[1])*(u==='k'?1e3:mult(u||'')); found=true; }
+  return found?Math.round(tot):null;
+}
+function micStart(id,btn){
+  const el=document.getElementById(id); if(!el) return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ alert(L2('Voice entry needs a browser with speech recognition (Chrome / Edge / Safari) and an internet connection.','आवाज़ से भरने के लिए स्पीच-रिकग्निशन वाला ब्राउज़र (Chrome / Edge / Safari) व इंटरनेट चाहिए।')); return; }
+  const r=new SR(); r.lang=VOICE_LANG; r.interimResults=false; r.maxAlternatives=1;
+  btn.classList.add('mic-on');
+  r.onresult=ev=>{
+    const t=ev.results[0][0].transcript; let v=t;
+    if(el.type==='number'){ const n=parseSpokenNumber(t); if(n===null){ alert(L2('Could not understand a number in: ','संख्या समझ नहीं आई: ')+t); return; } v=n; }
+    else if(el.type==='tel'){ v=t.replace(/[०-९੦-੯]/g,d=>_DIG[d]).replace(/\D/g,''); }
+    else { v=(el.tagName==='TEXTAREA'&&el.value?el.value+' ':'')+t.replace(/^./,ch=>ch.toUpperCase()); }
+    el.value=v; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true}));
+    el.style.outline='2px solid #1d7a3a'; setTimeout(()=>el.style.outline='',1500);
+  };
+  r.onend=()=>btn.classList.remove('mic-on'); r.onerror=()=>btn.classList.remove('mic-on');
+  try{ r.start(); }catch(e){ btn.classList.remove('mic-on'); }
+}
+function addMics(){
+  const area=document.getElementById('mainArea'); if(!area||currentScreenRenderer!==renderWizard) return;
+  const zones=area.querySelectorAll('.fill-zone'); if(!zones.length) return;
+  zones.forEach(z=>z.querySelectorAll('input[type=text],input[type=number],input[type=tel],textarea').forEach(inp=>{
+    if(!inp.id||inp.dataset.mic) return; inp.dataset.mic='1';
+    const lab=(inp.parentElement&&inp.parentElement.querySelector('label'))||inp.previousElementSibling; if(!lab||lab.tagName!=='LABEL') return;
+    const b=document.createElement('button'); b.type='button'; b.className='mic'; b.title=L2('Speak','बोलें'); b.textContent='🎤';
+    b.onclick=e=>{ e.preventDefault(); micStart(inp.id,b); }; lab.appendChild(b);
+  }));
+  if(!area.querySelector('.voice-bar')){
+    const bar=document.createElement('div'); bar.className='voice-bar no-print';
+    bar.innerHTML=`🎤 ${L2('Tap the mic beside a field and speak — e.g. "five lakh fifty thousand" / "डेढ़ लाख" / "ਪੰਜ ਲੱਖ".','किसी फ़ील्ड के पास माइक दबाकर बोलें — जैसे "five lakh fifty thousand" / "डेढ़ लाख" / "ਪੰਜ ਲੱਖ"।')}
+      <select onchange="VOICE_LANG=this.value">${[['en-IN','English'],['hi-IN','हिन्दी'],['pa-IN','ਪੰਜਾਬੀ']].map(([v,n])=>`<option value="${v}" ${VOICE_LANG===v?'selected':''}>${n}</option>`).join('')}</select>`;
+    zones[0].parentElement.insertBefore(bar,zones[0]);
+  }
+}
+new MutationObserver(()=>{ try{ addMics(); }catch(e){} }).observe(document.documentElement,{childList:true,subtree:true});
 
 function goToAssumptions(){ persistWizardStep(); if(!reconGate('all',goToAssumptions)) return; renderAssumptions(); }
 
@@ -5196,7 +5552,7 @@ const REPORT_SECTIONS = [
   ["bs","Projected Balance Sheet","अनुमानित तुलन पत्र"],["cf","Projected Cash Flow","अनुमानित नकदी प्रवाह"],
   ["wc","Working Capital Assessment","कार्यशील पूंजी आकलन"],["mpbf","Turnover Method / MPBF","टर्नओवर पद्धति / एमपीबीएफ"],
   ["repayment","Loan Repayment Schedule","ऋण चुकौती अनुसूची"],["ratios","Financial Ratios","वित्तीय अनुपात"],
-  ["breakeven","Break-even Analysis","सम-विच्छेद विश्लेषण"],["scenario","Sensitivity Analysis","संवेदनशीलता विश्लेषण"],
+  ["breakeven","Break-even Analysis","सम-विच्छेद विश्लेषण"],["scenario","Sensitivity Analysis","संवेदनशीलता विश्लेषण"],["stress","Stress Test","तनाव परीक्षण"],["bench","Benchmark Check","मानक जाँच"],["schemes","Scheme Matching","योजना मिलान"],
   ["interpretation","Financial Interpretation","वित्तीय व्याख्या"],
   ["methodology","Key Assumptions & Methodology","मुख्य मान्यताएँ व पद्धति"],["checklist","Report Calculation Check","रिपोर्ट गणना जाँच"],
   ["conclusion","Conclusion","निष्कर्ष"]
@@ -5215,7 +5571,7 @@ function printableSections(){
   /* Books of Accounts are a separate annexure (own Print button); Past Financial Statements join the bank
      bundle only when they tally — never a half-built or failing section. */
   const booksOk = buildBooks(current).ok;
-  return visibleSections(REPORT_SECTIONS).filter(row=>row[0]!=='checklist' && row[0]!=='books' && (row[0]!=='histfs' || booksOk));
+  return visibleSections(REPORT_SECTIONS).filter(row=>row[0]!=='checklist' && row[0]!=='bench' && row[0]!=='schemes' && row[0]!=='books' && (row[0]!=='histfs' || booksOk));
 }
 function renderReportScreen(){
   if(!reconGate('all',renderReportScreen) || !reconGate('final',renderReportScreen)) return;
@@ -5234,7 +5590,10 @@ function drawReport(){
   switch(reportTab){
     case 'application': body = rApplication(c); break;
     case 'cover': body = rCover(); break;
-    case 'summary': body = rSummary(c); break;
+    case 'summary': body = shareBar()+rSummary(c); break;
+    case 'stress': body = rStress(c); break;
+    case 'bench': body = rBench(c); break;
+    case 'schemes': body = rSchemes(c); break;
     case 'borrower': body = rBorrower(); break;
     case 'activity': body = rActivity(); break;
     case 'actuals': body = rActuals(c); break;
@@ -5289,7 +5648,7 @@ function buildFullReportHtml(){
       cost:()=>rCost(c),finance:()=>rFinance(c),assumptions:rAssumptions,sales:()=>rSales(c),pnl:()=>rPnl(c),
       bs:()=>rBS(c),cf:()=>rCF(c),wc:()=>rWC(c),mpbf:()=>rMPBF(c),repayment:()=>rRepayment(c),ratios:()=>rRatios(c),
       breakeven:()=>rBreakeven(c),scenario:()=>rScenario(c),interpretation:()=>rInterpretation(c),methodology:rMethodology,checklist:()=>rChecklist(c),
-      conclusion:()=>rConclusion(c)}[id];
+      conclusion:()=>rConclusion(c),stress:()=>rStress(c),bench:()=>rBench(c),schemes:()=>rSchemes(c)}[id];
     all += `<div class="section-anchor">${fn()}</div><hr style="border:none;border-top:1px solid var(--line);margin:22px 0;">`;
   });
   all += `<div class="footer-byline">${byline()}<br>MSME Project Report Generator v${APP_VERSION} — Generated Offline</div>`;
@@ -5419,6 +5778,7 @@ function rCover(){
       <tr><td><b>${LANG==='hi'?'आवश्यक ऋण':'Loan Required'}</b></td><td>${inr(current.loan.total)}</td></tr>
       <tr><td><b>${LANG==='hi'?'रिपोर्ट दिनांक':'Report Date'}</b></td><td>${new Date().toLocaleDateString(LANG==='hi'?'hi-IN':'en-IN')}</td></tr>
     </table>
+    ${certHtml(window._reportCalc||calculate(current))}
     <div class="dev-credit cover">${byline()}</div>
   </div>`;
 }
@@ -5901,7 +6261,7 @@ const CHK_LABELS = {chkBorrower:["Borrower & Activity Details","उधारक�
   chkNoNaN:["No Invalid (NaN/Infinity) Values","कोई अमान्य (NaN/Infinity) मान नहीं"],
   chkReady:["All Internal Calculations Verified","सभी आंतरिक गणनाएँ सत्यापित"]};
 function rChecklist(c){
-  return `<h3>${LANG==='hi'?'रिपोर्ट गणना जाँच':'Report Calculation Check'}</h3>
+  return certHtml(c)+`<h3>${LANG==='hi'?'रिपोर्ट गणना जाँच':'Report Calculation Check'}</h3>
   <p class="muted small">${LANG==='hi'?'यह एक आंतरिक अंकगणितीय संगति जाँच है (कोई ऋण मूल्यांकन अथवा पात्रता निर्णय नहीं)। यदि कोई गणना विफल होती है, तो रिपोर्ट को अंतिम रूप देने से पहले उसे ठीक किया जाना चाहिए। एम्बर आइकन वाली पंक्तियाँ केवल सूचनात्मक हैं और रिपोर्ट तैयार करने में बाधा नहीं डालतीं।':'This is an internal arithmetic consistency check (not a credit appraisal or eligibility decision). If any calculation fails, it should be corrected before the report is finalised. Amber-flagged lines are informational only and do not block report generation.'}</p>
   <ul class="check-list">
   ${c.checklist.map(x=>`<li class="${x.pass?'pass':(x.info?'warn':'fail')}">${CHK_LABELS[x.key][LANG==='hi'?1:0]}</li>`).join('')}
@@ -5947,6 +6307,21 @@ let aiChatHistory = [];
 let aiBusy = false;
 
 const AI_KB = [
+  { kw:["scheme","pmegp","mudra","cgtmse","pmfme","pm-fme","vishwakarma","stand-up","standup","subsidy","योजना","अनुदान","सब्सिडी"],
+    en:"Open the report tab 'Scheme Matching'. It screens PMEGP, MUDRA, CGTMSE, PM-FME, PM Vishwakarma, Stand-Up India and NRLM against your loan, activity, new/existing status, gender, category and area, shows the likely subsidy and a document list. It is indicative — confirm current limits with the bank.",
+    hi:"रिपोर्ट के 'योजना मिलान' टैब में देखें। यह आपके ऋण, गतिविधि, नई/चालू इकाई, लिंग, श्रेणी व क्षेत्र के आधार पर PMEGP, मुद्रा, CGTMSE, PM-FME, PM विश्वकर्मा, स्टैंड-अप इंडिया व NRLM की जाँच करता है, संभावित अनुदान व दस्तावेज़ सूची दिखाता है। यह संकेतात्मक है — बैंक से वर्तमान सीमाएँ पुष्ट करें।" },
+  { kw:["certificate","zero-difference","zero difference","reference code","प्रमाणपत्र"],
+    en:"The Zero-Difference Certificate appears on the Cover Page and the Calculation Check tab once every reconciliation check passes. Its reference code is generated from the key figures, so it changes if any figure changes.",
+    hi:"सभी मिलान जाँच उत्तीर्ण होने पर शून्य-अंतर प्रमाणपत्र आवरण पृष्ठ व गणना जाँच टैब में दिखता है। संदर्भ कोड मुख्य आँकड़ों से बनता है, इसलिए किसी आँकड़े के बदलने पर कोड बदल जाता है।" },
+  { kw:["stress","what if","sales fall","sales drop","तनाव","बिक्री गिर"],
+    en:"The 'Stress Test' report tab re-runs the full projection with sales −10% / −20%, cost +5% / +10%, interest +2 points and a combined case, showing DSCR for each and how far sales can fall before DSCR drops below 1.25 and 1.00.",
+    hi:"'तनाव परीक्षण' टैब बिक्री −10%/−20%, लागत +5%/+10%, ब्याज +2 अंक व संयुक्त स्थिति में पूरा अनुमान दोबारा चलाता है, प्रत्येक का डीएससीआर दिखाता है और यह भी कि बिक्री कितनी गिरने पर डीएससीआर 1.25 व 1.00 से नीचे जाएगा।" },
+  { kw:["voice","speak","mic","microphone","bolkar","आवाज़","बोलकर","ਬੋਲ"],
+    en:"In the entry steps tap the 🎤 beside a field, choose English / Hindi / Punjabi in the blue bar, and speak. Numbers like 'five lakh fifty thousand' or 'डेढ़ लाख' are converted automatically. Needs internet and Chrome, Edge or Safari.",
+    hi:"भरने के चरणों में फ़ील्ड के पास 🎤 दबाएँ, नीली पट्टी में English / हिन्दी / ਪੰਜਾਬੀ चुनें और बोलें। 'five lakh fifty thousand' या 'डेढ़ लाख' जैसी संख्याएँ अपने-आप बदल जाती हैं। इंटरनेट व Chrome, Edge या Safari चाहिए।" },
+  { kw:["whatsapp","share summary","send summary","व्हाट्सएप","भेजें"],
+    en:"Use the 'Share summary on WhatsApp' button on the Summary tab or the Project Cost screen. It sends the key figures, viability result and certificate code as a short message.",
+    hi:"सारांश टैब या परियोजना लागत स्क्रीन पर 'सारांश WhatsApp पर भेजें' बटन दबाएँ। यह मुख्य आँकड़े, व्यवहार्यता परिणाम व प्रमाणपत्र कोड छोटे संदेश में भेजता है।" },
   { kw:["difference","mismatch","fix it","does not tally","not tally","not equal","cannot continue","pop-up","popup","अंतर","मेल नहीं","ठीक करें"],
     en:"If any entry does not reconcile, a pop-up shows the reason with your actual figures and a 'Fix it' button; nothing can be completed until it is fixed. Checks: Total Loan = Term Loan + Working Capital; Net Profit cannot exceed Sales − Cost − Expenses − Depreciation − Interest; Balance Sheet must tally (Assets = Net Worth + Liabilities); Moratorium must be shorter than the tenure; fixed-asset split must total 100%. Press 'Fix it' to apply the correction, or 'Go to field' / 'I will correct it myself' to change your own figure.",
     hi:"यदि कोई प्रविष्टि मेल नहीं खाती तो पॉप-अप कारण (आपकी वास्तविक राशियों सहित) व 'ठीक करें' बटन दिखाता है; ठीक किए बिना कुछ भी पूर्ण नहीं होता। जाँच: कुल ऋण = मीयादी ऋण + कार्यशील पूँजी; शुद्ध लाभ बिक्री − लागत − व्यय − मूल्यह्रास − ब्याज से अधिक नहीं; तुलन पत्र का मिलान; मोराटोरियम अवधि से कम; स्थिर संपत्ति विभाजन 100%। 'ठीक करें' दबाएँ, या 'फ़ील्ड पर जाएँ' / 'मैं खुद ठीक करूँगा' से अपना आँकड़ा बदलें।" },
