@@ -58,6 +58,10 @@ input[type=text],input[type=number],input[type=tel],select,textarea{
 }
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.wiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;}.wiz-top .btn{white-space:nowrap;padding:8px 12px;}.wiz-top select{flex:1 1 170px;min-width:0;max-width:100%!important;}
+.wiz-nav{position:sticky;bottom:0;background:var(--paper);padding:10px 0;border-top:1px solid var(--line);z-index:50;}
+.wiz-nav .btn{flex:1;}
+.wiz-nav{padding-right:70px;}
 button.btn{
   background:var(--navy);color:#fff;border:none;padding:11px 18px;border-radius:var(--radius);
   font-size:14.5px;cursor:pointer;font-weight:600;
@@ -1144,7 +1148,34 @@ function calculate(p){
 /* ============================================================
    RENDERING — DASHBOARD
    ============================================================ */
-function goDashboard(){
+function projectUnsaved(){
+  if(!current||!current.borrower) return false;
+  if(!(current.borrower.name||current.borrower.business)) return false;
+  const saved = loadAllProjects().find(x=>x.id===current.id);
+  return !saved || JSON.stringify(saved)!==JSON.stringify(current);
+}
+function saveQuiet(){ const list=loadAllProjects(); const i=list.findIndex(x=>x.id===current.id); if(i>=0) list[i]=current; else list.push(current); persistAllProjects(list); }
+/* Ask before leaving a project with unsaved entries */
+function guardLeave(next){
+  if(current && currentScreenRenderer && currentScreenRenderer!==renderDashboard && currentScreenRenderer!==openSettingsScreen){
+    try{ if(currentScreenRenderer===renderWizard) persistWizardStep(); }catch(e){}
+    if(projectUnsaved()){
+      closeRecon(); window._leaveNext=next; const hi=LANG==='hi';
+      const m=document.createElement('div'); m.id='rcModal'; m.className='rc-overlay';
+      m.innerHTML=`<div class="rc-box" style="border-top-color:var(--navy,#1a3a5c)"><h3 style="color:#1a3a5c">${hi?'बदलाव सहेजें?':'Save your entries?'}</h3>
+      <p>${hi?'इस परियोजना में बिना सहेजे बदलाव हैं।':'This project has unsaved changes.'}</p>
+      <div class="rc-fixes"><button class="btn gold" onclick="leaveDo('save')">💾 ${hi?'सहेजें व जाएँ':'Save & leave'}</button>
+      <button class="btn danger" onclick="leaveDo('discard')">${hi?'बिना सहेजे जाएँ':'Leave without saving'}</button>
+      <button class="btn secondary" onclick="leaveDo('stay')">${hi?'यहीं रहें':'Stay here'}</button></div></div>`;
+      document.body.appendChild(m); return;
+    }
+  }
+  next();
+}
+function leaveDo(a){ closeRecon(); const n=window._leaveNext; window._leaveNext=null; if(a==='stay'||!n) return; if(a==='save') saveQuiet(); n(); }
+function goDashboard(){ guardLeave(goDashboardNow); }
+function openSavedFromWizard(id){ if(!id) return; guardLeave(()=>openProject(id)); }
+function goDashboardNow(){
   wizardStep=1; current=null;
   document.getElementById('saveTopBtn').style.display='none';
   renderDashboard();
@@ -1994,11 +2025,13 @@ function renderWizard(){
   else if(wizardStep===5) body = stepLoanTerms();
 
   const html = `<div class="card">
+    <div class="wiz-top"><button class="btn secondary" onclick="${wizardStep>1?'wizardBack()':'goDashboard()'}">← ${wizardStep>1?tt('back'):(LANG==='hi'?'परियोजनाएँ':'Projects')}</button>
+      ${(()=>{const L=loadAllProjects().filter(x=>!current||x.id!==current.id); return L.length?`<select onchange="openSavedFromWizard(this.value)" style="width:auto;max-width:55%"><option value="">📂 ${LANG==='hi'?'सहेजी परियोजना खोलें…':'Open saved project…'}</option>${L.slice().reverse().map(x=>`<option value="${x.id}">${escapeHtml((x.borrower.business||x.borrower.name||'Untitled').slice(0,40))}</option>`).join('')}</select>`:''})()}<span class="muted small">${LANG==='hi'?'चरण':'Step'} ${wizardStep}/5</span></div>
     <h2>${titles[wizardStep-1]}</h2>
     <div class="progressbar">${bars}</div>
     ${body}
-    <div class="btnrow">
-      ${wizardStep>1?`<button class="btn secondary" onclick="wizardBack()">${tt('back')}</button>`:`<button class="btn secondary" onclick="goDashboard()">${tt('cancel')}</button>`}
+    <div class="btnrow wiz-nav">
+      ${wizardStep>1?`<button class="btn secondary" onclick="wizardBack()">← ${tt('back')}</button>`:`<button class="btn secondary" onclick="goDashboard()">← ${tt('cancel')}</button>`}
       ${wizardStep<5?`<button class="btn gold" onclick="wizardNext()">${tt('next')}</button>`:`<button class="btn gold" onclick="goToAssumptions()">${tt('reviewAssumptions')}</button>`}
     </div>
   </div>`;
