@@ -122,6 +122,7 @@ table tr.total td{font-weight:700;background:#f3efe2;}
 .mic{border:0;background:#f3e3b8;border-radius:50%;width:26px;height:26px;margin-left:8px;cursor:pointer;font-size:14px;vertical-align:middle;padding:0}.mic-on{background:#e74c3c;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.5}}.voice-bar{background:#eef3fa;border:1px solid #c9d6ea;border-radius:6px;padding:8px 10px;margin:0 0 10px;font-size:13px}.voice-bar select{width:auto;margin-left:6px;padding:3px}
 .guide-chip{margin:0 0 8px}.guide-chip .btn{font-size:13px;padding:7px 12px;width:100%;text-align:left}
+.practice-bar{background:#eef3fa;border:2px dashed #1a3a5c;border-radius:8px;padding:8px 12px;margin:0 0 10px}.pbadge{margin-left:8px;font-weight:700;font-size:12px}.pbadge.ok{color:#1d7a3a}.pbadge.bad{color:#c0392b}
 .rc-fixes{display:flex;flex-wrap:wrap;gap:6px;}.rc-fix{font-size:13px;}
 tr.mismatch-row td{background:#fdeceb;}
 .mismatch-box{background:#fdeceb;border-left:4px solid var(--red);padding:10px 12px;font-size:13px;margin:10px 0;border-radius:0 4px 4px 0;color:#7a2418;}
@@ -1157,6 +1158,7 @@ function calculate(p){
    RENDERING — DASHBOARD
    ============================================================ */
 function projectUnsaved(){
+  if(current&&current.isPractice) return false;
   if(!current||!current.borrower) return false;
   if(!(current.borrower.name||current.borrower.business)) return false;
   const saved = loadAllProjects().find(x=>x.id===current.id);
@@ -1199,7 +1201,7 @@ function renderDashboard(){
     <p class="muted">${tt('tagline')}<br>${tt('taglineSub')}</p>
     <div class="btnrow">
       <button class="btn gold" onclick="startNewProject()">${tt('newProject')}</button>
-      <button class="btn gold" onclick="openVideosScreen()">🎬 Watch Video · वीडियो देखें · ਵੀਡੀਓ ਵੇਖੋ</button> <button class="btn secondary" onclick="openVideoGuide()">▶ Interactive Guide · गाइड · ਗਾਈਡ</button>
+      <button class="btn gold" onclick="openVideosScreen()">🎬 Watch Video · वीडियो देखें · ਵੀਡੀਓ ਵੇਖੋ</button> <button class="btn secondary" onclick="openVideoGuide()">▶ Interactive Guide · गाइड · ਗਾਈਡ</button> <button class="btn gold" onclick="openPracticeMenu()">🎓 Practice Mode · अभ्यास</button>
       <button class="btn gold" onclick="renderBooksMenu()">${bt('Books of Accounts','बहीखाते')}</button>
       <button class="btn secondary" onclick="downloadFsTemplate()">⬇ ${bt('Blank Excel format','खाली एक्सेल प्रारूप')}</button>
       <button class="btn secondary" onclick="loadSampleProjects()">${tt('loadSamples')}</button>
@@ -1951,6 +1953,165 @@ function openVideosScreen(li){
   <div class="btnrow"><button class="btn gold" onclick="openVideoGuide()">▶ ${hi?'आवाज़ वाला इंटरैक्टिव गाइड':'Interactive guide (with voice)'}</button></div></div>`;
   navUi();
 }
+
+/* ============================================================
+   PRACTICE MODE — train on realistic cases (never saved) + "Spot the error" quiz
+   ============================================================ */
+const PR = { active:null, hints:true, popups:0 };
+const PR_NAMES=['Ramesh Kumar','Sunita Devi','Harpreet Singh','Lakshmi Naidu','Mohd. Irfan','Kavita Sharma','Gurmeet Kaur','Bhaskar Rao','Anita Mahto'];
+const PR_SPECS=[
+ ['borrower.name','w_name','Borrower name','उधारकर्ता का नाम','t'],['borrower.business','w_business','Business name','व्यवसाय का नाम','t'],
+ ['borrower.existing','w_existing','New or Existing unit','नई या चालू इकाई','t'],['activityName',null,'Activity (Step 2)','गतिविधि (चरण 2)','t'],
+ ['loan.total','w_loanTotal','Total loan required','कुल ऋण आवश्यक','n'],['loan.termLoan','w_termLoan','Term loan','मीयादी ऋण','n'],['loan.wcLoan','w_wcLoan','Working-capital loan','कार्यशील पूँजी ऋण','n'],
+ ['sales.y1','w_y1','Year 1 sales','पहले वर्ष की बिक्री','n'],['sales.y2','w_y2','Year 2 sales','दूसरे वर्ष की बिक्री','n'],['sales.y3','w_y3','Year 3 sales','तीसरे वर्ष की बिक्री','n'],
+ ['loanTerms.interestRatePct','w_rate','Interest rate % p.a.','ब्याज दर % वार्षिक','p'],['loanTerms.tenureYears','w_tenure','Repayment period (years)','चुकौती अवधि (वर्ष)','p'],['loanTerms.moratoriumMonths','w_mora','Moratorium (months)','अधिस्थगन (माह)','p']];
+const PR_ACT=[['sales','w_ac_sales','Last year: sales','पिछला वर्ष: बिक्री'],['costOfSales','w_ac_cos','Last year: cost of sales','पिछला वर्ष: बिक्री लागत'],['operatingExpenses','w_ac_opex','Last year: operating expenses','पिछला वर्ष: परिचालन व्यय'],['depreciation','w_ac_depr','Last year: depreciation','पिछला वर्ष: मूल्यह्रास'],['interestPaid','w_ac_interest','Last year: interest paid','पिछला वर्ष: ब्याज'],['netProfit','w_ac_netProfit','Last year: net profit','पिछला वर्ष: शुद्ध लाभ'],
+ ['netFixedAssets','w_ac_nfa','Net fixed assets','निवल स्थिर संपत्ति'],['inventory','w_ac_inv','Inventory','स्टॉक'],['receivables','w_ac_rec','Receivables','प्राप्य'],['cashBank','w_ac_cash','Cash & bank','नकद व बैंक'],['otherCurrentAssets','w_ac_oca','Other current assets','अन्य चालू संपत्ति'],['netWorth','w_ac_netWorth','Net worth','निवल मूल्य'],['termLoanOS','w_ac_tlos','Term loan outstanding','मीयादी ऋण बकाया'],['wcBorrowingOS','w_ac_wcos','WC borrowing outstanding','कार्यशील पूँजी बकाया'],['tradeCreditors','w_ac_cred','Trade creditors','व्यापारिक लेनदार'],['otherCurrentLiab','w_ac_ocl','Other current liabilities','अन्य चालू देयताएँ']];
+function prGet(o,path){ return path.split('.').reduce((a,k)=>a==null?a:a[k],o); }
+function prSpecs(t){
+  const sp=PR_SPECS.map(([p,id,en,hi,k])=>({path:p,id,en,hi,kind:k}));
+  if(t.borrower.existing==='Existing') PR_ACT.forEach(([k,id,en,hi])=>sp.push({path:'actuals.'+k,id,en,hi,kind:'n'}));
+  return sp;
+}
+function prNorm(x){ return String(x==null?'':x).toLowerCase().replace(/[^a-z0-9ऀ-ॿ]/g,''); }
+function prSame(kind,a,b){ return (kind==='n'||kind==='p') ? Math.abs((+a||0)-(+b||0))<0.5 : prNorm(a)===prNorm(b); }
+function prShow(kind,v){ return kind==='n'?inr(v):String(v); }
+function prCases(){
+  const L=buildSampleProjects(), isEx=p=>p.borrower.existing==='Existing';
+  const pick=(arr,n)=>{ const out=[]; const step=Math.max(1,Math.floor(arr.length/n)); for(let i=0;i<arr.length&&out.length<n;i+=step) out.push(arr[i]); return out; };
+  const groups=[['E',L.filter(p=>!isEx(p)&&/Servic|Trad/i.test(p.activityCategory))],['M',L.filter(p=>!isEx(p)&&/Manuf/i.test(p.activityCategory))],['H',L.filter(p=>isEx(p)&&p.actuals&&p.actuals.sales>0)]];
+  const cases=[]; groups.forEach(([lv,arr])=>pick(arr,3).forEach((p,i)=>{
+    const t=JSON.parse(JSON.stringify(p)); t.borrower.name=PR_NAMES[(cases.length*2+i)%PR_NAMES.length]; cases.push({id:lv+(i+1),level:lv,t});
+  }));
+  return cases;
+}
+function prBest(){ try{ return JSON.parse(localStorage.getItem('msme_practice_best')||'{}'); }catch(e){ return {}; } }
+function prSaveBest(id,sc){ try{ const b=prBest(); if(!(b[id]>=sc)){ b[id]=sc; localStorage.setItem('msme_practice_best',JSON.stringify(b)); } }catch(e){} }
+function openPracticeMenu(){
+  vgStopAll(); currentScreenRenderer=openPracticeMenu; PR.active=null;
+  document.getElementById('saveTopBtn').style.display='none';
+  const hi=LANG==='hi'; document.getElementById('topbarSub').textContent=(hi?'अभ्यास मोड':'Practice Mode')+' • v'+APP_VERSION;
+  const best=prBest(), cases=prCases(), lv={E:[L2('Level 1 — Easy: new service / trading unit','स्तर 1 — आसान: नई सेवा / व्यापार इकाई'),'#1d7a3a'],M:[L2('Level 2 — Medium: new manufacturing unit','स्तर 2 — मध्यम: नई विनिर्माण इकाई'),'#b8860b'],H:[L2('Level 3 — Hard: existing unit with last-year figures','स्तर 3 — कठिन: पिछले वर्ष के आँकड़ों वाली चालू इकाई'),'#c0392b']};
+  window._prCases=cases;
+  document.getElementById('mainArea').innerHTML=`<div class="card"><h2>🎓 ${L2('Practice Mode','अभ्यास मोड')}</h2>
+  <p class="muted">${L2('Learn by doing. You get a realistic case sheet and fill the real app step by step. Nothing is saved, the app checks every entry, and the difference pop-up trains you to keep figures reconciled.','करके सीखें। आपको एक वास्तविक केस शीट मिलती है और आप असली ऐप में चरण-दर-चरण भरते हैं। कुछ भी सहेजा नहीं जाता, ऐप हर प्रविष्टि जाँचता है और अंतर पॉप-अप आँकड़ों का मिलान रखना सिखाता है।')}</p></div>
+  ${['E','M','H'].map(k=>`<div class="card"><h3 style="color:${lv[k][1]}">${lv[k][0]}</h3>${cases.filter(c=>c.level===k).map(c=>`<div class="proj-item"><div class="meta"><b>${escapeHtml(c.t.borrower.business)}</b><span>${escapeHtml(c.t.activityName)} • ${escapeHtml(c.t.borrower.name)}${best[c.id]!=null?' • '+L2('Best score','सर्वोत्तम अंक')+': <b>'+best[c.id]+'%</b>':''}</span></div><div class="proj-actions"><button class="btn gold" onclick="startPractice('${c.id}')">${L2('Start','शुरू करें')}</button></div></div>`).join('')}</div>`).join('')}
+  <div class="card"><h3>🔎 ${L2('Spot the error — quick quiz','गलती पहचानें — त्वरित क्विज़')}</h3><p class="muted small">${L2('Five short questions on the mismatches the app catches: loan split, profit, balance sheet, asset split, moratorium, DSCR.','पाँच छोटे प्रश्न उन अंतरों पर जो ऐप पकड़ता है: ऋण विभाजन, लाभ, तुलन पत्र, संपत्ति विभाजन, अधिस्थगन, डीएससीआर।')}${best.QUIZ!=null?' '+L2('Best','सर्वोत्तम')+': <b>'+best.QUIZ+'/5</b>':''}</p>
+  <div class="btnrow"><button class="btn gold" onclick="startQuiz()">${L2('Start quiz','क्विज़ शुरू करें')}</button></div></div>`;
+  navUi();
+}
+function startPractice(id){
+  const c=(window._prCases||prCases()).find(x=>x.id===id); if(!c) return;
+  const p=blankProject(); p.isPractice=true; p.practiceId=id; p.practiceTarget=c.t; p.borrower.name=''; 
+  PR.active=c; PR.hints=true; PR.popups=0; current=p; wizardStep=1; renderWizard();
+}
+function exitPractice(){ PR.active=null; const was=current; current=null; renderDashboard(); }
+function prCaseFacts(){
+  const t=PR.active.t, hi=LANG==='hi';
+  const story=t.borrower.existing==='Existing'
+    ? L2(`${t.borrower.name} has been running "${t.borrower.business}" (${t.activityName}) and needs a loan of ${rcN(t.loan.total)} to expand. Last year's figures are below — enter them exactly; the balance sheet must tally.`,`${t.borrower.name} "${t.borrower.business}" (${t.activityName}) चला रहे हैं और विस्तार हेतु ${rcN(t.loan.total)} का ऋण चाहिए। पिछले वर्ष के आँकड़े नीचे हैं — ठीक वैसे ही भरें; तुलन पत्र का मिलान होना चाहिए।`)
+    : L2(`${t.borrower.name} wants to start "${t.borrower.business}" (${t.activityName}) and needs a loan of ${rcN(t.loan.total)}.`,`${t.borrower.name} "${t.borrower.business}" (${t.activityName}) शुरू करना चाहते हैं और ${rcN(t.loan.total)} का ऋण चाहिए।`);
+  const rows=prSpecs(t).map(s=>`<tr><td>${hi?s.hi:s.en}</td><td><b>${escapeHtml(prShow(s.kind,prGet(t,s.path)))}</b></td></tr>`).join('');
+  return `<p>${story}</p><table class="small">${rows}</table>`;
+}
+function prCaseSheet(){
+  if(!PR.active) return; closeRecon();
+  const m=document.createElement('div'); m.id='rcModal'; m.className='rc-overlay';
+  m.innerHTML=`<div class="rc-box" style="border-top-color:#1a3a5c"><h3 style="color:#1a3a5c">📋 ${L2('Case sheet','केस शीट')}</h3>${prCaseFacts()}<div class="btnrow"><button class="btn secondary" onclick="closeRecon()">${L2('Close','बंद करें')}</button></div></div>`;
+  document.body.appendChild(m);
+}
+function prCheck(){
+  if(!current||!current.isPractice) return null;
+  if(currentScreenRenderer===renderWizard){ try{ persistWizardStep(); }catch(e){} }
+  const t=PR.active.t, sp=prSpecs(t), res=sp.map(s=>{ const exp=prGet(t,s.path), got=prGet(current,s.path); return {s,exp,got,ok:prSame(s.kind,got,exp)}; });
+  return {res, ok:res.filter(r=>r.ok).length, total:res.length};
+}
+function prCheckModal(final){
+  const r=prCheck(); if(!r) return; closeRecon(); const hi=LANG==='hi', pct=Math.round(r.ok/r.total*100);
+  if(final) prSaveBest(PR.active.id,pct);
+  let extra='';
+  if(final){ try{ const c=calculate(current); const v=viabilityCheck(c).filter(x=>x.lvl!=='ok'); const z=certInfo(c);
+    extra=`<p>${z?'✔ '+L2('Zero-Difference Certificate earned','शून्य-अंतर प्रमाणपत्र मिला')+' ('+z.code+')':'✖ '+L2('No certificate yet — some checks still fail','अभी प्रमाणपत्र नहीं — कुछ जाँच विफल')}<br>${L2('Difference pop-ups you met','आपके सामने आए अंतर पॉप-अप')}: <b>${PR.popups}</b><br>${v.length?'⚠ '+L2('Bank viability warnings','बैंक व्यवहार्यता चेतावनी')+': '+v.length:'✅ '+L2('Bank viability check healthy','बैंक व्यवहार्यता जाँच ठीक')}</p>`; }catch(e){} }
+  const wrong=r.res.filter(x=>!x.ok);
+  const m=document.createElement('div'); m.id='rcModal'; m.className='rc-overlay';
+  m.innerHTML=`<div class="rc-box" style="border-top-color:${pct>=90?'#1d7a3a':pct>=60?'#b8860b':'#c0392b'}"><h3 style="color:#1a3a5c">${final?'🏁 '+L2('Practice result','अभ्यास परिणाम'):'✔ '+L2('Check my entries','मेरी प्रविष्टियाँ जाँचें')}: ${pct}% (${r.ok}/${r.total})</h3>${extra}
+   ${wrong.length?`<table class="small"><tr><th>${L2('Field','फ़ील्ड')}</th><th>${L2('You entered','आपने भरा')}</th><th>${L2('Case sheet says','केस शीट में')}</th></tr>${wrong.map(x=>`<tr><td>${hi?x.s.hi:x.s.en}</td><td>${x.got===''||x.got==null||(x.s.kind==='n'&&!+x.got)?'—':escapeHtml(prShow(x.s.kind,x.got))}</td><td><b>${escapeHtml(prShow(x.s.kind,x.exp))}</b></td></tr>`).join('')}</table>`:`<p>🎉 ${L2('Every entry matches the case sheet.','हर प्रविष्टि केस शीट से मेल खाती है।')}</p>`}
+   <div class="btnrow">${final?`<button class="btn gold" onclick="closeRecon();exitPractice()">${L2('Back to Practice menu','अभ्यास मेनू पर वापस')}</button>`:''}<button class="btn secondary" onclick="closeRecon()">${L2('Keep practising','अभ्यास जारी रखें')}</button></div></div>`;
+  document.body.appendChild(m);
+}
+function prToggleHints(){ PR.hints=!PR.hints; document.querySelectorAll('.pbadge').forEach(b=>b.remove()); const b=document.getElementById('prHintBtn'); if(b) b.textContent='💡 '+L2('Hints','संकेत')+': '+(PR.hints?'ON':'OFF'); }
+function prBar(){
+  const hi=LANG==='hi';
+  return `<div class="practice-bar no-print">🎓 <b>${L2('PRACTICE','अभ्यास')}</b> — ${escapeHtml(PR.active.t.borrower.business)} <span class="muted small">(${L2('not saved','सहेजा नहीं जाएगा')})</span>
+   <div class="rc-fixes" style="margin-top:6px"><button class="btn gold" onclick="prCaseSheet()">📋 ${L2('Case sheet','केस शीट')}</button><button class="btn secondary" onclick="prCheckModal(false)">✔ ${L2('Check','जाँचें')}</button><button class="btn secondary" id="prHintBtn" onclick="prToggleHints()">💡 ${L2('Hints','संकेत')}: ${PR.hints?'ON':'OFF'}</button><button class="btn secondary" onclick="prCheckModal(true)">🏁 ${L2('Finish & score','समाप्त व अंक')}</button><button class="btn secondary" onclick="exitPractice()">✖ ${L2('Exit','बाहर')}</button></div></div>`;
+}
+/* live ✔ / ✖ badge beside a field */
+document.addEventListener('change',function(ev){
+  const t=ev.target; if(!current||!current.isPractice||!PR.active||!PR.hints||!t.id||currentScreenRenderer!==renderWizard) return;
+  setTimeout(()=>{ try{ persistWizardStep(); }catch(e){}
+    const tg=PR.active.t, s=prSpecs(tg).find(x=>x.id===t.id); if(!s) return;
+    const ok=prSame(s.kind,prGet(current,s.path),prGet(tg,s.path));
+    const lab=t.parentElement&&t.parentElement.querySelector('label'); if(!lab) return;
+    lab.querySelectorAll('.pbadge').forEach(b=>b.remove());
+    const b=document.createElement('span'); b.className='pbadge '+(ok?'ok':'bad'); b.textContent=ok?'✔':'✖ '+L2('check the case sheet','केस शीट देखें'); lab.appendChild(b);
+  },30);
+});
+/* ---------- Spot-the-error quiz ---------- */
+const QZ={i:0,score:0,qs:[]};
+function qzR(a,b,step){ return a+Math.floor(Math.random()*((b-a)/step+1))*step; }
+function qzMake(){
+  const gens=[
+   ()=>{ const tl=qzR(200000,800000,50000), wc=qzR(100000,300000,50000), d=qzR(50000,150000,50000), T=tl+wc+d;
+     return {q:L2(`Total loan ${rcN(T)}; Term loan ${rcN(tl)}; Working-capital loan ${rcN(wc)}. What does the app say?`,`कुल ऋण ${rcN(T)}; मीयादी ऋण ${rcN(tl)}; कार्यशील पूँजी ऋण ${rcN(wc)}। ऐप क्या कहेगा?`),
+       ok:L2(`Total is ${rcN(d)} more than Term + WC — fix the split or the total`,`कुल, मीयादी + WC से ${rcN(d)} अधिक है — विभाजन या कुल ठीक करें`),
+       bad:[L2('All three figures reconcile','तीनों आँकड़े मेल खाते हैं'),L2(`Total is ${rcN(d)} less than Term + WC`,`कुल, मीयादी + WC से ${rcN(d)} कम है`),L2('Working-capital loan must always be zero','कार्यशील पूँजी ऋण हमेशा शून्य होना चाहिए')],
+       why:L2('Total loan must equal Term loan + Working capital. Use Fix it to set one of them to the balancing figure.','कुल ऋण = मीयादी ऋण + कार्यशील पूँजी होना चाहिए। "ठीक करें" से किसी एक को संतुलन राशि पर सेट करें।')}; },
+   ()=>{ const s=qzR(800000,2000000,100000), cos=Math.round(s*0.6), ox=Math.round(s*0.2), dp=qzR(20000,60000,10000), it=qzR(10000,40000,10000), pbt=s-cos-ox-dp-it, np=pbt+qzR(20000,80000,10000);
+     return {q:L2(`Sales ${rcN(s)}, cost of sales ${rcN(cos)}, expenses ${rcN(ox)}, depreciation ${rcN(dp)}, interest ${rcN(it)}. Net profit entered: ${rcN(np)}. Problem?`,`बिक्री ${rcN(s)}, बिक्री लागत ${rcN(cos)}, व्यय ${rcN(ox)}, मूल्यह्रास ${rcN(dp)}, ब्याज ${rcN(it)}। दर्ज शुद्ध लाभ: ${rcN(np)}। समस्या?`),
+       ok:L2(`Net profit cannot exceed ${rcN(pbt)} (profit before tax)`,`शुद्ध लाभ ${rcN(pbt)} (कर-पूर्व लाभ) से अधिक नहीं हो सकता`),
+       bad:[L2('No problem — profit can be any figure','कोई समस्या नहीं — लाभ कोई भी हो सकता है'),L2('Sales must equal cost of sales','बिक्री = बिक्री लागत होनी चाहिए'),L2('Depreciation must be added to profit','मूल्यह्रास लाभ में जोड़ना चाहिए')],
+       why:L2('Net profit = sales − cost − expenses − depreciation − interest (less tax). It can never be higher than that.','शुद्ध लाभ = बिक्री − लागत − व्यय − मूल्यह्रास − ब्याज (कर घटाकर)। यह इससे अधिक नहीं हो सकता।')}; },
+   ()=>{ const a=qzR(600000,1500000,100000), l=a-qzR(30000,90000,10000);
+     return {q:L2(`Assets total ${rcN(a)}; net worth + liabilities total ${rcN(l)}. What is wrong?`,`संपत्तियाँ ${rcN(a)}; निवल मूल्य + देयताएँ ${rcN(l)}। क्या गलत है?`),
+       ok:L2(`Balance sheet does not tally — difference ${rcN(a-l)}`,`तुलन पत्र नहीं मिल रहा — अंतर ${rcN(a-l)}`),
+       bad:[L2('Nothing — assets may exceed liabilities','कुछ नहीं — संपत्ति देयता से अधिक हो सकती है'),L2('Liabilities must be doubled','देयताएँ दोगुनी करनी चाहिए'),L2('Only the profit figure needs changing','केवल लाभ बदलना है')],
+       why:L2('Assets must always equal net worth + liabilities. Use Fix it to set net worth (or cash) to the balancing figure.','संपत्ति = निवल मूल्य + देयताएँ। "ठीक करें" से निवल मूल्य (या नकद) संतुलन राशि पर सेट करें।')}; },
+   ()=>{ const v=[40,20,15,10,5,5,qzR(5,15,5)], sum=v.reduce((x,y)=>x+y,0);
+     return {q:L2(`Fixed-asset split: land 40%, building 20%, machinery 15%, furniture 10%, vehicle 5%, preliminary 5%, other ${v[6]}%. Result?`,`स्थिर संपत्ति विभाजन: भूमि 40%, भवन 20%, मशीनरी 15%, फर्नीचर 10%, वाहन 5%, प्रारंभिक 5%, अन्य ${v[6]}%। परिणाम?`),
+       ok:L2(`Adds up to ${sum}% — must be exactly 100%`,`योग ${sum}% है — ठीक 100% होना चाहिए`),
+       bad:[L2('Correct — 100%','सही — 100%'),L2('Any total above 90% is accepted','90% से ऊपर कोई भी योग स्वीकार्य'),L2('Only land can be changed','केवल भूमि बदली जा सकती है')],
+       why:L2('The split decides how project cost is divided across assets, so it must total 100%.','विभाजन तय करता है कि परियोजना लागत संपत्तियों में कैसे बँटे, इसलिए योग 100% हो।')}; },
+   ()=>{ const y=qzR(2,5,1), m=y*12+qzR(0,6,6);
+     return {q:L2(`Repayment period ${y} years; moratorium ${m} months. What does the app say?`,`चुकौती अवधि ${y} वर्ष; अधिस्थगन ${m} माह। ऐप क्या कहेगा?`),
+       ok:L2(`Moratorium (${m} months) is not shorter than the tenure (${y*12} months) — no repayment period left`,`अधिस्थगन (${m} माह) अवधि (${y*12} माह) से कम नहीं — चुकौती हेतु कोई अवधि नहीं`),
+       bad:[L2('Fine — long moratorium is always better','ठीक — लंबा अधिस्थगन हमेशा बेहतर'),L2('Tenure must be shorter than moratorium','अवधि अधिस्थगन से छोटी होनी चाहिए'),L2('Moratorium only matters for working capital','अधिस्थगन केवल कार्यशील पूँजी में मायने रखता है')],
+       why:L2('The moratorium is the no-repayment period at the start. It must be shorter than the total tenure.','अधिस्थगन आरंभ की बिना-चुकौती अवधि है। यह कुल अवधि से कम होना चाहिए।')}; },
+   ()=>{ const d=[0.82,0.95,1.1,1.45,1.8][Math.floor(Math.random()*5)], ok=d>=1.25;
+     return {q:L2(`Lowest-year DSCR is ${d.toFixed(2)}. How will a banker view it?`,`सबसे कमज़ोर वर्ष का डीएससीआर ${d.toFixed(2)} है। बैंकर इसे कैसे देखेगा?`),
+       ok:ok?L2('Comfortable — 1.25 or more is preferred','सुरक्षित — 1.25 या अधिक वांछित'):d>=1?L2('Thin — repayment is covered but below the 1.25 comfort level','कमज़ोर — चुकौती पूरी है पर 1.25 के स्तर से नीचे'):L2('Weak — income does not cover repayment in the weakest year','कमज़ोर — सबसे कमज़ोर वर्ष में आय से चुकौती पूरी नहीं'),
+       bad:ok?[L2('Weak — repayment is not covered','कमज़ोर — चुकौती पूरी नहीं'),L2('Thin — below the comfort level','कमज़ोर — सुरक्षित स्तर से नीचे'),L2('DSCR is irrelevant to banks','बैंकों के लिए डीएससीआर अप्रासंगिक है')]:(d>=1?[L2('Comfortable — 1.25 or more is preferred','सुरक्षित — 1.25 या अधिक वांछित'),L2('Weak — income does not cover repayment','कमज़ोर — आय से चुकौती पूरी नहीं'),L2('DSCR is irrelevant to banks','बैंकों के लिए डीएससीआर अप्रासंगिक है')]:[L2('Comfortable — 1.25 or more is preferred','सुरक्षित — 1.25 या अधिक वांछित'),L2('Thin — repayment is covered but below 1.25','कमज़ोर — चुकौती पूरी है पर 1.25 से नीचे'),L2('DSCR is irrelevant to banks','बैंकों के लिए डीएससीआर अप्रासंगिक है')]),
+       why:L2('DSCR = cash available for repayment ÷ instalment + interest. Below 1.00 repayment is not covered; 1.25 or more is comfortable.','डीएससीआर = चुकौती हेतु उपलब्ध नकद ÷ किस्त + ब्याज। 1.00 से कम में चुकौती पूरी नहीं; 1.25 या अधिक सुरक्षित।')}; }
+  ];
+  const idx=gens.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,5);
+  return idx.map(i=>{ const g=gens[i](); const opts=[g.ok,...g.bad].map((t,j)=>({t,c:j===0})).sort(()=>Math.random()-.5); return {q:g.q,opts,why:g.why}; });
+}
+function startQuiz(){ QZ.i=0; QZ.score=0; QZ.qs=qzMake(); renderQuiz(); }
+function renderQuiz(){
+  vgStopAll(); currentScreenRenderer=renderQuiz; const hi=LANG==='hi';
+  document.getElementById('topbarSub').textContent=L2('Spot the error','गलती पहचानें')+' • v'+APP_VERSION;
+  if(QZ.i>=QZ.qs.length){ prSaveBest('QUIZ',QZ.score);
+    document.getElementById('mainArea').innerHTML=`<div class="card"><h2>🏁 ${L2('Quiz complete','क्विज़ पूर्ण')}: ${QZ.score}/${QZ.qs.length}</h2><p>${QZ.score===5?L2('Excellent — you spot every mismatch.','उत्कृष्ट — आप हर अंतर पहचानते हैं।'):L2('Try again with new numbers to improve.','नए आँकड़ों के साथ फिर प्रयास करें।')}</p><div class="btnrow"><button class="btn gold" onclick="startQuiz()">${L2('Play again','फिर खेलें')}</button><button class="btn secondary" onclick="openPracticeMenu()">${L2('Practice menu','अभ्यास मेनू')}</button></div></div>`; navUi(); return; }
+  const q=QZ.qs[QZ.i];
+  document.getElementById('mainArea').innerHTML=`<div class="card"><div class="muted small">${L2('Question','प्रश्न')} ${QZ.i+1}/${QZ.qs.length} • ${L2('Score','अंक')} ${QZ.score}</div><h3 style="margin:8px 0">${q.q}</h3>
+  <div id="qzOpts">${q.opts.map((o,j)=>`<button class="btn secondary" style="display:block;width:100%;text-align:left;margin:6px 0;white-space:normal" onclick="qzAnswer(${j})">${o.t}</button>`).join('')}</div><div id="qzFb"></div></div>`;
+  navUi();
+}
+function qzAnswer(j){
+  const q=QZ.qs[QZ.i]; if(q.done) return; q.done=true; const ok=q.opts[j].c; if(ok) QZ.score++;
+  [...document.querySelectorAll('#qzOpts button')].forEach((b,k)=>{ b.disabled=true; if(q.opts[k].c) b.style.background='#d9f2dd'; else if(k===j) b.style.background='#f8d7d3'; });
+  document.getElementById('qzFb').innerHTML=`<div style="margin-top:10px;padding:10px;border-radius:6px;background:${ok?'#eef7ef':'#fdeceb'}">${ok?'✅ '+L2('Correct.','सही।'):'❌ '+L2('Not quite.','सही नहीं।')} ${q.why}</div><div class="btnrow"><button class="btn gold" onclick="QZ.i++;renderQuiz()">${QZ.i+1>=QZ.qs.length?L2('See result','परिणाम देखें'):L2('Next','अगला')} →</button></div>`;
+}
+
 function openVideoGuide(){
   vgStopAll(); VG.playing=false; VG.scene=0; VG.sent=0;
   let saved=null; try{ saved=localStorage.getItem('msme_vg_lang'); }catch(e){}
@@ -2146,6 +2307,9 @@ function openHelpScreen(){
       <li><b>Benchmark Check:</b> whether your figures sit in the usual corridor for this activity (advisory only).</li>
       <li><b>Voice entry:</b> tap 🎤 beside a field, pick the language (English / हिन्दी / ਪੰਜਾਬੀ) and speak — "five lakh fifty thousand", "डेढ़ लाख". Needs internet and Chrome / Edge / Safari.</li>
       <li><b>WhatsApp summary:</b> share the key figures from the Summary tab or the Project Cost screen.</li></ul>`],
+    ["h_practice", hi?"अभ्यास मोड":"Practice Mode",
+      hi?`<p>डैशबोर्ड पर <b>🎓 अभ्यास</b> दबाएँ। 9 केस हैं: स्तर 1 आसान (नई सेवा/व्यापार), स्तर 2 मध्यम (नई विनिर्माण), स्तर 3 कठिन (पिछले वर्ष के आँकड़ों वाली चालू इकाई)। <b>📋 केस शीट</b> देखकर असली ऐप में भरें। <b>संकेत</b> चालू हो तो हर फ़ील्ड के पास ✔/✖ दिखता है; <b>✔ जाँचें</b> से अब तक का स्कोर; <b>🏁 समाप्त</b> से अंतिम अंक, प्रमाणपत्र व अंतर पॉप-अप की संख्या। अभ्यास केस कभी सहेजे नहीं जाते। <b>गलती पहचानें</b> क्विज़ में 5 छोटे प्रश्न हैं।</p>`
+       :`<p>Tap <b>🎓 Practice</b> on the Dashboard. There are 9 cases: Level 1 easy (new service/trading), Level 2 medium (new manufacturing), Level 3 hard (existing unit with last-year figures). Read the <b>📋 Case sheet</b> and fill the real app. With <b>Hints</b> on you see ✔/✖ beside each field; <b>✔ Check</b> shows your score so far; <b>🏁 Finish</b> gives the final score, certificate status and the number of difference pop-ups you met. Practice cases are never saved. The <b>Spot the error</b> quiz has 5 short questions.</p>`],
     ["h_report", hi?"रिपोर्ट के भाग":"Report Sections",
       hi?`<p>रिपोर्ट में एक <b>बैंक हेतु आवेदन पत्र</b> (बैंक नाम व स्थान संपादन-योग्य), आवरण पृष्ठ, कार्यकारी सारांश, लाभ-हानि, तुलन पत्र, नकदी प्रवाह, कार्यशील पूंजी, ऋण चुकौती अनुसूची, वित्तीय अनुपात, सम-विच्छेद विश्लेषण व एक तैयारी सूची शामिल है। "पूर्ण रिपोर्ट देखें" पर क्लिक कर सभी खंड एक साथ देखें और प्रिंट/पीडीएफ करें।</p>`
        :`<p>The report includes a <b>Loan Application to the Bank</b> (with editable bank name and place), Cover Page, Executive Summary, P&amp;L, Balance Sheet, Cash Flow, Working Capital, Repayment Schedule, Ratios, Break-even Analysis and a Readiness Checklist. Use "View Full Report" to see every section together and print/save as PDF.</p>`],
@@ -2172,7 +2336,7 @@ function openHelpScreen(){
   const body = sections.map(s=>`<div id="${s[0]}" class="section-anchor"><h3>${s[1]}</h3>${s[2]}</div>`).join('');
   const html = `<div class="card">
     <h2>${tt('helpTitle')}</h2>
-    <div class="btnrow" style="margin:0 0 8px;"><button class="btn gold" onclick="openVideosScreen()">🎬 Watch Video · वीडियो देखें · ਵੀਡੀਓ ਵੇਖੋ</button> <button class="btn secondary" onclick="openVideoGuide()">▶ Interactive Guide · गाइड · ਗਾਈਡ</button></div>
+    <div class="btnrow" style="margin:0 0 8px;"><button class="btn gold" onclick="openVideosScreen()">🎬 Watch Video · वीडियो देखें · ਵੀਡੀਓ ਵੇਖੋ</button> <button class="btn secondary" onclick="openVideoGuide()">▶ Interactive Guide · गाइड · ਗਾਈਡ</button> <button class="btn gold" onclick="openPracticeMenu()">🎓 Practice Mode · अभ्यास</button></div>
     <p class="muted">${hi?"यह मार्गदर्शिका उधारकर्ता और उनकी सहायता करने वाले बैंक/क्षेत्रीय कर्मचारी दोनों के लिए है।":"This guide is written for both the borrower and the bank/field staff assisting them."}</p>
     <div class="help-toc">${toc}</div>
     ${body}
@@ -2488,6 +2652,7 @@ function validateEntries(scope){
 let _rcIssues=[];
 function closeRecon(){ const m=document.getElementById('rcModal'); if(m) m.remove(); }
 function showRecon(issues, onClear){
+  if(typeof PR!=='undefined'&&current&&current.isPractice) PR.popups++;
   closeRecon(); _rcIssues=issues; window._rcOnClear=onClear||null;
   const hi=LANG==='hi';
   const body=issues.map((it,i)=>`<div class="rc-item"><div class="rc-reason">⚠ ${hi?it.hi:it.en}</div>
@@ -2864,9 +3029,10 @@ function navUi(){
   if([renderDashboard,renderWizard,renderAssumptions,renderProjectCost,drawReport,renderBooksMenu,renderBooksView,renderFsWorkspace,renderBankWorkspace].includes(r)) _lastMain=r;
   const bb=document.getElementById('backBtn'); if(bb){ bb.style.display=(r&&r!==renderDashboard)?'':'none'; bb.textContent='← '+(hi?'वापस':'Back'); }
   const gb=document.getElementById('guideBtn'); if(gb) gb.textContent='▶ '+(hi?'गाइड':'Guide');
+  if(current&&current.isPractice&&PR.active&&[renderWizard,renderAssumptions,renderProjectCost,drawReport].includes(r)){ const ar=document.getElementById('mainArea'); if(ar&&!ar.querySelector('.practice-bar')) ar.insertAdjacentHTML('afterbegin',prBar()); }
   const vb=document.getElementById('videoBtn'); if(vb) vb.textContent='🎬 '+(hi?'वीडियो':'Video');
   const area=document.getElementById('mainArea');
-  if(area && r && r!==openVideoGuide && r!==openVideosScreen && r!==openHelpScreen && !area.querySelector('.guide-chip')){
+  if(area && r && r!==openVideoGuide && r!==openVideosScreen && r!==openPracticeMenu && r!==renderQuiz && r!==openHelpScreen && !area.querySelector('.guide-chip')){
     const d=document.createElement('div'); d.className='guide-chip no-print';
     d.innerHTML=`<button class="btn secondary" onclick="openGuideForScreen()">▶ ${hi?'देखें: इस स्क्रीन का उपयोग कैसे करें (वीडियो गाइड)':'Watch: how to use this screen (video guide)'}</button>`;
     area.insertBefore(d,area.firstChild);
@@ -3041,6 +3207,7 @@ function resetProjectCostSettings(){
    SAVE
    ============================================================ */
 function saveCurrentProject(){
+  if(current&&current.isPractice){ alert(L2('Practice cases are not saved.','अभ्यास केस सहेजे नहीं जाते।')); return; }
   if(!current) return;
   const list = loadAllProjects();
   const idx = list.findIndex(x=>x.id===current.id);
@@ -6432,6 +6599,9 @@ let aiChatHistory = [];
 let aiBusy = false;
 
 const AI_KB = [
+  { kw:["practice","training","train","learn","exercise","quiz","case study","अभ्यास","प्रशिक्षण","सीख","क्विज़"],
+    en:"Open Dashboard → 🎓 Practice Mode. Choose an Easy, Medium or Hard case, read the Case sheet and fill the real app step by step; hints show ✔/✖ per field, 'Check' shows your score and 'Finish' gives the final result. Nothing is saved. The 'Spot the error' quiz trains you on the mismatches the app catches.",
+    hi:"डैशबोर्ड → 🎓 अभ्यास मोड खोलें। आसान, मध्यम या कठिन केस चुनें, केस शीट पढ़कर असली ऐप में चरण-दर-चरण भरें; संकेत हर फ़ील्ड पर ✔/✖ दिखाते हैं, 'जाँचें' से स्कोर और 'समाप्त' से अंतिम परिणाम मिलता है। कुछ भी सहेजा नहीं जाता। 'गलती पहचानें' क्विज़ उन अंतरों का अभ्यास कराता है जो ऐप पकड़ता है।" },
   { kw:["scheme","pmegp","mudra","cgtmse","pmfme","pm-fme","vishwakarma","stand-up","standup","subsidy","योजना","अनुदान","सब्सिडी"],
     en:"Open the report tab 'Scheme Matching'. It screens PMEGP, MUDRA, CGTMSE, PM-FME, PM Vishwakarma, Stand-Up India and NRLM against your loan, activity, new/existing status, gender, category and area, shows the likely subsidy and a document list. It is indicative — confirm current limits with the bank.",
     hi:"रिपोर्ट के 'योजना मिलान' टैब में देखें। यह आपके ऋण, गतिविधि, नई/चालू इकाई, लिंग, श्रेणी व क्षेत्र के आधार पर PMEGP, मुद्रा, CGTMSE, PM-FME, PM विश्वकर्मा, स्टैंड-अप इंडिया व NRLM की जाँच करता है, संभावित अनुदान व दस्तावेज़ सूची दिखाता है। यह संकेतात्मक है — बैंक से वर्तमान सीमाएँ पुष्ट करें।" },
