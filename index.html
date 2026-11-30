@@ -7114,6 +7114,7 @@ K('tFinLit','Financial Literacy','वित्तीय साक्षरता
 K('tFraud','Fraud Safety','धोखाधड़ी से सुरक्षा','మోసాల నుండి రక్షణ','மோசடி பாதுகாப்பு','ವಂಚನೆ ಸುರಕ್ಷತೆ','फसवणुकीपासून सुरक्षा','প্রতারণা থেকে সুরক্ষা','છેતરપિંડીથી સુરક્ષા','ਧੋਖਾਧੜੀ ਤੋਂ ਸੁਰੱਖਿਆ','തട്ടിപ്പിൽ നിന്ന് സുരക്ഷ','ଠକେଇରୁ ସୁରକ୍ଷା');
 K('tQuiz','Quiz','प्रश्नोत्तरी','క్విజ్','வினாடி வினா','ರಸಪ್ರಶ್ನೆ','प्रश्नमंजुषा','কুইজ','ક્વિઝ','ਕੁਇਜ਼','ക്വിസ്','କୁଇଜ୍');
 K('tAfter','After the Loan','कर्ज़ के बाद','రుణం తర్వాత','கடனுக்குப் பிறகு','ಸಾಲದ ನಂತರ','कर्जानंतर','ঋণের পরে','લોન પછી','ਕਰਜ਼ੇ ਤੋਂ ਬਾਅਦ','വായ്പയ്ക്ക് ശേഷം','ଋଣ ପରେ');
+K('tReg','Register: Udyam & Start-up','पंजीकरण: उद्यम व स्टार्टअप','నమోదు: ఉద్యమ్ & స్టార్టప్','பதிவு: உத்யம் & ஸ்டார்ட்அப்','ನೋಂದಣಿ: ಉದ್ಯಮ್ & ಸ್ಟಾರ್ಟ್‌ಅಪ್','नोंदणी: उद्यम व स्टार्टअप','নিবন্ধন: উদ্যম ও স্টার্টআপ','નોંધણી: ઉદ્યમ અને સ્ટાર્ટઅપ','ਰਜਿਸਟ੍ਰੇਸ਼ਨ: ਉਦਯਮ ਤੇ ਸਟਾਰਟਅੱਪ','രജിസ്ട്രേഷൻ: ഉദ്യം & സ്റ്റാർട്ടപ്പ്','ପଞ୍ଜୀକରଣ: ଉଦ୍ୟମ ଓ ଷ୍ଟାର୍ଟଅପ୍');
 K('tScore','Check CIBIL Score','सिबिल स्कोर जाँचें','క్రెడిట్ స్కోర్ తనిఖీ','கிரெடிட் ஸ்கோர் சரிபார்','ಕ್ರೆಡಿಟ್ ಸ್ಕೋರ್ ಪರಿಶೀಲನೆ','क्रेडिट स्कोर तपासा','ক্রেডিট স্কোর যাচাই','ક્રેડિટ સ્કોર તપાસો','ਸਿਬਿਲ ਸਕੋਰ ਜਾਂਚੋ','ക്രെഡിറ്റ് സ്കോർ പരിശോധന','କ୍ରେଡିଟ୍ ସ୍କୋର ଯାଞ୍ଚ');
 K('home','Home','होम','హోమ్','முகப்பு','ಮುಖಪುಟ','मुख्यपृष्ठ','হোম','હોમ','ਹੋਮ','ഹോം','ହୋମ୍');
 K('language','Language','भाषा','భాష','மொழி','ಭಾಷೆ','भाषा','ভাষা','ભાષા','ਭਾਸ਼ਾ','ഭാഷ','ଭାଷା');
@@ -7223,6 +7224,7 @@ const SAR_TILES = {
   fraud:{ic:'🛡️',k:'tFraud',fn:'renderFraud()'},
   after:{ic:'🧭',k:'tAfter',fn:'renderAfter()'},
   score:{ic:'📊',k:'tScore',fn:'renderScore()'},
+  reg:{ic:'🪪',k:'tReg',fn:'renderReg()'},
   quiz:{ic:'📝',k:'tQuiz',fn:'renderQuizHome()'},
   finlit:{ic:'💰',k:'tFinLit',fn:'renderFinLit()'},
   mantra:{ic:'🌟',k:'tMantra',fn:'renderMantras()'},
@@ -7230,9 +7232,9 @@ const SAR_TILES = {
   help:{ic:'🎬',k:'tHelp',fn:"renderSarHelp('hub')"}
 };
 const SAR_ROLES = {
-  ent:{ic:'🏭',k:'roleEnt',d:'roleEntD',tiles:['first','ideas','plan','learn','finlit','tools','report','schemes','mentor','after','score','health','growth','fraud','quiz','practice','gloss','mantra','backup','integ','help']},
-  shg:{ic:'🧕',k:'roleShg',d:'roleShgD',tiles:['first','finlit','learn','ideas','plan','tools','schemes','mentor','after','score','health','report','fraud','quiz','practice','gloss','mantra','backup','help']},
-  vs:{ic:'👩‍💼',k:'roleVs',d:'roleVsD',tiles:['vs','first','finlit','learn','ideas','tools','schemes','mentor','report','after','score','fraud','quiz','practice','gloss','mantra','backup','help']}
+  ent:{ic:'🏭',k:'roleEnt',d:'roleEntD',tiles:['first','reg','ideas','plan','learn','finlit','tools','report','schemes','mentor','after','score','health','growth','fraud','quiz','practice','gloss','mantra','backup','integ','help']},
+  shg:{ic:'🧕',k:'roleShg',d:'roleShgD',tiles:['first','reg','finlit','learn','ideas','plan','tools','schemes','mentor','after','score','health','report','fraud','quiz','practice','gloss','mantra','backup','help']},
+  vs:{ic:'👩‍💼',k:'roleVs',d:'roleVsD',tiles:['vs','first','reg','finlit','learn','ideas','tools','schemes','mentor','report','after','score','fraud','quiz','practice','gloss','mantra','backup','help']}
 };
 function sarTilesHtml(list){ return `<div class="sar-tiles">${list.map(t=>{ const x=SAR_TILES[t]; return `<button class="sar-tile" data-tile="${t}" onclick="${x.fn}"><span class="ic">${x.ic}</span><span>${S(x.k)}</span></button>`; }).join('')}</div>`; }
 function sarLangSelect(){ return `<label class="small muted">${S('language')}: </label><select id="sarLang2" onchange="sarApplyLang(this.value)">${SAR_LANGS.map(l=>`<option value="${l[0]}" ${SLANG===l[0]?'selected':''}>${l[1]}</option>`).join('')}</select>`; }
@@ -7244,7 +7246,7 @@ function renderHub(){
   <div class="sar-hero"><div class="sar-logo">S</div><div><h1>${SAR_NAME}</h1><p>${S('tagline')}</p></div></div>
   ${sarFallbackBanner()}
   <div class="card"><h3>${S('chooseRole')}</h3><div class="sar-roles">${roles}</div></div>
-  <div class="card"><h3>${S('tTools')} · ${S('tMentor')} · …</h3>${sarTilesHtml(['first','ideas','plan','learn','finlit','tools','report','schemes','mentor','vs','after','score','health','growth','fraud','quiz','practice','gloss','mantra','backup','integ','help'])}</div>
+  <div class="card"><h3>${S('tTools')} · ${S('tMentor')} · …</h3>${sarTilesHtml(['first','reg','ideas','plan','learn','finlit','tools','report','schemes','mentor','vs','after','score','health','growth','fraud','quiz','practice','gloss','mantra','backup','integ','help'])}</div>
   <div class="card small"><div class="sar-note">${S('offlineNote')}</div><div style="margin-top:8px">${sarLangSelect()}</div><div class="muted small" style="margin-top:8px">${byline()}</div>${typeof mlContactBtn==='function'?mlContactBtn():''}</div>`;
 }
 function renderRoleHome(role){ SAR.role=role; renderRoleHomeCur(); }
@@ -9083,6 +9085,221 @@ function renderAfterCur(){
    <div class="card small"><div class="sar-note">${esc(afT('note'))}</div></div>`;
 }
 
+/* ---------- SAARTHI: Register — Udyam (MSME) and Start-up (DPIIT) step by step (English, Hindi, Punjabi) ----------
+   Checked against the official Udyam, Startup India and NSWS pages and the MSME limits notified for 1 April 2025 (Nov 2026). Rules change; the text says to confirm. */
+const REG_LINKS={udyam:'https://udyamregistration.gov.in',start:'https://www.startupindia.gov.in',nsws:'https://www.nsws.gov.in'};
+const REG_UI={
+ title:{en:'Register: Udyam & Start-up',hi:'पंजीकरण: उद्यम व स्टार्टअप',pa:'ਰਜਿਸਟ੍ਰੇਸ਼ਨ: ਉਦਯਮ ਤੇ ਸਟਾਰਟਅੱਪ'},
+ intro:{en:'Step-by-step help to register your business: Udyam (MSME) registration and Start-up (DPIIT) recognition. Press the Listen button to hear any part.',hi:'अपने व्यवसाय के पंजीकरण में कदम-दर-कदम मदद: उद्यम (MSME) पंजीकरण और स्टार्टअप (DPIIT) मान्यता। कोई भी भाग सुनने के लिए सुनें बटन दबाएँ।',pa:'ਆਪਣੇ ਕਾਰੋਬਾਰ ਦੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਵਿੱਚ ਕਦਮ-ਦਰ-ਕਦਮ ਮਦਦ: ਉਦਯਮ (MSME) ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਅਤੇ ਸਟਾਰਟਅੱਪ (DPIIT) ਮਾਨਤਾ। ਕੋਈ ਵੀ ਹਿੱਸਾ ਸੁਣਨ ਲਈ ਸੁਣੋ ਬਟਨ ਦਬਾਓ।'},
+ start:{en:'Start: which registration do I need?',hi:'शुरू करें: मुझे कौन-सा पंजीकरण चाहिए?',pa:'ਸ਼ੁਰੂ ਕਰੋ: ਮੈਨੂੰ ਕਿਹੜੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਚਾਹੀਦੀ ਹੈ?'},
+ prev:{en:'Previous',hi:'पिछला',pa:'ਪਿਛਲਾ'}, next:{en:'Next',hi:'अगला',pa:'ਅਗਲਾ'},
+ open:{en:'Open official site (needs internet)',hi:'आधिकारिक साइट खोलें (इंटरनेट चाहिए)',pa:'ਅਧਿਕਾਰਤ ਸਾਈਟ ਖੋਲ੍ਹੋ (ਇੰਟਰਨੈੱਟ ਚਾਹੀਦਾ)'},
+ note:{en:'Rules, limits and portal screens change from time to time: confirm on the official site before you apply. These steps were checked against official pages in November 2026. SAARTHI is not a government service and never asks for your Aadhaar, PAN or OTP.',hi:'नियम, सीमाएँ और पोर्टल की स्क्रीन समय-समय पर बदलती हैं: आवेदन से पहले आधिकारिक साइट पर जाँच लें। ये कदम नवंबर 2026 में आधिकारिक पृष्ठों से मिलाए गए थे। सारथी सरकारी सेवा नहीं है और आपसे आधार, पैन या ओटीपी कभी नहीं माँगता।',pa:'ਨਿਯਮ, ਹੱਦਾਂ ਅਤੇ ਪੋਰਟਲ ਦੀਆਂ ਸਕ੍ਰੀਨਾਂ ਸਮੇਂ-ਸਮੇਂ ਤੇ ਬਦਲਦੀਆਂ ਹਨ: ਅਰਜ਼ੀ ਤੋਂ ਪਹਿਲਾਂ ਅਧਿਕਾਰਤ ਸਾਈਟ ਤੇ ਜਾਂਚ ਲਓ। ਇਹ ਕਦਮ ਨਵੰਬਰ 2026 ਵਿੱਚ ਅਧਿਕਾਰਤ ਪੰਨਿਆਂ ਨਾਲ ਮਿਲਾਏ ਗਏ ਸਨ। ਸਾਰਥੀ ਸਰਕਾਰੀ ਸੇਵਾ ਨਹੀਂ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਤੋਂ ਆਧਾਰ, ਪੈਨ ਜਾਂ ਓਟੀਪੀ ਕਦੇ ਨਹੀਂ ਮੰਗਦਾ।'}
+};
+const REG_SECS=[
+ {id:'which',ic:'🧭',n:{en:'Which registration do I need?',hi:'मुझे कौन-सा पंजीकरण चाहिए?',pa:'ਮੈਨੂੰ ਕਿਹੜੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਚਾਹੀਦੀ ਹੈ?'},p:{
+  en:['Udyam Registration is the government registration for a micro, small or medium enterprise (MSME): a shop, workshop, trading or service business, or a food or craft unit. It is free and done online.',
+   'Banks, schemes and subsidies often ask for the Udyam certificate, so most small businesses, SHG micro-enterprises and Vitta Sakhi clients should start here.',
+   'Start-up (DPIIT) recognition is different. It is only for a new business that is innovating or improving a product, service or process, and that is already formed as a Private Limited company, LLP, partnership firm or cooperative society.',
+   'An ordinary shop or workshop run by one person (a sole proprietorship) usually does not qualify as a start-up. For such a business, Udyam is enough.',
+   'You can hold both: Udyam for MSME benefits and DPIIT recognition for start-up benefits.',
+   'Not sure which one fits you? Ask the District Industries Centre (DIC), your bank branch or a Chartered Accountant.'],
+  hi:['उद्यम पंजीकरण सूक्ष्म, लघु या मध्यम उद्यम (MSME) का सरकारी पंजीकरण है: दुकान, कार्यशाला, व्यापार या सेवा व्यवसाय, या खाद्य व हस्तशिल्प इकाई। यह मुफ़्त है और ऑनलाइन होता है।',
+   'बैंक, योजनाएँ और सब्सिडी अक्सर उद्यम प्रमाणपत्र माँगते हैं, इसलिए अधिकतर छोटे व्यवसाय, SHG के सूक्ष्म उद्यम और वित्त सखी के ग्राहक यहीं से शुरू करें।',
+   'स्टार्टअप (DPIIT) मान्यता अलग है। यह केवल ऐसे नए व्यवसाय के लिए है जो किसी उत्पाद, सेवा या प्रक्रिया में नवाचार या सुधार कर रहा हो और प्राइवेट लिमिटेड कंपनी, LLP, साझेदारी फ़र्म या सहकारी समिति के रूप में बना हो।',
+   'एक व्यक्ति द्वारा चलाई जा रही साधारण दुकान या कार्यशाला (एकल स्वामित्व) आम तौर पर स्टार्टअप नहीं मानी जाती। ऐसे व्यवसाय के लिए उद्यम ही काफ़ी है।',
+   'आप दोनों रख सकते हैं: MSME लाभ के लिए उद्यम और स्टार्टअप लाभ के लिए DPIIT मान्यता।',
+   'पक्का नहीं कि कौन-सा ठीक है? ज़िला उद्योग केंद्र (DIC), अपनी बैंक शाखा या चार्टर्ड अकाउंटेंट से पूछें।'],
+  pa:['ਉਦਯਮ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਸੂਖਮ, ਲਘੂ ਜਾਂ ਮੱਧਮ ਉੱਦਮ (MSME) ਦੀ ਸਰਕਾਰੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਹੈ: ਦੁਕਾਨ, ਵਰਕਸ਼ਾਪ, ਵਪਾਰ ਜਾਂ ਸੇਵਾ ਕਾਰੋਬਾਰ, ਜਾਂ ਖਾਣ-ਪੀਣ ਤੇ ਦਸਤਕਾਰੀ ਯੂਨਿਟ। ਇਹ ਮੁਫ਼ਤ ਹੈ ਅਤੇ ਆਨਲਾਈਨ ਹੁੰਦੀ ਹੈ।',
+   'ਬੈਂਕ, ਯੋਜਨਾਵਾਂ ਅਤੇ ਸਬਸਿਡੀ ਅਕਸਰ ਉਦਯਮ ਸਰਟੀਫ਼ਿਕੇਟ ਮੰਗਦੇ ਹਨ, ਇਸ ਲਈ ਵਧੇਰੇ ਛੋਟੇ ਕਾਰੋਬਾਰ, SHG ਦੇ ਸੂਖਮ ਉੱਦਮ ਅਤੇ ਵਿੱਤ ਸਖੀ ਦੇ ਗਾਹਕ ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰਨ।',
+   'ਸਟਾਰਟਅੱਪ (DPIIT) ਮਾਨਤਾ ਵੱਖਰੀ ਹੈ। ਇਹ ਸਿਰਫ਼ ਅਜਿਹੇ ਨਵੇਂ ਕਾਰੋਬਾਰ ਲਈ ਹੈ ਜੋ ਕਿਸੇ ਉਤਪਾਦ, ਸੇਵਾ ਜਾਂ ਪ੍ਰਕਿਰਿਆ ਵਿੱਚ ਨਵੀਨਤਾ ਜਾਂ ਸੁਧਾਰ ਕਰ ਰਿਹਾ ਹੋਵੇ ਅਤੇ ਪ੍ਰਾਈਵੇਟ ਲਿਮਟਿਡ ਕੰਪਨੀ, LLP, ਭਾਈਵਾਲੀ ਫ਼ਰਮ ਜਾਂ ਸਹਿਕਾਰੀ ਸਭਾ ਵਜੋਂ ਬਣਿਆ ਹੋਵੇ।',
+   'ਇੱਕ ਵਿਅਕਤੀ ਵੱਲੋਂ ਚਲਾਈ ਜਾਂਦੀ ਸਾਧਾਰਨ ਦੁਕਾਨ ਜਾਂ ਵਰਕਸ਼ਾਪ (ਇਕੱਲ ਮਾਲਕੀ) ਆਮ ਤੌਰ ਤੇ ਸਟਾਰਟਅੱਪ ਨਹੀਂ ਮੰਨੀ ਜਾਂਦੀ। ਅਜਿਹੇ ਕਾਰੋਬਾਰ ਲਈ ਉਦਯਮ ਹੀ ਕਾਫ਼ੀ ਹੈ।',
+   'ਤੁਸੀਂ ਦੋਵੇਂ ਰੱਖ ਸਕਦੇ ਹੋ: MSME ਲਾਭ ਲਈ ਉਦਯਮ ਅਤੇ ਸਟਾਰਟਅੱਪ ਲਾਭ ਲਈ DPIIT ਮਾਨਤਾ।',
+   'ਪੱਕਾ ਨਹੀਂ ਕਿ ਕਿਹੜੀ ਠੀਕ ਹੈ? ਜ਼ਿਲ੍ਹਾ ਉਦਯੋਗ ਕੇਂਦਰ (DIC), ਆਪਣੀ ਬੈਂਕ ਸ਼ਾਖਾ ਜਾਂ ਚਾਰਟਰਡ ਅਕਾਊਂਟੈਂਟ ਤੋਂ ਪੁੱਛੋ।']}},
+ {id:'udocs',ic:'📋',n:{en:'Udyam: what to keep ready',hi:'उद्यम: क्या तैयार रखें',pa:'ਉਦਯਮ: ਕੀ ਤਿਆਰ ਰੱਖੋ'},p:{
+  en:['Aadhaar number of the owner (for a company or LLP, of the authorised signatory). Keep the mobile phone linked to Aadhaar with you, because an OTP is sent to it.',
+   'PAN of the owner or the enterprise, and the GSTIN if the business has GST registration.',
+   'Business name, full address and the date the business started.',
+   'Bank account number and IFSC code of the business.',
+   'Main activity (manufacturing, services or trading) and its NIC code. The portal lets you search the code by typing your activity.',
+   'Number of people employed, money invested in plant, machinery or equipment, and yearly turnover. Some of these may be picked up from your Income Tax and GST records.',
+   'Documents are normally not uploaded; the form is a self-declaration. Give true figures only.',
+   'Size limits from 1 April 2025: Micro up to ₹2.5 crore investment and ₹10 crore turnover; Small up to ₹25 crore and ₹100 crore; Medium up to ₹125 crore and ₹500 crore.',
+   'No PAN or GST, for example a very small informal unit? Ask your bank, DIC or a Sahayak about registering through the Udyam Assist Platform, and confirm the current rule on the portal.'],
+  hi:['मालिक का आधार नंबर (कंपनी या LLP में अधिकृत हस्ताक्षरकर्ता का)। आधार से जुड़ा मोबाइल फ़ोन साथ रखें, क्योंकि ओटीपी उसी पर आता है।',
+   'मालिक या उद्यम का पैन, और यदि व्यवसाय का GST पंजीकरण है तो GSTIN।',
+   'व्यवसाय का नाम, पूरा पता और व्यवसाय शुरू होने की तारीख।',
+   'व्यवसाय का बैंक खाता नंबर और IFSC कोड।',
+   'मुख्य गतिविधि (विनिर्माण, सेवा या व्यापार) और उसका NIC कोड। पोर्टल पर गतिविधि लिखकर कोड खोज सकते हैं।',
+   'कर्मचारियों की संख्या, संयंत्र, मशीनरी या उपकरण में लगाई राशि, और वार्षिक टर्नओवर। इनमें से कुछ आपके आयकर व GST रिकॉर्ड से अपने-आप आ सकते हैं।',
+   'आम तौर पर दस्तावेज़ अपलोड नहीं होते; फ़ॉर्म स्वयं-घोषणा है। केवल सही आँकड़े दें।',
+   '1 अप्रैल 2025 से सीमाएँ: सूक्ष्म: निवेश ₹2.5 करोड़ व टर्नओवर ₹10 करोड़ तक; लघु: ₹25 करोड़ व ₹100 करोड़ तक; मध्यम: ₹125 करोड़ व ₹500 करोड़ तक।',
+   'पैन या GST नहीं है, जैसे बहुत छोटी अनौपचारिक इकाई? अपने बैंक, DIC या सहायक से उद्यम असिस्ट प्लेटफ़ॉर्म के ज़रिए पंजीकरण के बारे में पूछें, और मौजूदा नियम पोर्टल पर जाँच लें।'],
+  pa:['ਮਾਲਕ ਦਾ ਆਧਾਰ ਨੰਬਰ (ਕੰਪਨੀ ਜਾਂ LLP ਵਿੱਚ ਅਧਿਕਾਰਤ ਦਸਤਖ਼ਤਕਰਤਾ ਦਾ)। ਆਧਾਰ ਨਾਲ ਜੁੜਿਆ ਮੋਬਾਈਲ ਫ਼ੋਨ ਕੋਲ ਰੱਖੋ, ਕਿਉਂਕਿ ਓਟੀਪੀ ਉਸੇ ਤੇ ਆਉਂਦਾ ਹੈ।',
+   'ਮਾਲਕ ਜਾਂ ਉੱਦਮ ਦਾ ਪੈਨ, ਅਤੇ ਜੇ ਕਾਰੋਬਾਰ ਦੀ GST ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਹੈ ਤਾਂ GSTIN।',
+   'ਕਾਰੋਬਾਰ ਦਾ ਨਾਮ, ਪੂਰਾ ਪਤਾ ਅਤੇ ਕਾਰੋਬਾਰ ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਤਾਰੀਖ਼।',
+   'ਕਾਰੋਬਾਰ ਦਾ ਬੈਂਕ ਖਾਤਾ ਨੰਬਰ ਅਤੇ IFSC ਕੋਡ।',
+   'ਮੁੱਖ ਗਤੀਵਿਧੀ (ਨਿਰਮਾਣ, ਸੇਵਾ ਜਾਂ ਵਪਾਰ) ਅਤੇ ਉਸ ਦਾ NIC ਕੋਡ। ਪੋਰਟਲ ਤੇ ਗਤੀਵਿਧੀ ਲਿਖ ਕੇ ਕੋਡ ਲੱਭ ਸਕਦੇ ਹੋ।',
+   'ਕਰਮਚਾਰੀਆਂ ਦੀ ਗਿਣਤੀ, ਪਲਾਂਟ, ਮਸ਼ੀਨਰੀ ਜਾਂ ਉਪਕਰਨ ਵਿੱਚ ਲਾਈ ਰਕਮ, ਅਤੇ ਸਾਲਾਨਾ ਟਰਨਓਵਰ। ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੁਝ ਤੁਹਾਡੇ ਇਨਕਮ ਟੈਕਸ ਤੇ GST ਰਿਕਾਰਡ ਤੋਂ ਆਪਣੇ-ਆਪ ਆ ਸਕਦੇ ਹਨ।',
+   'ਆਮ ਤੌਰ ਤੇ ਦਸਤਾਵੇਜ਼ ਅਪਲੋਡ ਨਹੀਂ ਹੁੰਦੇ; ਫ਼ਾਰਮ ਸਵੈ-ਘੋਸ਼ਣਾ ਹੈ। ਸਿਰਫ਼ ਸਹੀ ਅੰਕੜੇ ਦਿਓ।',
+   '1 ਅਪ੍ਰੈਲ 2025 ਤੋਂ ਹੱਦਾਂ: ਸੂਖਮ: ਨਿਵੇਸ਼ ₹2.5 ਕਰੋੜ ਅਤੇ ਟਰਨਓਵਰ ₹10 ਕਰੋੜ ਤੱਕ; ਲਘੂ: ₹25 ਕਰੋੜ ਅਤੇ ₹100 ਕਰੋੜ ਤੱਕ; ਮੱਧਮ: ₹125 ਕਰੋੜ ਅਤੇ ₹500 ਕਰੋੜ ਤੱਕ।',
+   'ਪੈਨ ਜਾਂ GST ਨਹੀਂ ਹੈ, ਜਿਵੇਂ ਬਹੁਤ ਛੋਟੀ ਗ਼ੈਰ-ਰਸਮੀ ਇਕਾਈ? ਆਪਣੇ ਬੈਂਕ, DIC ਜਾਂ ਸਹਾਇਕ ਤੋਂ ਉਦਯਮ ਅਸਿਸਟ ਪਲੈਟਫ਼ਾਰਮ ਰਾਹੀਂ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਬਾਰੇ ਪੁੱਛੋ, ਅਤੇ ਮੌਜੂਦਾ ਨਿਯਮ ਪੋਰਟਲ ਤੇ ਜਾਂਚ ਲਓ।']}},
+ {id:'usteps',ic:'🪪',links:['udyam'],n:{en:'Udyam registration: step by step',hi:'उद्यम पंजीकरण: कदम-दर-कदम',pa:'ਉਦਯਮ ਰਜਿਸਟ੍ਰੇਸ਼ਨ: ਕਦਮ-ਦਰ-ਕਦਮ'},p:{
+  en:['Open udyamregistration.gov.in on your phone or computer. Check that the address ends in .gov.in.',
+   'Choose "Udyam Registration", then "For New Entrepreneurs who are not Registered yet as MSME".',
+   'Type your Aadhaar number and your name exactly as on Aadhaar, tick the declaration and press "Validate & Generate OTP".',
+   'Enter the OTP received on the Aadhaar-linked mobile number.',
+   'Choose the type of organisation (proprietorship, partnership, company, self-help group and so on), then enter the PAN and validate it.',
+   'Fill in the enterprise details: name, address, mobile number, e-mail, date of start, bank account and number of employees.',
+   'Select the activity (manufacturing, services or trading) and the NIC codes. Trading units can register too.',
+   'Enter investment and turnover figures, read the declaration and submit.',
+   'A final OTP may be asked. After it you receive your Udyam Registration Number (URN) and the certificate, also on e-mail.'],
+  hi:['अपने फ़ोन या कंप्यूटर पर udyamregistration.gov.in खोलें। जाँचें कि पता .gov.in पर समाप्त होता है।',
+   '"Udyam Registration" चुनें, फिर "For New Entrepreneurs who are not Registered yet as MSME"।',
+   'अपना आधार नंबर और आधार के अनुसार नाम ठीक वैसा ही लिखें, घोषणा पर टिक करें और "Validate & Generate OTP" दबाएँ।',
+   'आधार से जुड़े मोबाइल नंबर पर आया ओटीपी डालें।',
+   'संगठन का प्रकार चुनें (एकल स्वामित्व, साझेदारी, कंपनी, स्वयं सहायता समूह आदि), फिर पैन डालकर सत्यापित करें।',
+   'उद्यम का विवरण भरें: नाम, पता, मोबाइल नंबर, ई-मेल, शुरू होने की तारीख, बैंक खाता और कर्मचारियों की संख्या।',
+   'गतिविधि (विनिर्माण, सेवा या व्यापार) और NIC कोड चुनें। व्यापार इकाइयाँ भी पंजीकरण करा सकती हैं।',
+   'निवेश और टर्नओवर के आँकड़े भरें, घोषणा पढ़ें और जमा करें।',
+   'अंत में एक और ओटीपी माँगा जा सकता है। उसके बाद आपको उद्यम पंजीकरण संख्या (URN) और प्रमाणपत्र मिलता है, ई-मेल पर भी।'],
+  pa:['ਆਪਣੇ ਫ਼ੋਨ ਜਾਂ ਕੰਪਿਊਟਰ ਤੇ udyamregistration.gov.in ਖੋਲ੍ਹੋ। ਜਾਂਚੋ ਕਿ ਪਤਾ .gov.in ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ।',
+   '"Udyam Registration" ਚੁਣੋ, ਫਿਰ "For New Entrepreneurs who are not Registered yet as MSME"।',
+   'ਆਪਣਾ ਆਧਾਰ ਨੰਬਰ ਅਤੇ ਆਧਾਰ ਮੁਤਾਬਕ ਨਾਮ ਬਿਲਕੁਲ ਉਸੇ ਤਰ੍ਹਾਂ ਲਿਖੋ, ਘੋਸ਼ਣਾ ਤੇ ਟਿੱਕ ਕਰੋ ਅਤੇ "Validate & Generate OTP" ਦਬਾਓ।',
+   'ਆਧਾਰ ਨਾਲ ਜੁੜੇ ਮੋਬਾਈਲ ਨੰਬਰ ਤੇ ਆਇਆ ਓਟੀਪੀ ਭਰੋ।',
+   'ਸੰਗਠਨ ਦੀ ਕਿਸਮ ਚੁਣੋ (ਇਕੱਲ ਮਾਲਕੀ, ਭਾਈਵਾਲੀ, ਕੰਪਨੀ, ਸਵੈ ਸਹਾਇਤਾ ਸਮੂਹ ਆਦਿ), ਫਿਰ ਪੈਨ ਭਰ ਕੇ ਪੁਸ਼ਟੀ ਕਰੋ।',
+   'ਉੱਦਮ ਦਾ ਵੇਰਵਾ ਭਰੋ: ਨਾਮ, ਪਤਾ, ਮੋਬਾਈਲ ਨੰਬਰ, ਈ-ਮੇਲ, ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਤਾਰੀਖ਼, ਬੈਂਕ ਖਾਤਾ ਅਤੇ ਕਰਮਚਾਰੀਆਂ ਦੀ ਗਿਣਤੀ।',
+   'ਗਤੀਵਿਧੀ (ਨਿਰਮਾਣ, ਸੇਵਾ ਜਾਂ ਵਪਾਰ) ਅਤੇ NIC ਕੋਡ ਚੁਣੋ। ਵਪਾਰ ਇਕਾਈਆਂ ਵੀ ਰਜਿਸਟਰ ਹੋ ਸਕਦੀਆਂ ਹਨ।',
+   'ਨਿਵੇਸ਼ ਅਤੇ ਟਰਨਓਵਰ ਦੇ ਅੰਕੜੇ ਭਰੋ, ਘੋਸ਼ਣਾ ਪੜ੍ਹੋ ਅਤੇ ਜਮ੍ਹਾਂ ਕਰੋ।',
+   'ਅੰਤ ਵਿੱਚ ਇੱਕ ਹੋਰ ਓਟੀਪੀ ਮੰਗਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਉਸ ਤੋਂ ਬਾਅਦ ਤੁਹਾਨੂੰ ਉਦਯਮ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਨੰਬਰ (URN) ਅਤੇ ਸਰਟੀਫ਼ਿਕੇਟ ਮਿਲਦਾ ਹੈ, ਈ-ਮੇਲ ਤੇ ਵੀ।']}},
+ {id:'uafter',ic:'✅',links:['udyam'],n:{en:'Udyam: after you register',hi:'उद्यम: पंजीकरण के बाद',pa:'ਉਦਯਮ: ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਤੋਂ ਬਾਅਦ'},p:{
+  en:['Download the certificate: on the portal open Print/Verify, choose "Print Udyam Certificate", enter your URN, verify with OTP and save the PDF.',
+   'Write the URN in a safe place and give your bank a copy when you apply for a loan or a scheme.',
+   'There is no government fee, and as per the portal no renewal is needed. Update the details on the portal when they change, such as address, activity, employees, investment or turnover.',
+   'Do not pay anyone to "get" your Udyam. Agents may charge their own service fee, but the registration itself is free.',
+   'To check any Udyam number, use "Verify" under Print/Verify on the official portal.'],
+  hi:['प्रमाणपत्र डाउनलोड करें: पोर्टल पर Print/Verify खोलें, "Print Udyam Certificate" चुनें, URN डालें, ओटीपी से सत्यापित करें और PDF सहेजें।',
+   'URN सुरक्षित जगह लिखें और ऋण या योजना के लिए आवेदन करते समय बैंक को प्रति दें।',
+   'सरकारी शुल्क कुछ नहीं है, और पोर्टल के अनुसार नवीनीकरण की ज़रूरत नहीं। पता, गतिविधि, कर्मचारी, निवेश या टर्नओवर बदलें तो पोर्टल पर विवरण अद्यतन करें।',
+   'अपना उद्यम "बनवाने" के लिए किसी को पैसे न दें। एजेंट अपनी सेवा-फ़ीस ले सकते हैं, पर पंजीकरण स्वयं मुफ़्त है।',
+   'कोई भी उद्यम नंबर जाँचने के लिए आधिकारिक पोर्टल पर Print/Verify में "Verify" का उपयोग करें।'],
+  pa:['ਸਰਟੀਫ਼ਿਕੇਟ ਡਾਊਨਲੋਡ ਕਰੋ: ਪੋਰਟਲ ਤੇ Print/Verify ਖੋਲ੍ਹੋ, "Print Udyam Certificate" ਚੁਣੋ, URN ਭਰੋ, ਓਟੀਪੀ ਨਾਲ ਪੁਸ਼ਟੀ ਕਰੋ ਅਤੇ PDF ਸੇਵ ਕਰੋ।',
+   'URN ਸੁਰੱਖਿਅਤ ਥਾਂ ਲਿਖੋ ਅਤੇ ਕਰਜ਼ੇ ਜਾਂ ਯੋਜਨਾ ਲਈ ਅਰਜ਼ੀ ਦਿੰਦੇ ਸਮੇਂ ਬੈਂਕ ਨੂੰ ਕਾਪੀ ਦਿਓ।',
+   'ਸਰਕਾਰੀ ਫ਼ੀਸ ਕੋਈ ਨਹੀਂ ਹੈ, ਅਤੇ ਪੋਰਟਲ ਮੁਤਾਬਕ ਨਵਿਆਉਣ ਦੀ ਲੋੜ ਨਹੀਂ। ਪਤਾ, ਗਤੀਵਿਧੀ, ਕਰਮਚਾਰੀ, ਨਿਵੇਸ਼ ਜਾਂ ਟਰਨਓਵਰ ਬਦਲੇ ਤਾਂ ਪੋਰਟਲ ਤੇ ਵੇਰਵਾ ਅੱਪਡੇਟ ਕਰੋ।',
+   'ਆਪਣਾ ਉਦਯਮ "ਬਣਵਾਉਣ" ਲਈ ਕਿਸੇ ਨੂੰ ਪੈਸੇ ਨਾ ਦਿਓ। ਏਜੰਟ ਆਪਣੀ ਸੇਵਾ-ਫ਼ੀਸ ਲੈ ਸਕਦੇ ਹਨ, ਪਰ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਆਪ ਮੁਫ਼ਤ ਹੈ।',
+   'ਕੋਈ ਵੀ ਉਦਯਮ ਨੰਬਰ ਜਾਂਚਣ ਲਈ ਅਧਿਕਾਰਤ ਪੋਰਟਲ ਤੇ Print/Verify ਵਿੱਚ "Verify" ਵਰਤੋ।']}},
+ {id:'selig',ic:'🚀',n:{en:'Start-up recognition: are you eligible?',hi:'स्टार्टअप मान्यता: क्या आप पात्र हैं?',pa:'ਸਟਾਰਟਅੱਪ ਮਾਨਤਾ: ਕੀ ਤੁਸੀਂ ਯੋਗ ਹੋ?'},p:{
+  en:['Form: Private Limited company, partnership firm, LLP or cooperative society, as listed on the Startup India page.',
+   'Age: up to 10 years from incorporation (20 years for DeepTech start-ups).',
+   'Turnover: below ₹200 crore in any year so far (₹300 crore for DeepTech).',
+   'Purpose: working to innovate or improve products, services or processes, with potential to create jobs or wealth.',
+   'Not eligible: a business formed by splitting up or restructuring an existing business.',
+   'Keep ready: PAN, certificate of incorporation or registration, details of the directors or partners and an authorised person, a short write-up of what is new in your idea, and website, pitch-deck or video links if you have them. The portal shows the exact list; follow it.',
+   'These limits were revised recently (turnover limit raised, DeepTech category added), so check the official page before applying.'],
+  hi:['रूप: प्राइवेट लिमिटेड कंपनी, साझेदारी फ़र्म, LLP या सहकारी समिति, जैसा स्टार्टअप इंडिया पृष्ठ पर दिया है।',
+   'आयु: निगमन से 10 वर्ष तक (डीपटेक स्टार्टअप के लिए 20 वर्ष)।',
+   'टर्नओवर: अब तक किसी भी वर्ष ₹200 करोड़ से कम (डीपटेक के लिए ₹300 करोड़)।',
+   'उद्देश्य: उत्पाद, सेवा या प्रक्रिया में नवाचार या सुधार, और रोज़गार या संपदा पैदा करने की क्षमता।',
+   'अपात्र: किसी मौजूदा व्यवसाय को बाँटकर या पुनर्गठित करके बना व्यवसाय।',
+   'तैयार रखें: पैन, निगमन या पंजीकरण प्रमाणपत्र, निदेशकों या साझेदारों व एक अधिकृत व्यक्ति का विवरण, आपके विचार में क्या नया है उसका छोटा विवरण, और वेबसाइट, पिच-डेक या वीडियो के लिंक यदि हों। सटीक सूची पोर्टल दिखाता है; उसी का पालन करें।',
+   'ये सीमाएँ हाल में बदली गई हैं (टर्नओवर सीमा बढ़ी, डीपटेक श्रेणी जुड़ी), इसलिए आवेदन से पहले आधिकारिक पृष्ठ देखें।'],
+  pa:['ਰੂਪ: ਪ੍ਰਾਈਵੇਟ ਲਿਮਟਿਡ ਕੰਪਨੀ, ਭਾਈਵਾਲੀ ਫ਼ਰਮ, LLP ਜਾਂ ਸਹਿਕਾਰੀ ਸਭਾ, ਜਿਵੇਂ ਸਟਾਰਟਅੱਪ ਇੰਡੀਆ ਪੰਨੇ ਤੇ ਦਿੱਤਾ ਹੈ।',
+   'ਉਮਰ: ਸਥਾਪਨਾ ਤੋਂ 10 ਸਾਲ ਤੱਕ (ਡੀਪਟੈੱਕ ਸਟਾਰਟਅੱਪ ਲਈ 20 ਸਾਲ)।',
+   'ਟਰਨਓਵਰ: ਹੁਣ ਤੱਕ ਕਿਸੇ ਵੀ ਸਾਲ ₹200 ਕਰੋੜ ਤੋਂ ਘੱਟ (ਡੀਪਟੈੱਕ ਲਈ ₹300 ਕਰੋੜ)।',
+   'ਮਕਸਦ: ਉਤਪਾਦ, ਸੇਵਾ ਜਾਂ ਪ੍ਰਕਿਰਿਆ ਵਿੱਚ ਨਵੀਨਤਾ ਜਾਂ ਸੁਧਾਰ, ਅਤੇ ਰੁਜ਼ਗਾਰ ਜਾਂ ਦੌਲਤ ਪੈਦਾ ਕਰਨ ਦੀ ਸਮਰੱਥਾ।',
+   'ਅਯੋਗ: ਕਿਸੇ ਮੌਜੂਦਾ ਕਾਰੋਬਾਰ ਨੂੰ ਵੰਡ ਕੇ ਜਾਂ ਪੁਨਰਗਠਿਤ ਕਰਕੇ ਬਣਿਆ ਕਾਰੋਬਾਰ।',
+   'ਤਿਆਰ ਰੱਖੋ: ਪੈਨ, ਸਥਾਪਨਾ ਜਾਂ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਸਰਟੀਫ਼ਿਕੇਟ, ਡਾਇਰੈਕਟਰਾਂ ਜਾਂ ਭਾਈਵਾਲਾਂ ਅਤੇ ਇੱਕ ਅਧਿਕਾਰਤ ਵਿਅਕਤੀ ਦਾ ਵੇਰਵਾ, ਤੁਹਾਡੇ ਵਿਚਾਰ ਵਿੱਚ ਕੀ ਨਵਾਂ ਹੈ ਉਸ ਦਾ ਛੋਟਾ ਵੇਰਵਾ, ਅਤੇ ਵੈੱਬਸਾਈਟ, ਪਿੱਚ-ਡੈੱਕ ਜਾਂ ਵੀਡੀਓ ਦੇ ਲਿੰਕ ਜੇ ਹੋਣ। ਸਹੀ ਸੂਚੀ ਪੋਰਟਲ ਦਿਖਾਉਂਦਾ ਹੈ; ਉਸੇ ਦੀ ਪਾਲਣਾ ਕਰੋ।',
+   'ਇਹ ਹੱਦਾਂ ਹਾਲ ਹੀ ਵਿੱਚ ਬਦਲੀਆਂ ਗਈਆਂ ਹਨ (ਟਰਨਓਵਰ ਹੱਦ ਵਧੀ, ਡੀਪਟੈੱਕ ਸ਼੍ਰੇਣੀ ਜੁੜੀ), ਇਸ ਲਈ ਅਰਜ਼ੀ ਤੋਂ ਪਹਿਲਾਂ ਅਧਿਕਾਰਤ ਪੰਨਾ ਵੇਖੋ।']}},
+ {id:'ssteps',ic:'📝',links:['start','nsws'],n:{en:'Start-up (DPIIT) recognition: step by step',hi:'स्टार्टअप (DPIIT) मान्यता: कदम-दर-कदम',pa:'ਸਟਾਰਟਅੱਪ (DPIIT) ਮਾਨਤਾ: ਕਦਮ-ਦਰ-ਕਦਮ'},p:{
+  en:['First form your business as a Private Limited company, LLP, partnership firm or cooperative society and get its PAN. A sole proprietor has to form one of these first.',
+   'Open startupindia.gov.in and press "Get Recognised", or go straight to nsws.gov.in (National Single Window System).',
+   'Create an Investor Account on NSWS if you do not have one, and log in.',
+   'On the dashboard choose "Add Approvals", then "Central Approvals", find "Registration as a Startup" and add it.',
+   'Fill in the application and attach the documents asked for. Describe what is new in your idea in simple, honest words.',
+   'Submit, and note the application number. If officials ask questions, reply quickly.',
+   'On approval you receive the DPIIT Certificate of Recognition. Keep it safe: banks and government portals may ask for it.',
+   'Help: the Startup India helpline is 1800 115 565 (10:00 to 17:30), as per the official page. There is no fee, and you must apply yourself: no agent is needed.'],
+  hi:['पहले अपने व्यवसाय को प्राइवेट लिमिटेड कंपनी, LLP, साझेदारी फ़र्म या सहकारी समिति के रूप में बनाएँ और उसका पैन लें। एकल स्वामी को पहले इनमें से कोई एक बनाना होगा।',
+   'startupindia.gov.in खोलकर "Get Recognised" दबाएँ, या सीधे nsws.gov.in (राष्ट्रीय एकल खिड़की प्रणाली) पर जाएँ।',
+   'NSWS पर निवेशक खाता (Investor Account) नहीं है तो बनाएँ और लॉग-इन करें।',
+   'डैशबोर्ड पर "Add Approvals", फिर "Central Approvals" चुनें, "Registration as a Startup" खोजकर जोड़ें।',
+   'आवेदन भरें और माँगे गए दस्तावेज़ लगाएँ। आपके विचार में क्या नया है, सरल और ईमानदार शब्दों में लिखें।',
+   'जमा करें और आवेदन संख्या नोट करें। अधिकारी प्रश्न पूछें तो जल्दी उत्तर दें।',
+   'स्वीकृति पर DPIIT मान्यता प्रमाणपत्र मिलता है। उसे सुरक्षित रखें: बैंक और सरकारी पोर्टल माँग सकते हैं।',
+   'सहायता: आधिकारिक पृष्ठ के अनुसार स्टार्टअप इंडिया हेल्पलाइन 1800 115 565 (सुबह 10 से शाम 5:30) है। कोई शुल्क नहीं है, और आवेदन स्वयं करना है: एजेंट की ज़रूरत नहीं।'],
+  pa:['ਪਹਿਲਾਂ ਆਪਣੇ ਕਾਰੋਬਾਰ ਨੂੰ ਪ੍ਰਾਈਵੇਟ ਲਿਮਟਿਡ ਕੰਪਨੀ, LLP, ਭਾਈਵਾਲੀ ਫ਼ਰਮ ਜਾਂ ਸਹਿਕਾਰੀ ਸਭਾ ਵਜੋਂ ਬਣਾਓ ਅਤੇ ਉਸ ਦਾ ਪੈਨ ਲਓ। ਇਕੱਲ ਮਾਲਕ ਨੂੰ ਪਹਿਲਾਂ ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਇੱਕ ਬਣਾਉਣਾ ਪਵੇਗਾ।',
+   'startupindia.gov.in ਖੋਲ੍ਹ ਕੇ "Get Recognised" ਦਬਾਓ, ਜਾਂ ਸਿੱਧਾ nsws.gov.in (ਰਾਸ਼ਟਰੀ ਸਿੰਗਲ ਵਿੰਡੋ ਸਿਸਟਮ) ਤੇ ਜਾਓ।',
+   'NSWS ਤੇ ਨਿਵੇਸ਼ਕ ਖਾਤਾ (Investor Account) ਨਹੀਂ ਹੈ ਤਾਂ ਬਣਾਓ ਅਤੇ ਲੌਗ-ਇਨ ਕਰੋ।',
+   'ਡੈਸ਼ਬੋਰਡ ਤੇ "Add Approvals", ਫਿਰ "Central Approvals" ਚੁਣੋ, "Registration as a Startup" ਲੱਭ ਕੇ ਜੋੜੋ।',
+   'ਅਰਜ਼ੀ ਭਰੋ ਅਤੇ ਮੰਗੇ ਗਏ ਦਸਤਾਵੇਜ਼ ਲਗਾਓ। ਤੁਹਾਡੇ ਵਿਚਾਰ ਵਿੱਚ ਕੀ ਨਵਾਂ ਹੈ, ਸਰਲ ਅਤੇ ਇਮਾਨਦਾਰ ਸ਼ਬਦਾਂ ਵਿੱਚ ਲਿਖੋ।',
+   'ਜਮ੍ਹਾਂ ਕਰੋ ਅਤੇ ਅਰਜ਼ੀ ਨੰਬਰ ਨੋਟ ਕਰੋ। ਅਧਿਕਾਰੀ ਸਵਾਲ ਪੁੱਛਣ ਤਾਂ ਜਲਦੀ ਜਵਾਬ ਦਿਓ।',
+   'ਮਨਜ਼ੂਰੀ ਤੇ DPIIT ਮਾਨਤਾ ਸਰਟੀਫ਼ਿਕੇਟ ਮਿਲਦਾ ਹੈ। ਇਸ ਨੂੰ ਸੰਭਾਲ ਕੇ ਰੱਖੋ: ਬੈਂਕ ਅਤੇ ਸਰਕਾਰੀ ਪੋਰਟਲ ਮੰਗ ਸਕਦੇ ਹਨ।',
+   'ਮਦਦ: ਅਧਿਕਾਰਤ ਪੰਨੇ ਮੁਤਾਬਕ ਸਟਾਰਟਅੱਪ ਇੰਡੀਆ ਹੈਲਪਲਾਈਨ 1800 115 565 (ਸਵੇਰੇ 10 ਤੋਂ ਸ਼ਾਮ 5:30) ਹੈ। ਕੋਈ ਫ਼ੀਸ ਨਹੀਂ ਹੈ, ਅਤੇ ਅਰਜ਼ੀ ਆਪ ਦੇਣੀ ਹੈ: ਏਜੰਟ ਦੀ ਲੋੜ ਨਹੀਂ।']}},
+ {id:'safter',ic:'🎯',n:{en:'Start-up: benefits and what next',hi:'स्टार्टअप: लाभ और आगे क्या',pa:'ਸਟਾਰਟਅੱਪ: ਲਾਭ ਅਤੇ ਅੱਗੇ ਕੀ'},p:{
+  en:['Once recognised, you may apply for the income tax exemption (Section 80-IAC) if you are a Private Limited company or LLP incorporated after 1 April 2016. It is a separate application with its own conditions.',
+   'Other benefits listed by Startup India: self-certification of some labour and environment laws, fast-tracked patent examination with an 80% rebate on filing fees, and relaxed rules for government tenders on GeM.',
+   'Recognition is not a loan and does not guarantee finance. A bank still checks your project and your repayment capacity: use the Project Report in this app to prepare it.',
+   'If you also want MSME loan benefits, register on Udyam as well.'],
+  hi:['मान्यता मिलने पर, यदि आप 1 अप्रैल 2016 के बाद बनी प्राइवेट लिमिटेड कंपनी या LLP हैं तो आयकर छूट (धारा 80-IAC) के लिए आवेदन कर सकते हैं। यह अलग आवेदन है और इसकी अपनी शर्तें हैं।',
+   'स्टार्टअप इंडिया द्वारा बताए अन्य लाभ: कुछ श्रम व पर्यावरण कानूनों का स्व-प्रमाणन, पेटेंट की तेज़ जाँच और फ़ाइलिंग शुल्क में 80% छूट, और GeM पर सरकारी निविदाओं में ढील।',
+   'मान्यता ऋण नहीं है और वित्त की गारंटी नहीं देती। बैंक फिर भी आपकी परियोजना और चुकाने की क्षमता जाँचता है: उसे तैयार करने के लिए इस ऐप की परियोजना रिपोर्ट इस्तेमाल करें।',
+   'MSME ऋण लाभ भी चाहिए तो उद्यम पर भी पंजीकरण करें।'],
+  pa:['ਮਾਨਤਾ ਮਿਲਣ ਤੇ, ਜੇ ਤੁਸੀਂ 1 ਅਪ੍ਰੈਲ 2016 ਤੋਂ ਬਾਅਦ ਬਣੀ ਪ੍ਰਾਈਵੇਟ ਲਿਮਟਿਡ ਕੰਪਨੀ ਜਾਂ LLP ਹੋ ਤਾਂ ਇਨਕਮ ਟੈਕਸ ਛੋਟ (ਧਾਰਾ 80-IAC) ਲਈ ਅਰਜ਼ੀ ਦੇ ਸਕਦੇ ਹੋ। ਇਹ ਵੱਖਰੀ ਅਰਜ਼ੀ ਹੈ ਅਤੇ ਇਸ ਦੀਆਂ ਆਪਣੀਆਂ ਸ਼ਰਤਾਂ ਹਨ।',
+   'ਸਟਾਰਟਅੱਪ ਇੰਡੀਆ ਵੱਲੋਂ ਦੱਸੇ ਹੋਰ ਲਾਭ: ਕੁਝ ਕਿਰਤ ਤੇ ਵਾਤਾਵਰਨ ਕਾਨੂੰਨਾਂ ਦੀ ਸਵੈ-ਪ੍ਰਮਾਣਿਕਤਾ, ਪੇਟੈਂਟ ਦੀ ਤੇਜ਼ ਜਾਂਚ ਅਤੇ ਫ਼ਾਈਲਿੰਗ ਫ਼ੀਸ ਵਿੱਚ 80% ਛੋਟ, ਅਤੇ GeM ਤੇ ਸਰਕਾਰੀ ਟੈਂਡਰਾਂ ਵਿੱਚ ਢਿੱਲ।',
+   'ਮਾਨਤਾ ਕਰਜ਼ਾ ਨਹੀਂ ਹੈ ਅਤੇ ਵਿੱਤ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਦਿੰਦੀ। ਬੈਂਕ ਫਿਰ ਵੀ ਤੁਹਾਡਾ ਪ੍ਰੋਜੈਕਟ ਅਤੇ ਮੋੜਨ ਦੀ ਸਮਰੱਥਾ ਜਾਂਚਦਾ ਹੈ: ਉਸ ਨੂੰ ਤਿਆਰ ਕਰਨ ਲਈ ਇਸ ਐਪ ਦੀ ਪ੍ਰੋਜੈਕਟ ਰਿਪੋਰਟ ਵਰਤੋ।',
+   'ਜੇ MSME ਕਰਜ਼ਾ ਲਾਭ ਵੀ ਚਾਹੀਦੇ ਹਨ ਤਾਂ ਉਦਯਮ ਤੇ ਵੀ ਰਜਿਸਟਰ ਕਰੋ।']}},
+ {id:'other',ic:'📑',n:{en:'Other registrations you may need',hi:'अन्य पंजीकरण जो चाहिए हो सकते हैं',pa:'ਹੋਰ ਰਜਿਸਟ੍ਰੇਸ਼ਨਾਂ ਜੋ ਚਾਹੀਦੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ'},p:{
+  en:['GST registration: needed above certain turnover limits and for some kinds of business or inter-state sale. Ask a CA or check the GST portal for the current limit.',
+   'Shop and establishment registration or a trade licence from your local municipality or panchayat.',
+   'FSSAI licence or registration for food businesses.',
+   'Professional tax, pollution or factory licences apply to some activities and states.',
+   'Requirements differ by state and activity. The District Industries Centre (DIC) can give you a list for your business.'],
+  hi:['GST पंजीकरण: कुछ टर्नओवर सीमा से ऊपर और कुछ प्रकार के व्यवसाय या अंतर-राज्यीय बिक्री के लिए ज़रूरी। मौजूदा सीमा CA से पूछें या GST पोर्टल पर देखें।',
+   'दुकान एवं प्रतिष्ठान पंजीकरण या अपने नगर निकाय/पंचायत से ट्रेड लाइसेंस।',
+   'खाद्य व्यवसाय के लिए FSSAI लाइसेंस या पंजीकरण।',
+   'व्यावसायिक कर, प्रदूषण या फ़ैक्टरी लाइसेंस कुछ गतिविधियों और राज्यों में लागू होते हैं।',
+   'आवश्यकताएँ राज्य और गतिविधि के अनुसार अलग हैं। ज़िला उद्योग केंद्र (DIC) आपके व्यवसाय की सूची दे सकता है।'],
+  pa:['GST ਰਜਿਸਟ੍ਰੇਸ਼ਨ: ਕੁਝ ਟਰਨਓਵਰ ਹੱਦ ਤੋਂ ਉੱਪਰ ਅਤੇ ਕੁਝ ਕਿਸਮ ਦੇ ਕਾਰੋਬਾਰ ਜਾਂ ਅੰਤਰ-ਰਾਜੀ ਵਿਕਰੀ ਲਈ ਜ਼ਰੂਰੀ। ਮੌਜੂਦਾ ਹੱਦ CA ਤੋਂ ਪੁੱਛੋ ਜਾਂ GST ਪੋਰਟਲ ਤੇ ਵੇਖੋ।',
+   'ਦੁਕਾਨ ਅਤੇ ਅਦਾਰਾ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਜਾਂ ਆਪਣੀ ਨਗਰ ਪਾਲਿਕਾ/ਪੰਚਾਇਤ ਤੋਂ ਟਰੇਡ ਲਾਇਸੈਂਸ।',
+   'ਖਾਣ-ਪੀਣ ਦੇ ਕਾਰੋਬਾਰ ਲਈ FSSAI ਲਾਇਸੈਂਸ ਜਾਂ ਰਜਿਸਟ੍ਰੇਸ਼ਨ।',
+   'ਪੇਸ਼ੇਵਰ ਟੈਕਸ, ਪ੍ਰਦੂਸ਼ਣ ਜਾਂ ਫ਼ੈਕਟਰੀ ਲਾਇਸੈਂਸ ਕੁਝ ਗਤੀਵਿਧੀਆਂ ਅਤੇ ਰਾਜਾਂ ਵਿੱਚ ਲਾਗੂ ਹੁੰਦੇ ਹਨ।',
+   'ਲੋੜਾਂ ਰਾਜ ਅਤੇ ਗਤੀਵਿਧੀ ਮੁਤਾਬਕ ਵੱਖਰੀਆਂ ਹਨ। ਜ਼ਿਲ੍ਹਾ ਉਦਯੋਗ ਕੇਂਦਰ (DIC) ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦੀ ਸੂਚੀ ਦੇ ਸਕਦਾ ਹੈ।']}},
+ {id:'safe',ic:'🛡️',n:{en:'Stay safe: fake sites and agents',hi:'सावधान: नकली साइटें और एजेंट',pa:'ਸਾਵਧਾਨ: ਨਕਲੀ ਸਾਈਟਾਂ ਅਤੇ ਏਜੰਟ'},p:{
+  en:['Use only the official addresses: udyamregistration.gov.in, startupindia.gov.in and nsws.gov.in. Type them yourself; do not click links sent on WhatsApp or SMS.',
+   'Udyam registration has no government fee, and DPIIT recognition has no fee. If a site asks for payment for the certificate itself, stop.',
+   'Never share an OTP, an Aadhaar photo or a bank PIN with anyone who is "helping" you. The OTP goes only on the official page, typed by you or in front of you.',
+   'Keep a copy of every certificate and note the login details you used.',
+   'These details were checked against official pages in November 2026. Portals and rules change, so confirm on the portal.'],
+  hi:['केवल आधिकारिक पते उपयोग करें: udyamregistration.gov.in, startupindia.gov.in और nsws.gov.in। इन्हें स्वयं टाइप करें; व्हाट्सऐप या SMS में आए लिंक पर क्लिक न करें।',
+   'उद्यम पंजीकरण का कोई सरकारी शुल्क नहीं है, और DPIIT मान्यता का भी नहीं। कोई साइट प्रमाणपत्र के लिए ही भुगतान माँगे तो रुक जाएँ।',
+   '"मदद" करने वाले किसी को भी ओटीपी, आधार की फ़ोटो या बैंक पिन न दें। ओटीपी केवल आधिकारिक पृष्ठ पर, आपके या आपके सामने टाइप किया जाए।',
+   'हर प्रमाणपत्र की प्रति रखें और उपयोग किए लॉग-इन विवरण नोट करें।',
+   'ये विवरण नवंबर 2026 में आधिकारिक पृष्ठों से मिलाए गए थे। पोर्टल और नियम बदलते हैं, इसलिए पोर्टल पर पुष्टि करें।'],
+  pa:['ਸਿਰਫ਼ ਅਧਿਕਾਰਤ ਪਤੇ ਵਰਤੋ: udyamregistration.gov.in, startupindia.gov.in ਅਤੇ nsws.gov.in। ਇਹ ਆਪ ਟਾਈਪ ਕਰੋ; ਵਟਸਐਪ ਜਾਂ SMS ਵਿੱਚ ਆਏ ਲਿੰਕ ਤੇ ਕਲਿੱਕ ਨਾ ਕਰੋ।',
+   'ਉਦਯਮ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਦੀ ਕੋਈ ਸਰਕਾਰੀ ਫ਼ੀਸ ਨਹੀਂ ਹੈ, ਅਤੇ DPIIT ਮਾਨਤਾ ਦੀ ਵੀ ਨਹੀਂ। ਕੋਈ ਸਾਈਟ ਸਰਟੀਫ਼ਿਕੇਟ ਲਈ ਹੀ ਭੁਗਤਾਨ ਮੰਗੇ ਤਾਂ ਰੁਕ ਜਾਓ।',
+   '"ਮਦਦ" ਕਰਨ ਵਾਲੇ ਕਿਸੇ ਨੂੰ ਵੀ ਓਟੀਪੀ, ਆਧਾਰ ਦੀ ਫ਼ੋਟੋ ਜਾਂ ਬੈਂਕ ਪਿੰਨ ਨਾ ਦਿਓ। ਓਟੀਪੀ ਸਿਰਫ਼ ਅਧਿਕਾਰਤ ਪੰਨੇ ਤੇ, ਤੁਹਾਡੇ ਜਾਂ ਤੁਹਾਡੇ ਸਾਹਮਣੇ ਟਾਈਪ ਕੀਤਾ ਜਾਵੇ।',
+   'ਹਰ ਸਰਟੀਫ਼ਿਕੇਟ ਦੀ ਕਾਪੀ ਰੱਖੋ ਅਤੇ ਵਰਤੇ ਲੌਗ-ਇਨ ਵੇਰਵੇ ਨੋਟ ਕਰੋ।',
+   'ਇਹ ਵੇਰਵੇ ਨਵੰਬਰ 2026 ਵਿੱਚ ਅਧਿਕਾਰਤ ਪੰਨਿਆਂ ਨਾਲ ਮਿਲਾਏ ਗਏ ਸਨ। ਪੋਰਟਲ ਅਤੇ ਨਿਯਮ ਬਦਲਦੇ ਹਨ, ਇਸ ਲਈ ਪੋਰਟਲ ਤੇ ਪੁਸ਼ਟੀ ਕਰੋ।']}}
+];
+function rgL(){ return SLANG==='pa'?'pa':SLANG==='hi'?'hi':'en'; }
+function rgT(k){ return REG_UI[k][rgL()]; }
+function renderReg(){
+  sarNav(renderReg, renderHub, REG_UI.title[rgL()]);
+  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><h2>🪪 ${esc(rgT('title'))}</h2><p>${esc(rgT('intro'))}</p>
+   <div class="btnrow"><button class="btn gold" onclick="SAR.rg='which';renderRegCur()">▶ ${esc(rgT('start'))}</button></div></div>
+   <div class="card"><div class="sar-tiles">${REG_SECS.map((s,i)=>`<button class="sar-tile" data-rg="${s.id}" onclick="SAR.rg='${s.id}';renderRegCur()"><span class="ic">${s.ic}</span><span><b>${i+1}. ${esc(s.n[rgL()])}</b></span></button>`).join('')}</div></div>
+   <div class="card small"><div class="sar-note">${esc(rgT('note'))}</div></div>`;
+}
+function renderRegCur(){
+  sarNav(renderRegCur, renderReg, REG_UI.title[rgL()]);
+  const L=rgL(), i=Math.max(0,REG_SECS.findIndex(s=>s.id===SAR.rg)), s=REG_SECS[i];
+  const links=(s.links||[]).map(k=>`<a class="btn secondary" href="${esc(REG_LINKS[k])}" target="_blank" rel="noopener noreferrer">🔗 ${esc(REG_LINKS[k].replace(/^https?:\/\/(www\.)?/,''))}</a>`).join(' ');
+  const nx=REG_SECS[(i+1)%REG_SECS.length], pv=REG_SECS[(i+REG_SECS.length-1)%REG_SECS.length];
+  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><h2>${s.ic} ${i+1}. ${esc(s.n[L])}</h2><ol class="ft-list">${s.p[L].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${links?`<p>${links}</p><p class="small muted">${esc(rgT('open'))}</p>`:''}</div>
+   <div class="btnrow"><button class="btn secondary" onclick="SAR.rg='${pv.id}';renderRegCur()">← ${esc(rgT('prev'))}</button><button class="btn gold" onclick="SAR.rg='${nx.id}';renderRegCur()">${esc(rgT('next'))} →</button></div>
+   <div class="card small"><div class="sar-note">${esc(rgT('note'))}</div></div>`;
+}
+
 /* ---------- SAARTHI: Check your credit (CIBIL) score free — its own menu (English, Hindi, Punjabi) ----------
    Content moved out of "After the Loan". Built from the AF 'score' part: item 0 = what a score is, 1 Google Pay, 2 PhonePe, 3 Paytm,
    4-5 menu changes and the free yearly report, 6-8 after you see it, 9 safety. App menus change often; the text says so. */
@@ -9191,6 +9408,7 @@ function kbIndex(){
   const sec=(arr,menu,tk)=>arr.forEach(s=>{ const t=s.n[lc]||s.n.en, items=(s.p&&(s.p[lc]||s.p.en))||[]; items.forEach(x=>out.push({t,b:x,m:kbMenu(tk),tok:kbTok(t+' '+x)})); });
   if(typeof FL!=='undefined') sec(FL,'','tFinLit');
   if(typeof AF_SECS!=='undefined') AF_SECS.filter(s=>s.p).forEach(s=>{ const t=s.n[lc], items=s.p[lc]; items.forEach(x=>out.push({t,b:x,m:kbMenu('tAfter'),tok:kbTok(t+' '+x)})); });
+  if(typeof REG_SECS!=='undefined') REG_SECS.forEach(s=>{ const t=s.n[lc]; s.p[lc].forEach(x=>out.push({t,b:x,m:kbMenu('tReg'),tok:kbTok(t+' '+x)})); });
   if(typeof SC_SECS!=='undefined') SC_SECS.forEach(s=>{ const t=s.n[lc]; s.p[lc].forEach(x=>out.push({t,b:x,m:kbMenu('tScore'),tok:kbTok(t+' '+x)})); });
   if(typeof FR_SCAMS!=='undefined') FR_SCAMS.forEach(c=>{ const t=c[2][lc]; out.push({t,b:c[3][lc]+' '+c[4][lc],m:kbMenu('tFraud'),tok:kbTok(t+' '+c[3][lc]+' '+c[4][lc])}); });
   if(typeof LEARN!=='undefined') LEARN.forEach(s=>{ const t=(s.n[lc]||s.n.en); const arr=(L===2&&typeof LEARN_PA!=='undefined'&&LEARN_PA[s.id]&&LEARN_PA[s.id].t)||s.t[lc]||s.t.en; (Array.isArray(arr)?arr:[]).forEach(x=>out.push({t,b:x,m:kbMenu('tLearn'),tok:kbTok(t+' '+x)})); });
@@ -9565,11 +9783,11 @@ function sarHelpWrap(name,key){
   Object.defineProperty(w,'name',{value:name});
   window[name]=w; SAR_HELP_OF.set(w,key);
 }
-[['renderIdeas','ideas'],['renderPlanGuide','plan'],['renderTools','tools'],['renderMentor','mentor'],['renderVsList','vs'],['renderHealth','health'],['renderGrowth','growth'],['renderLearn','learn'],['renderSchemes','schemes'],['renderGlossary','gloss'],['renderMantras','mantra'],['renderFirstTime','first'],['renderFinLit','finlit'],['renderFraud','fraud'],['renderAfter','after'],['renderScore','score'],['renderScoreCur','score'],['renderQuizHome','quiz'],['renderQuizRun','quiz'],['renderQuizResult','quiz'],['renderBackup','backup'],['renderIntegrate','integ'],['renderRoleHomeCur','hub']].forEach(a=>sarHelpWrap(a[0],a[1]));
+[['renderIdeas','ideas'],['renderPlanGuide','plan'],['renderTools','tools'],['renderMentor','mentor'],['renderVsList','vs'],['renderHealth','health'],['renderGrowth','growth'],['renderLearn','learn'],['renderSchemes','schemes'],['renderGlossary','gloss'],['renderMantras','mantra'],['renderFirstTime','first'],['renderFinLit','finlit'],['renderFraud','fraud'],['renderAfter','after'],['renderScore','score'],['renderScoreCur','score'],['renderReg','reg'],['renderRegCur','reg'],['renderQuizHome','quiz'],['renderQuizRun','quiz'],['renderQuizResult','quiz'],['renderBackup','backup'],['renderIntegrate','integ'],['renderRoleHomeCur','hub']].forEach(a=>sarHelpWrap(a[0],a[1]));
 /* sub-screens: help key of their parent module */
 function sarHelpKeyFor(r){
   if(SAR_HELP_OF.has(r)) return SAR_HELP_OF.get(r);
-  const m=new Map([[renderCalcCur,'tools'],[renderIdeaCur,'ideas'],[renderPlanCur,'plan'],[renderGrowthCur,'growth'],[renderLearnCur,'learn'],[renderSchemeCur,'schemes'],[renderGlossary,'gloss'],[renderVsStep,'vs'],[renderMentorGuided,'mentor'],[renderMentorResult,'mentor'],[renderMentorChat,'mentor'],[renderMentorConfig,'mentor'],[renderDashboard,'report'],[renderMantraCur,'mantra'],[renderFirstTimeCur,'first'],[renderFinLitCur,'finlit'],[renderFraudCur,'fraud'],[renderAfterCur,'after'],[renderScore,'score'],[renderScoreCur,'score'],[renderQuizRun,'quiz'],[renderQuizResult,'quiz']]);
+  const m=new Map([[renderCalcCur,'tools'],[renderIdeaCur,'ideas'],[renderPlanCur,'plan'],[renderGrowthCur,'growth'],[renderLearnCur,'learn'],[renderSchemeCur,'schemes'],[renderGlossary,'gloss'],[renderVsStep,'vs'],[renderMentorGuided,'mentor'],[renderMentorResult,'mentor'],[renderMentorChat,'mentor'],[renderMentorConfig,'mentor'],[renderDashboard,'report'],[renderMantraCur,'mantra'],[renderFirstTimeCur,'first'],[renderFinLitCur,'finlit'],[renderFraudCur,'fraud'],[renderAfterCur,'after'],[renderScore,'score'],[renderScoreCur,'score'],[renderReg,'reg'],[renderRegCur,'reg'],[renderQuizRun,'quiz'],[renderQuizResult,'quiz']]);
   return m.get(r)||'hub';
 }
 let _sarVidUrl=null, _sarVidCache={}, _sarVidLang='en', _sarVoiceOn=false, _sarShot=-1;
@@ -9608,7 +9826,7 @@ function renderSarHelp(key,lang){
   _sarVidUrl=sarVidBlob(_sarVidLang);
   const ch=(typeof SAR_VID_CH!=='undefined'?SAR_VID_CH:[]);
   const cur=ch.find(c=>c[0]===SAR.helpKey);
-  const SAR_HELP_ORDER=['hub','first','ideas','plan','learn','finlit','tools','report','schemes','mentor','vs','after','score','health','growth','fraud','quiz','practice','gloss','mantra','backup','integ','help']; const mods=Object.keys(SAR_HELP).sort((a,b)=>{const x=SAR_HELP_ORDER.indexOf(a),y=SAR_HELP_ORDER.indexOf(b);return (x<0?99:x)-(y<0?99:y);});
+  const SAR_HELP_ORDER=['hub','first','reg','ideas','plan','learn','finlit','tools','report','schemes','mentor','vs','after','score','health','growth','fraud','quiz','practice','gloss','mantra','backup','integ','help']; const mods=Object.keys(SAR_HELP).sort((a,b)=>{const x=SAR_HELP_ORDER.indexOf(a),y=SAR_HELP_ORDER.indexOf(b);return (x<0?99:x)-(y<0?99:y);});
   document.getElementById('mainArea').innerHTML=`<div class="card"><h2>🎬 ${TP('Help & video tutorial','सहायता व वीडियो ट्यूटोरियल','ਮਦਦ ਅਤੇ ਵੀਡੀਓ ਟਿਊਟੋਰਿਅਲ')}</h2>
   <div class="btnrow">${SAR_LANGS.map(x=>x[0]).filter(l=>SAR_VID_CAP[l]).map(l=>`<button class="btn ${l===_sarVidLang?'gold':'secondary'}" onclick="renderSarHelp('${SAR.helpKey}','${l}')">${(SAR_LANGS.find(x=>x[0]===l)||[l,l])[1]}</button>`).join('')}</div>
   ${_sarVidUrl?`<video id="sarVid" controls playsinline preload="metadata" style="width:100%;max-height:70vh;border-radius:8px;background:#000" src="${_sarVidUrl}"${cur?` onloadedmetadata="this.currentTime=${cur[1]}"`:''}></video>`:`<p class="mismatch">${TP('Video not available.','वीडियो उपलब्ध नहीं।','ਵੀਡੀਓ ਉਪਲਬਧ ਨਹੀਂ।')}</p>`}
@@ -9711,6 +9929,19 @@ Object.keys(SAR_HELP_PA).forEach(k=>{ if(SAR_HELP[k]){ SAR_HELP[k].pa=SAR_HELP_P
   en:'When a project falls below the indicative norms (DSCR under 1.25, a loss in Year 1, current ratio under 1.33, TOL/TNW above 4 and similar), the app shows a pop-up with each reason in plain words. Press 🔊 to hear them, use Fix it where offered, or continue anyway, but expect the banker to ask. In Practice mode the pop-up comes as soon as your loan or sales figures push a benchmark below the norm. The norms are indicative; the bank decides.',
   hi:'जब कोई परियोजना संकेतात्मक मानकों से नीचे होती है (डीएससीआर 1.25 से कम, पहले वर्ष में हानि, चालू अनुपात 1.33 से कम, TOL/TNW 4 से अधिक आदि), तो ऐप हर कारण सरल शब्दों में पॉप-अप में दिखाता है। 🔊 दबाकर सुनें, जहाँ "ठीक करें" हो उसे आज़माएँ, या आगे बढ़ें, पर बैंकर यही पूछेगा। अभ्यास मोड में ऋण या बिक्री के आँकड़े किसी मानक को नीचे ले जाते ही पॉप-अप आ जाता है। मानक संकेतात्मक हैं; निर्णय बैंक का है।'});
 })();
+
+(function(){
+ SAR_HELP.reg={ic:'🪪',n:['Register: Udyam & Start-up','पंजीकरण: उद्यम व स्टार्टअप'],
+  en:['Udyam Registration is the free government registration for micro, small and medium enterprises. Most small businesses and SHG micro-enterprises need only this.','Start-up (DPIIT) recognition is for new, innovative businesses formed as a company, LLP, partnership firm or cooperative society.','Each guide lists what to keep ready, the steps on the official portal, and what to do afterwards. Press Listen to hear any part.','Use only the official sites, never pay for the certificate itself, and never share your OTP. Confirm current rules on the portal.'],
+  hi:['उद्यम पंजीकरण सूक्ष्म, लघु व मध्यम उद्यमों का मुफ़्त सरकारी पंजीकरण है। अधिकतर छोटे व्यवसायों और SHG के सूक्ष्म उद्यमों को केवल यही चाहिए।','स्टार्टअप (DPIIT) मान्यता कंपनी, LLP, साझेदारी फ़र्म या सहकारी समिति के रूप में बने नए, नवाचारी व्यवसायों के लिए है।','हर गाइड में बताया है कि क्या तैयार रखें, आधिकारिक पोर्टल पर कदम क्या हैं और बाद में क्या करें। कोई भी भाग सुनने के लिए सुनें दबाएँ।','केवल आधिकारिक साइट उपयोग करें, प्रमाणपत्र के लिए कभी भुगतान न करें और ओटीपी कभी साझा न करें। मौजूदा नियम पोर्टल पर जाँचें।']};
+ try{ if(typeof SAR_HELP_PA!=='undefined') SAR_HELP_PA.reg={n:'ਰਜਿਸਟ੍ਰੇਸ਼ਨ: ਉਦਯਮ ਤੇ ਸਟਾਰਟਅੱਪ',t:['ਉਦਯਮ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਸੂਖਮ, ਲਘੂ ਅਤੇ ਮੱਧਮ ਉੱਦਮਾਂ ਦੀ ਮੁਫ਼ਤ ਸਰਕਾਰੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਹੈ। ਵਧੇਰੇ ਛੋਟੇ ਕਾਰੋਬਾਰਾਂ ਅਤੇ SHG ਦੇ ਸੂਖਮ ਉੱਦਮਾਂ ਨੂੰ ਸਿਰਫ਼ ਇਹੀ ਚਾਹੀਦੀ ਹੈ।','ਸਟਾਰਟਅੱਪ (DPIIT) ਮਾਨਤਾ ਕੰਪਨੀ, LLP, ਭਾਈਵਾਲੀ ਫ਼ਰਮ ਜਾਂ ਸਹਿਕਾਰੀ ਸਭਾ ਵਜੋਂ ਬਣੇ ਨਵੇਂ, ਨਵੀਨਤਾ ਵਾਲੇ ਕਾਰੋਬਾਰਾਂ ਲਈ ਹੈ।','ਹਰ ਗਾਈਡ ਵਿੱਚ ਦੱਸਿਆ ਹੈ ਕਿ ਕੀ ਤਿਆਰ ਰੱਖੋ, ਅਧਿਕਾਰਤ ਪੋਰਟਲ ਤੇ ਕਦਮ ਕੀ ਹਨ ਅਤੇ ਬਾਅਦ ਵਿੱਚ ਕੀ ਕਰੋ। ਕੋਈ ਵੀ ਹਿੱਸਾ ਸੁਣਨ ਲਈ ਸੁਣੋ ਦਬਾਓ।','ਸਿਰਫ਼ ਅਧਿਕਾਰਤ ਸਾਈਟਾਂ ਵਰਤੋ, ਸਰਟੀਫ਼ਿਕੇਟ ਲਈ ਕਦੇ ਭੁਗਤਾਨ ਨਾ ਕਰੋ ਅਤੇ ਓਟੀਪੀ ਕਦੇ ਸਾਂਝਾ ਨਾ ਕਰੋ। ਮੌਜੂਦਾ ਨਿਯਮ ਪੋਰਟਲ ਤੇ ਜਾਂਚੋ।']}; SAR_HELP.reg.pa=SAR_HELP_PA.reg.t; SAR_HELP.reg.n[2]=SAR_HELP_PA.reg.n; }catch(e){}
+ MENTOR_KB.push({kw:['udyam','udhyam','udyog aadhaar','msme registration','msme certificate','उद्यम','उद्योग आधार','ਉਦਯਮ'],
+  en:'Udyam Registration is the free government registration for micro, small and medium enterprises, done online at udyamregistration.gov.in with your Aadhaar-linked mobile, PAN and (if you have it) GSTIN. No documents are normally uploaded. Banks and schemes often ask for the certificate. Never pay anyone for the certificate itself. See the Register: Udyam & Start-up menu for the steps.',
+  hi:'उद्यम पंजीकरण सूक्ष्म, लघु व मध्यम उद्यमों का मुफ़्त सरकारी पंजीकरण है, जो udyamregistration.gov.in पर आधार से जुड़े मोबाइल, पैन और (यदि हो) GSTIN से ऑनलाइन होता है। आम तौर पर दस्तावेज़ अपलोड नहीं होते। बैंक और योजनाएँ अक्सर प्रमाणपत्र माँगते हैं। प्रमाणपत्र के लिए किसी को पैसे न दें। कदम देखने के लिए पंजीकरण: उद्यम व स्टार्टअप मेन्यू खोलें।'});
+ MENTOR_KB.push({kw:['startup','start-up','start up','dpiit','startup india','स्टार्टअप','स्टार्ट-अप','ਸਟਾਰਟਅੱਪ'],
+  en:'Start-up recognition (DPIIT) is for a new business that is innovating or improving a product, service or process and is formed as a Private Limited company, LLP, partnership firm or cooperative society, within 10 years of incorporation (20 for DeepTech) and with turnover below ₹200 crore (₹300 crore for DeepTech). You apply on the NSWS or Startup India portal; there is no fee. A sole proprietor shop usually needs only Udyam. See the Register: Udyam & Start-up menu for the steps, and confirm current rules on the portal.',
+  hi:'स्टार्टअप मान्यता (DPIIT) ऐसे नए व्यवसाय के लिए है जो उत्पाद, सेवा या प्रक्रिया में नवाचार या सुधार कर रहा हो और प्राइवेट लिमिटेड कंपनी, LLP, साझेदारी फ़र्म या सहकारी समिति के रूप में निगमन से 10 वर्ष के भीतर (डीपटेक के लिए 20) बना हो, और टर्नओवर ₹200 करोड़ से कम (डीपटेक ₹300 करोड़) हो। आवेदन NSWS या स्टार्टअप इंडिया पोर्टल पर होता है; कोई शुल्क नहीं। एकल स्वामित्व की दुकान को आम तौर पर केवल उद्यम चाहिए। कदम पंजीकरण: उद्यम व स्टार्टअप मेन्यू में देखें और मौजूदा नियम पोर्टल पर जाँचें।'});
+})();
 const SAR_VID_CH=[["hub", 8, "Home & roles", "होम और भूमिकाएँ", "ਹੋਮ ਅਤੇ ਰੋਲ"], ["ideas", 30, "Business Idea Explorer", "बिज़नेस आइडिया एक्सप्लोरर", "ਬਿਜ਼ਨਸ ਆਈਡੀਆ ਐਕਸਪਲੋਰਰ"], ["plan", 52, "Planning Guide", "प्लानिंग गाइड", "ਪਲੈਨਿੰਗ ਗਾਈਡ"], ["tools", 62, "Financial Tools", "वित्तीय टूल्स", "ਵਿੱਤੀ ਟੂਲ"], ["vs", 88, "Vitta Sakhi", "वित्त सखी", "ਵਿੱਤ ਸਖੀ"], ["mentor", 116, "AI Business Mentor", "AI बिज़नेस मेंटर", "AI ਬਿਜ਼ਨਸ ਮੈਂਟਰ"], ["health", 149, "Health Check", "हेल्थ चेक", "ਹੈਲਥ ਚੈੱਕ"], ["bench", 166, "Below-norm pop-up & practice", "मानक से नीचे: पॉप-अप व अभ्यास", "ਮਾਪਦੰਡ ਤੋਂ ਹੇਠਾਂ: ਪੌਪ-ਅੱਪ ਤੇ ਅਭਿਆਸ"], ["growth", 211, "Growth Advisor", "ग्रोथ एडवाइज़र", "ਗਰੋਥ ਐਡਵਾਈਜ਼ਰ"], ["learn", 220, "Learning Centre", "लर्निंग सेंटर", "ਲਰਨਿੰਗ ਸੈਂਟਰ"], ["schemes", 229, "Government Schemes", "सरकारी योजनाएँ", "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ"], ["backup", 245, "Backup & Restore", "बैकअप व रिस्टोर", "ਬੈਕਅੱਪ ਅਤੇ ਰੀਸਟੋਰ"], ["integ", 261, "Accounting apps", "लेखा ऐप", "ਲੇਖਾ ਐਪਾਂ"], ["gloss", 275, "Glossary", "शब्दावली", "ਸ਼ਬਦਾਵਲੀ"], ["mantra", 286, "Business Mantras", "बिज़नेस मंत्र", "ਬਿਜ਼ਨਸ ਮੰਤਰ"], ["first", 299, "First-Time Guide", "पहली बार का मार्गदर्शन", "ਪਹਿਲੀ ਵਾਰ ਦਾ ਮਾਰਗਦਰਸ਼ਨ"], ["finlit", 317, "Financial Literacy", "वित्तीय साक्षरता", "ਵਿੱਤੀ ਸਾਖਰਤਾ"], ["fraud", 328, "Fraud Safety", "धोखाधड़ी से सुरक्षा", "ਧੋਖਾਧੜੀ ਤੋਂ ਸੁਰੱਖਿਆ"], ["listen", 358, "Listen button", "सुनें बटन", "ਸੁਣੋ ਬਟਨ"]];
 const SAR_VID_CAP={"en": [[0, 8, "MSME SAARTHI. Your Business Growth Companion. A short tour of the new tools"], [8, 8, "Home. Choose your role: Entrepreneur, SHG Member or Vitta Sakhi."], [16, 14, "Your dashboard. Each role shows only the tools it needs. 🏠 Home returns here; the selector changes language."], [30, 10, "1 · Business Idea Explorer. Browse 21 ideas. Filter by category, then open one."], [40, 12, "Idea details. See investment range, machinery, raw material, market and challenges. Ranges are indicative, not verified."], [52, 10, "2 · Business Planning Guide. Twelve simple steps, from choosing the activity to listing the risks."], [62, 13, "3 · Financial Tools. Ten calculators: project cost, working capital, break-even, profit, cash flow, DSCR, repayment, EMI, ROI, margin."], [75, 13, "EMI calculator. Type the loan amount, rate and years. The result updates at once; Formula and Assumptions are shown below."], [88, 13, "4 · Vitta Sakhi. 13 guided steps. Each step checks what you enter. This is an example: investment and own contribution."], [101, 15, "Repayment check. Shows whether monthly surplus covers the instalment. It assists only; the lender decides the loan."], [116, 13, "5 · AI Business Mentor. Method 1: one question at a time. This guided mode works offline and is rule-based."], [129, 20, "Free chat. Method 2: ask anything. Without an AI service you get an offline help-guide answer, labelled \"not AI\". AI answers are tagged Verified, Assumption or Suggestion."], [149, 17, "6 · Business Health Check. Enter last month's figures. 11 indicators are marked Good, Watch or Weak. There is no overall score; tap one to see its rule."], [166, 15, "Below the norms? A pop-up warns you. If DSCR is under 1.25, Year 1 shows a loss, or the current ratio is under 1.33, a pop-up gives each reason in plain words."], [181, 15, "Tap Fix it to try a suggested change such as a longer tenure. Press the speaker to hear the reasons. You may continue anyway, but expect the banker to ask."], [196, 15, "Practice mode. While a learner enters loan or sales figures, the same pop-up appears the moment a figure takes a benchmark below the norm. Practise fixing it before the banker sees it."], [211, 9, "7 · Growth Advisor. Ten practical topics: pricing, stock, credit to customers, marketing, expansion."], [220, 9, "8 · Learning Centre. Eleven short lessons with examples, in English and Hindi."], [229, 16, "9 · Government Schemes. ✔ means a named official source. \"Not verified\" means the app does not know it. Always confirm on the official website."], [245, 16, "10 · Backup & Restore. Download a backup of all your data. Restore later with Merge or Replace. AI keys are never included."], [261, 14, "11 · Accounting apps. Save links to your Trading, Manufacturing and Service apps. Exchange summary figures by JSON or CSV file."], [275, 11, "Glossary. 75 business and banking words in simple language. Tap a word to read its meaning, or search for it."], [286, 13, "Business Mantras. Seventeen short mantras for success, each with something to try this week, and a mantra of the day."], [299, 18, "First-Time Guide. For new owners and first-time borrowers: readiness check, your first loan step by step, documents, questions for the bank, safety and your first 90 days."], [317, 11, "Financial Literacy. Thirteen short lessons: budget, saving, how to read a loan offer, interest, insurance and digital safety."], [328, 15, "Fraud Safety. Common WhatsApp, UPI and phone scams: how each one looks and what to do. Never share your OTP or PIN."], [343, 15, "If you are cheated. Call your bank at once, then helpline 1930, and report on cybercrime.gov.in. Keep proof. Never pay recovery agents."], [358, 16, "Listen to any screen. Press the Listen button to hear the screen read aloud in English, Hindi or Punjabi. Pause, skip, slow down or stop."], [374, 18, "Your data stays with you. Everything works offline. Nothing is sent anywhere unless you allow it.. Estimates are indicative. The lender decides loans."]], "hi": [[0, 8, "MSME सारथी. आपका बिज़नेस ग्रोथ साथी. नए टूल्स का संक्षिप्त परिचय"], [8, 8, "होम. अपना रोल चुनें: उद्यमी, SHG सदस्य या वित्त सखी।"], [16, 14, "आपका डैशबोर्ड. हर रोल में केवल ज़रूरी टूल दिखते हैं। 🏠 होम यहीं लाता है; भाषा चयनकर्ता से भाषा बदलें।"], [30, 10, "1 · बिज़नेस आइडिया एक्सप्लोरर. 21 आइडिया देखें। श्रेणी से छाँटें, फिर एक खोलें।"], [40, 12, "आइडिया का विवरण. निवेश सीमा, मशीनरी, कच्चा माल, बाज़ार व चुनौतियाँ देखें। सीमाएँ संकेतात्मक हैं, सत्यापित नहीं।"], [52, 10, "2 · बिज़नेस प्लानिंग गाइड. गतिविधि चुनने से जोखिम सूचीबद्ध करने तक बारह सरल चरण।"], [62, 13, "3 · वित्तीय टूल्स. दस कैलकुलेटर: परियोजना लागत, कार्यशील पूँजी, ब्रेक-ईवन, लाभ, कैश फ़्लो, DSCR, चुकौती, EMI, ROI, मार्जिन।"], [75, 13, "EMI कैलकुलेटर. ऋण राशि, दर व वर्ष लिखें। परिणाम तुरंत बदलता है; नीचे सूत्र व मान्यताएँ दिखती हैं।"], [88, 13, "4 · वित्त सखी. 13 निर्देशित चरण। हर चरण आपकी प्रविष्टि जाँचता है। यह उदाहरण है: निवेश व स्वयं का योगदान।"], [101, 15, "चुकौती जाँच. दिखाता है कि मासिक बचत किस्त को पूरा करती है या नहीं। यह केवल सहायता है; ऋण का निर्णय ऋणदाता का है।"], [116, 13, "5 · AI बिज़नेस मेंटर. तरीका 1: एक-एक प्रश्न। यह निर्देशित मोड ऑफ़लाइन व नियम-आधारित है।"], [129, 20, "खुली बातचीत. तरीका 2: कुछ भी पूछें। AI सेवा न हो तो ऑफ़लाइन सहायता-गाइड का उत्तर \"AI नहीं\" लिखकर मिलता है। AI उत्तरों पर Verified, Assumption या Suggestion लिखा होता है।"], [149, 17, "6 · बिज़नेस हेल्थ चेक. पिछले माह के आँकड़े भरें। 11 संकेतक Good, Watch या Weak चिह्नित होते हैं। कुल स्कोर नहीं है; नियम देखने के लिए दबाएँ।"], [166, 15, "मानक से नीचे? पॉप-अप चेतावनी देता है। डीएससीआर 1.25 से कम, पहले वर्ष में हानि, या चालू अनुपात 1.33 से कम हो तो हर कारण सरल शब्दों में बताया जाता है।"], [181, 15, "ठीक करें दबाकर सुझाया बदलाव आज़माएँ, जैसे लंबी अवधि। स्पीकर दबाकर कारण सुनें। आप आगे बढ़ सकते हैं, पर बैंकर यही पूछेगा।"], [196, 15, "अभ्यास मोड। भरा गया ऋण या बिक्री का आँकड़ा जैसे ही किसी मानक को नीचे ले जाता है, वही पॉप-अप तुरंत आता है। बैंकर के देखने से पहले उसे ठीक करना सीखें।"], [211, 9, "7 · ग्रोथ एडवाइज़र. दस व्यावहारिक विषय: मूल्य, स्टॉक, उधार, मार्केटिंग, विस्तार।"], [220, 9, "8 · लर्निंग सेंटर. उदाहरणों सहित ग्यारह छोटे पाठ, अंग्रेज़ी व हिंदी में।"], [229, 16, "9 · सरकारी योजनाएँ. ✔ का अर्थ है नामित आधिकारिक स्रोत। \"सत्यापित नहीं\" का अर्थ है ऐप को ज्ञात नहीं। हमेशा आधिकारिक वेबसाइट पर पुष्टि करें।"], [245, 16, "10 · बैकअप व रिस्टोर. अपने सभी डेटा का बैकअप डाउनलोड करें। बाद में Merge या Replace से रिस्टोर करें। AI कुंजी कभी शामिल नहीं होती।"], [261, 14, "11 · लेखा ऐप. अपने ट्रेडिंग, मैन्युफैक्चरिंग व सर्विस ऐप के लिंक सहेजें। JSON या CSV फ़ाइल से सारांश आँकड़े लें-दें।"], [275, 11, "शब्दावली. 75 व्यापार व बैंकिंग शब्द सरल भाषा में। शब्द दबाकर अर्थ पढ़ें, या खोजें।"], [286, 13, "बिज़नेस मंत्र. सफलता के सत्रह छोटे मंत्र, हर एक के साथ इस हफ़्ते आज़माने की बात, और आज का मंत्र।"], [299, 18, "पहली बार का मार्गदर्शन. नए उद्यमियों व पहली बार ऋण लेने वालों के लिए: तैयारी की जाँच, पहला ऋण चरण-दर-चरण, दस्तावेज़, बैंक से प्रश्न, सुरक्षा और पहले 90 दिन।"], [317, 11, "वित्तीय साक्षरता. तेरह छोटे पाठ: बजट, बचत, ऋण प्रस्ताव कैसे पढ़ें, ब्याज, बीमा और डिजिटल सुरक्षा।"], [328, 15, "धोखाधड़ी से सुरक्षा. आम व्हाट्सऐप, यूपीआई और फ़ोन ठगियाँ: हर एक कैसी दिखती है और क्या करें। ओटीपी या पिन कभी साझा न करें।"], [343, 15, "यदि ठगे जाएँ. तुरंत बैंक को फ़ोन करें, फिर हेल्पलाइन 1930, और cybercrime.gov.in पर रिपोर्ट करें। सबूत रखें। रिकवरी एजेंट को पैसे न दें।"], [358, 16, "किसी भी स्क्रीन को सुनें. स्क्रीन को पढ़कर सुनने के लिए सुनें बटन दबाएँ: अंग्रेज़ी, हिंदी या पंजाबी में। रोकें, आगे बढ़ें, धीमा करें या बंद करें।"], [374, 18, "आपका डेटा आपके पास. सब कुछ ऑफ़लाइन चलता है। आपकी अनुमति के बिना कुछ नहीं भेजा जाता।. अनुमान संकेतात्मक हैं। ऋण का निर्णय ऋणदाता का है।"]], "pa": [[0, 8, "MSME ਸਾਰਥੀ. ਤੁਹਾਡਾ ਕਾਰੋਬਾਰ ਵਿਕਾਸ ਸਾਥੀ. ਨਵੇਂ ਟੂਲਾਂ ਦੀ ਛੋਟੀ ਜਾਣ-ਪਛਾਣ"], [8, 8, "ਹੋਮ. ਆਪਣਾ ਰੋਲ ਚੁਣੋ: ਉੱਦਮੀ, SHG ਮੈਂਬਰ ਜਾਂ ਵਿੱਤ ਸਖੀ।"], [16, 14, "ਤੁਹਾਡਾ ਡੈਸ਼ਬੋਰਡ. ਹਰ ਰੋਲ ਵਿੱਚ ਸਿਰਫ਼ ਲੋੜੀਂਦੇ ਟੂਲ ਦਿਸਦੇ ਹਨ। 🏠 ਹੋਮ ਇੱਥੇ ਵਾਪਸ ਲਿਆਉਂਦਾ ਹੈ; ਭਾਸ਼ਾ ਚੋਣਕਾਰ ਨਾਲ ਭਾਸ਼ਾ ਬਦਲੋ।"], [30, 10, "1 · ਬਿਜ਼ਨਸ ਆਈਡੀਆ ਐਕਸਪਲੋਰਰ. 21 ਆਈਡੀਏ ਵੇਖੋ। ਸ਼੍ਰੇਣੀ ਨਾਲ ਛਾਂਟੋ, ਫਿਰ ਇੱਕ ਖੋਲ੍ਹੋ।"], [40, 12, "ਆਈਡੀਏ ਦਾ ਵੇਰਵਾ. ਨਿਵੇਸ਼ ਹੱਦ, ਮਸ਼ੀਨਰੀ, ਕੱਚਾ ਮਾਲ, ਬਾਜ਼ਾਰ ਅਤੇ ਚੁਣੌਤੀਆਂ ਵੇਖੋ। ਹੱਦਾਂ ਸੰਕੇਤਕ ਹਨ, ਪੜਤਾਲੀਆਂ ਹੋਈਆਂ ਨਹੀਂ।"], [52, 10, "2 · ਬਿਜ਼ਨਸ ਪਲੈਨਿੰਗ ਗਾਈਡ. ਗਤੀਵਿਧੀ ਚੁਣਨ ਤੋਂ ਜੋਖਮ ਲਿਖਣ ਤੱਕ ਬਾਰਾਂ ਸੌਖੇ ਕਦਮ।"], [62, 13, "3 · ਵਿੱਤੀ ਟੂਲ. ਦਸ ਕੈਲਕੁਲੇਟਰ: ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ, ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ, ਬ੍ਰੇਕ-ਈਵਨ, ਮੁਨਾਫ਼ਾ, ਕੈਸ਼ ਫ਼ਲੋ, DSCR, ਮੁੜ-ਅਦਾਇਗੀ, EMI, ROI, ਮਾਰਜਿਨ।"], [75, 13, "EMI ਕੈਲਕੁਲੇਟਰ. ਕਰਜ਼ਾ ਰਕਮ, ਦਰ ਅਤੇ ਸਾਲ ਲਿਖੋ। ਨਤੀਜਾ ਉਸੇ ਵੇਲੇ ਬਦਲਦਾ ਹੈ; ਹੇਠਾਂ ਫਾਰਮੂਲਾ ਅਤੇ ਮੰਨਤਾਂ ਦਿਸਦੀਆਂ ਹਨ।"], [88, 13, "4 · ਵਿੱਤ ਸਖੀ. 13 ਗਾਈਡਡ ਕਦਮ। ਹਰ ਕਦਮ ਤੁਹਾਡੀ ਐਂਟਰੀ ਜਾਂਚਦਾ ਹੈ। ਇਹ ਮਿਸਾਲ ਹੈ: ਨਿਵੇਸ਼ ਅਤੇ ਆਪਣਾ ਹਿੱਸਾ।"], [101, 15, "ਮੁੜ-ਅਦਾਇਗੀ ਜਾਂਚ. ਦੱਸਦਾ ਹੈ ਕਿ ਮਹੀਨਾਵਾਰ ਬੱਚਤ ਕਿਸ਼ਤ ਨੂੰ ਪੂਰਾ ਕਰਦੀ ਹੈ ਜਾਂ ਨਹੀਂ। ਇਹ ਸਿਰਫ਼ ਸਹਾਇਤਾ ਹੈ; ਕਰਜ਼ੇ ਦਾ ਫ਼ੈਸਲਾ ਰਿਣਦਾਤਾ ਦਾ ਹੈ।"], [116, 13, "5 · AI ਬਿਜ਼ਨਸ ਮੈਂਟਰ. ਤਰੀਕਾ 1: ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕ ਸਵਾਲ। ਇਹ ਗਾਈਡਡ ਮੋਡ ਔਫ਼ਲਾਈਨ ਅਤੇ ਨਿਯਮ-ਆਧਾਰਿਤ ਹੈ।"], [129, 20, "ਖੁੱਲ੍ਹੀ ਗੱਲਬਾਤ. ਤਰੀਕਾ 2: ਕੁਝ ਵੀ ਪੁੱਛੋ। AI ਸੇਵਾ ਨਾ ਹੋਵੇ ਤਾਂ ਔਫ਼ਲਾਈਨ ਮਦਦ-ਗਾਈਡ ਦਾ ਜਵਾਬ \"AI ਨਹੀਂ\" ਲਿਖ ਕੇ ਮਿਲਦਾ ਹੈ। AI ਜਵਾਬਾਂ ਉੱਤੇ Verified, Assumption ਜਾਂ Suggestion ਲਿਖਿਆ ਹੁੰਦਾ ਹੈ।"], [149, 17, "6 · ਬਿਜ਼ਨਸ ਹੈਲਥ ਚੈੱਕ. ਪਿਛਲੇ ਮਹੀਨੇ ਦੇ ਅੰਕੜੇ ਭਰੋ। 11 ਸੂਚਕ Good, Watch ਜਾਂ Weak ਨਿਸ਼ਾਨਦੇਹ ਹੁੰਦੇ ਹਨ। ਕੁੱਲ ਸਕੋਰ ਨਹੀਂ ਹੈ; ਨਿਯਮ ਵੇਖਣ ਲਈ ਦਬਾਓ।"], [166, 15, "ਮਾਪਦੰਡ ਤੋਂ ਹੇਠਾਂ? ਪੌਪ-ਅੱਪ ਚੇਤਾਵਨੀ ਦਿੰਦਾ ਹੈ। ਡੀਐਸਸੀਆਰ 1.25 ਤੋਂ ਘੱਟ, ਪਹਿਲੇ ਸਾਲ ਘਾਟਾ, ਜਾਂ ਚਾਲੂ ਅਨੁਪਾਤ 1.33 ਤੋਂ ਘੱਟ ਹੋਵੇ ਤਾਂ ਹਰ ਕਾਰਨ ਸਰਲ ਸ਼ਬਦਾਂ ਵਿੱਚ ਦੱਸਿਆ ਜਾਂਦਾ ਹੈ।"], [181, 15, "ਠੀਕ ਕਰੋ ਦਬਾ ਕੇ ਸੁਝਾਇਆ ਬਦਲਾਅ ਅਜ਼ਮਾਓ, ਜਿਵੇਂ ਲੰਮੀ ਮਿਆਦ। ਸਪੀਕਰ ਦਬਾ ਕੇ ਕਾਰਨ ਸੁਣੋ। ਤੁਸੀਂ ਅੱਗੇ ਵਧ ਸਕਦੇ ਹੋ, ਪਰ ਬੈਂਕਰ ਇਹੀ ਪੁੱਛੇਗਾ।"], [196, 15, "ਅਭਿਆਸ ਮੋਡ। ਭਰਿਆ ਕਰਜ਼ਾ ਜਾਂ ਵਿਕਰੀ ਦਾ ਅੰਕੜਾ ਜਿਵੇਂ ਹੀ ਕਿਸੇ ਮਾਪਦੰਡ ਨੂੰ ਹੇਠਾਂ ਲੈ ਜਾਂਦਾ ਹੈ, ਉਹੀ ਪੌਪ-ਅੱਪ ਤੁਰੰਤ ਆਉਂਦਾ ਹੈ। ਬੈਂਕਰ ਦੇ ਵੇਖਣ ਤੋਂ ਪਹਿਲਾਂ ਇਸਨੂੰ ਠੀਕ ਕਰਨਾ ਸਿੱਖੋ।"], [211, 9, "7 · ਗਰੋਥ ਐਡਵਾਈਜ਼ਰ. ਦਸ ਵਿਹਾਰਕ ਵਿਸ਼ੇ: ਕੀਮਤ, ਸਟਾਕ, ਉਧਾਰ, ਮਾਰਕੀਟਿੰਗ, ਵਿਸਥਾਰ।"], [220, 9, "8 · ਲਰਨਿੰਗ ਸੈਂਟਰ. ਮਿਸਾਲਾਂ ਸਮੇਤ ਗਿਆਰਾਂ ਛੋਟੇ ਪਾਠ, ਅੰਗਰੇਜ਼ੀ ਅਤੇ ਹਿੰਦੀ ਵਿੱਚ।"], [229, 16, "9 · ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ. ✔ ਦਾ ਮਤਲਬ ਨਾਮਜ਼ਦ ਅਧਿਕਾਰਤ ਸਰੋਤ। \"ਪੜਤਾਲ ਨਹੀਂ ਕੀਤੀ\" ਦਾ ਮਤਲਬ ਐਪ ਨੂੰ ਪਤਾ ਨਹੀਂ। ਹਮੇਸ਼ਾ ਅਧਿਕਾਰਤ ਵੈੱਬਸਾਈਟ ਉੱਤੇ ਪੁਸ਼ਟੀ ਕਰੋ।"], [245, 16, "10 · ਬੈਕਅੱਪ ਅਤੇ ਰੀਸਟੋਰ. ਆਪਣੇ ਸਾਰੇ ਡੇਟਾ ਦਾ ਬੈਕਅੱਪ ਡਾਊਨਲੋਡ ਕਰੋ। ਬਾਅਦ ਵਿੱਚ Merge ਜਾਂ Replace ਨਾਲ ਰੀਸਟੋਰ ਕਰੋ। AI ਕੁੰਜੀ ਕਦੇ ਸ਼ਾਮਲ ਨਹੀਂ ਹੁੰਦੀ।"], [261, 14, "11 · ਲੇਖਾ ਐਪਾਂ. ਆਪਣੇ ਟ੍ਰੇਡਿੰਗ, ਮੈਨੂਫੈਕਚਰਿੰਗ ਅਤੇ ਸਰਵਿਸ ਐਪਾਂ ਦੇ ਲਿੰਕ ਸੇਵ ਕਰੋ। JSON ਜਾਂ CSV ਫ਼ਾਈਲ ਨਾਲ ਸਾਰ ਅੰਕੜੇ ਲਓ-ਦਿਓ।"], [275, 11, "ਸ਼ਬਦਾਵਲੀ. 75 ਕਾਰੋਬਾਰ ਅਤੇ ਬੈਂਕਿੰਗ ਸ਼ਬਦ ਸਰਲ ਭਾਸ਼ਾ ਵਿੱਚ। ਸ਼ਬਦ ਦਬਾ ਕੇ ਅਰਥ ਪੜ੍ਹੋ, ਜਾਂ ਖੋਜੋ।"], [286, 13, "ਬਿਜ਼ਨਸ ਮੰਤਰ. ਸਫਲਤਾ ਦੇ ਸਤਾਰਾਂ ਛੋਟੇ ਮੰਤਰ, ਹਰ ਇੱਕ ਨਾਲ ਇਸ ਹਫ਼ਤੇ ਅਜ਼ਮਾਉਣ ਵਾਲੀ ਗੱਲ, ਅਤੇ ਅੱਜ ਦਾ ਮੰਤਰ।"], [299, 18, "ਪਹਿਲੀ ਵਾਰ ਦਾ ਮਾਰਗਦਰਸ਼ਨ. ਨਵੇਂ ਉੱਦਮੀਆਂ ਅਤੇ ਪਹਿਲੀ ਵਾਰ ਕਰਜ਼ਾ ਲੈਣ ਵਾਲਿਆਂ ਲਈ: ਤਿਆਰੀ ਦੀ ਜਾਂਚ, ਪਹਿਲਾ ਕਰਜ਼ਾ ਕਦਮ-ਦਰ-ਕਦਮ, ਦਸਤਾਵੇਜ਼, ਬੈਂਕ ਤੋਂ ਸਵਾਲ, ਸੁਰੱਖਿਆ ਅਤੇ ਪਹਿਲੇ 90 ਦਿਨ।"], [317, 11, "ਵਿੱਤੀ ਸਾਖਰਤਾ. ਤੇਰ੍ਹਾਂ ਛੋਟੇ ਪਾਠ: ਬਜਟ, ਬੱਚਤ, ਕਰਜ਼ੇ ਦੀ ਪੇਸ਼ਕਸ਼ ਕਿਵੇਂ ਪੜ੍ਹੀਏ, ਵਿਆਜ, ਬੀਮਾ ਅਤੇ ਡਿਜੀਟਲ ਸੁਰੱਖਿਆ।"], [328, 15, "ਧੋਖਾਧੜੀ ਤੋਂ ਸੁਰੱਖਿਆ. ਆਮ ਵਟਸਐਪ, ਯੂਪੀਆਈ ਅਤੇ ਫ਼ੋਨ ਠੱਗੀਆਂ: ਹਰ ਇੱਕ ਕਿਵੇਂ ਦਿਖਦੀ ਹੈ ਅਤੇ ਕੀ ਕਰੀਏ। ਓਟੀਪੀ ਜਾਂ ਪਿੰਨ ਕਦੇ ਸਾਂਝਾ ਨਾ ਕਰੋ।"], [343, 15, "ਜੇ ਠੱਗੇ ਜਾਓ. ਤੁਰੰਤ ਬੈਂਕ ਨੂੰ ਫ਼ੋਨ ਕਰੋ, ਫਿਰ ਹੈਲਪਲਾਈਨ 1930, ਅਤੇ cybercrime.gov.in ਉੱਤੇ ਰਿਪੋਰਟ ਕਰੋ। ਸਬੂਤ ਰੱਖੋ। ਰਿਕਵਰੀ ਏਜੰਟ ਨੂੰ ਪੈਸੇ ਨਾ ਦਿਓ।"], [358, 16, "ਕੋਈ ਵੀ ਸਕਰੀਨ ਸੁਣੋ. ਸਕਰੀਨ ਨੂੰ ਪੜ੍ਹ ਕੇ ਸੁਣਨ ਲਈ ਸੁਣੋ ਬਟਨ ਦਬਾਓ: ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ ਜਾਂ ਪੰਜਾਬੀ ਵਿੱਚ। ਰੋਕੋ, ਅੱਗੇ ਵਧੋ, ਹੌਲੀ ਕਰੋ ਜਾਂ ਬੰਦ ਕਰੋ।"], [374, 18, "ਤੁਹਾਡਾ ਡੇਟਾ ਤੁਹਾਡੇ ਕੋਲ. ਸਭ ਕੁਝ ਔਫ਼ਲਾਈਨ ਚੱਲਦਾ ਹੈ। ਤੁਹਾਡੀ ਇਜਾਜ਼ਤ ਤੋਂ ਬਿਨਾਂ ਕੁਝ ਵੀ ਕਿਤੇ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।. ਅੰਦਾਜ਼ੇ ਸੰਕੇਤਕ ਹਨ। ਕਰਜ਼ੇ ਦਾ ਫ਼ੈਸਲਾ ਰਿਣਦਾਤਾ ਦਾ ਹੈ।"]]};
 
@@ -9732,7 +9963,7 @@ const LS_UI={
  novoice:{en:'No voice for this language was found on this device. Add one in phone settings (Accessibility → Spoken Content → Voices) or read the screen.',hi:'इस भाषा की आवाज़ इस डिवाइस में नहीं मिली। फ़ोन सेटिंग (Accessibility → Spoken Content → Voices) में जोड़ें या स्क्रीन पढ़ें।',pa:'ਇਸ ਭਾਸ਼ਾ ਦੀ ਆਵਾਜ਼ ਇਸ ਡਿਵਾਈਸ ਵਿੱਚ ਨਹੀਂ ਮਿਲੀ। ਫ਼ੋਨ ਸੈਟਿੰਗ (Accessibility → Spoken Content → Voices) ਵਿੱਚ ਜੋੜੋ ਜਾਂ ਸਕਰੀਨ ਪੜ੍ਹੋ।'},
  nosupport:{en:'This browser cannot read aloud.',hi:'यह ब्राउज़र पढ़कर नहीं सुना सकता।',pa:'ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਪੜ੍ਹ ਕੇ ਨਹੀਂ ਸੁਣਾ ਸਕਦਾ।'}
 };
-const SAR_PA_OK=new Set(['renderHub','renderRoleHomeCur','renderSarHelp','renderMantras','renderMantraCur','renderGlossary','renderIdeas','renderIdeaCur','renderLearn','renderLearnCur','renderPlanGuide','renderPlanCur','renderFirstTime','renderFirstTimeCur','renderFinLit','renderFinLitCur','renderFraud','renderFraudCur','renderAfter','renderAfterCur','renderScore','renderScoreCur','renderQuizHome','renderQuizRun','renderQuizResult']);
+const SAR_PA_OK=new Set(['renderHub','renderRoleHomeCur','renderSarHelp','renderMantras','renderMantraCur','renderGlossary','renderIdeas','renderIdeaCur','renderLearn','renderLearnCur','renderPlanGuide','renderPlanCur','renderFirstTime','renderFirstTimeCur','renderFinLit','renderFinLitCur','renderFraud','renderFraudCur','renderAfter','renderAfterCur','renderScore','renderScoreCur','renderReg','renderRegCur','renderQuizHome','renderQuizRun','renderQuizResult']);
 function lsL(){ return SLANG==='pa'?'pa':SLANG==='hi'?'hi':'en'; }
 function lsT(k){ return LS_UI[k][lsL()]; }
 function lsPaScreen(){ return !!(currentScreenRenderer&&SAR_PA_OK.has(currentScreenRenderer.name)); }
@@ -9820,6 +10051,7 @@ function lsAdvance(){
     if(r===renderFirstTimeCur){ const i=FT_SECS.findIndex(x=>x.id===SAR.ft); if(i>=0&&i<FT_SECS.length-1) go=()=>{SAR.ft=FT_SECS[i+1].id;renderFirstTimeCur();}; }
     else if(r===renderFinLitCur){ const i=FL.findIndex(x=>x.id===SAR.fl); if(i>=0&&i<FL.length-1) go=()=>{SAR.fl=FL[i+1].id;renderFinLitCur();}; }
     else if(r===renderScoreCur){ const i=SC_SECS.findIndex(x=>x.id===SAR.sc); if(i>=0&&i<SC_SECS.length-1) go=()=>{SAR.sc=SC_SECS[i+1].id;renderScoreCur();}; }
+    else if(r===renderRegCur){ const i=REG_SECS.findIndex(x=>x.id===SAR.rg); if(i>=0&&i<REG_SECS.length-1) go=()=>{SAR.rg=REG_SECS[i+1].id;renderRegCur();}; }
     else if(r===renderAfterCur){ const i=AF_SECS.findIndex(x=>x.id===SAR.af); if(i>=0&&i<AF_SECS.length-1) go=()=>{SAR.af=AF_SECS[i+1].id;renderAfterCur();}; }
     else if(r===renderFraudCur){ const i=FR_SECS.findIndex(x=>x.id===SAR.fr); if(i>=0&&i<FR_SECS.length-1) go=()=>{SAR.fr=FR_SECS[i+1].id;renderFraudCur();}; }
     else if(r===renderMantraCur){ const i=MANTRAS.findIndex(x=>x[0]===SAR.mantra); if(i>=0&&i<MANTRAS.length-1) go=()=>{SAR.mantra=MANTRAS[i+1][0];renderMantraCur();}; }
