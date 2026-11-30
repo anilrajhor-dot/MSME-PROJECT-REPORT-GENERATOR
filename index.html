@@ -285,6 +285,11 @@ table.tbook td:nth-child(3),table.tbook th:nth-child(3){text-align:left;}
 .qz-yours{color:#a93226;margin:4px 0;overflow-wrap:anywhere}.qz-right{color:#1e6b2c;margin:4px 0;overflow-wrap:anywhere}.qz-hist{padding-left:18px}
 @media print{.qz-choice{break-inside:avoid}}
 
+.qz-choice.ok{background:#e3f4e6;border-color:#2e7d32;box-shadow:0 0 0 2px #2e7d32 inset;color:#14532d}.qz-choice.bad{background:#fde8e8;border-color:#c0392b;box-shadow:0 0 0 2px #c0392b inset;color:#7f1d1d}.qz-choice.dim{opacity:.6}.qz-choice:disabled{cursor:default}
+.qz-fb{margin:12px 0 4px;padding:10px 12px;border-radius:8px;line-height:1.45;overflow-wrap:anywhere}.qz-fb.ok{background:#e3f4e6;border-left:4px solid #2e7d32}.qz-fb.bad{background:#fde8e8;border-left:4px solid #c0392b}
+.ml-row{display:flex;gap:6px;margin:0 0 8px}.ml-a{flex:1;min-width:0;display:flex;gap:8px;align-items:center;text-align:left;text-decoration:none;overflow-wrap:anywhere;min-height:44px}.ml-x{min-width:44px}
+.ai-msg{white-space:pre-line}
+
 </style>
 </head>
 <body>
@@ -7167,7 +7172,7 @@ function renderHub(){
   ${sarFallbackBanner()}
   <div class="card"><h3>${S('chooseRole')}</h3><div class="sar-roles">${roles}</div></div>
   <div class="card"><h3>${S('tTools')} · ${S('tMentor')} · …</h3>${sarTilesHtml(['first','ideas','plan','learn','finlit','tools','report','schemes','mentor','vs','after','health','growth','fraud','quiz','practice','gloss','mantra','backup','integ','help'])}</div>
-  <div class="card small"><div class="sar-note">${S('offlineNote')}</div><div style="margin-top:8px">${sarLangSelect()}</div><div class="muted small" style="margin-top:8px">${byline()}</div></div>`;
+  <div class="card small"><div class="sar-note">${S('offlineNote')}</div><div style="margin-top:8px">${sarLangSelect()}</div><div class="muted small" style="margin-top:8px">${byline()}</div>${typeof mlContactBtn==='function'?mlContactBtn():''}</div>`;
 }
 function renderRoleHome(role){ SAR.role=role; renderRoleHomeCur(); }
 function renderRoleHomeCur(){
@@ -7696,7 +7701,13 @@ const MENTOR_KB = [
 function menOffline(q){
   const s=(q||'').toLowerCase(); let best=null,sc=0;
   MENTOR_KB.forEach(e=>{ let x=0; e.kw.forEach(k=>{ if(s.includes(k.toLowerCase())) x+=k.length; }); if(x>sc){ sc=x; best=e; } });
-  if(best) return T3(best.en,best.hi);
+  const g=(typeof kbGloss==='function')?kbGloss(q):null, kbt=best?T3(best.en,best.hi):null;
+  if(g&&g.n>=2) return g.text;
+  if(g&&g.n===1){ if(best&&best.kw.some(k=>g.names.includes(k.toLowerCase()))) return kbt; return kbt?g.text+'\n\n'+kbt:g.text; }
+  const f=(typeof kbFuzzy==='function')?kbFuzzy(q):null;
+  if(f&&f.score>=5&&!(kbt&&sc>=9)) return f.text;
+  if(kbt) return kbt;
+  if(f) return f.text;
   const o=aiMatchOffline(q); return o||null;
 }
 function renderMentorChat(){
@@ -8764,7 +8775,7 @@ const QZ_UI={
  intro:['Test what you have learned from the material in this app. Pick a topic and the number of questions, answer every question, then see your marks and the right answers for the ones you got wrong.','इस ऐप की सामग्री से जो सीखा उसे परखें। विषय और प्रश्नों की संख्या चुनें, सभी प्रश्नों के उत्तर दें, फिर अपने अंक और जो गलत हुए उनके सही उत्तर देखें।','ਇਸ ਐਪ ਦੀ ਸਮੱਗਰੀ ਤੋਂ ਜੋ ਸਿੱਖਿਆ ਉਹ ਪਰਖੋ। ਵਿਸ਼ਾ ਅਤੇ ਸਵਾਲਾਂ ਦੀ ਗਿਣਤੀ ਚੁਣੋ, ਸਾਰੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿਓ, ਫਿਰ ਆਪਣੇ ਅੰਕ ਅਤੇ ਜੋ ਗਲਤ ਹੋਏ ਉਨ੍ਹਾਂ ਦੇ ਸਹੀ ਜਵਾਬ ਵੇਖੋ।'],
  topic:['Topic','विषय','ਵਿਸ਼ਾ'], all:['All topics','सभी विषय','ਸਾਰੇ ਵਿਸ਼ੇ'], count:['Number of questions','प्रश्नों की संख्या','ਸਵਾਲਾਂ ਦੀ ਗਿਣਤੀ'], whole:['All available','सभी उपलब्ध','ਸਾਰੇ ਉਪਲਬਧ'],
  start:['Start quiz','प्रश्नोत्तरी शुरू करें','ਕੁਇਜ਼ ਸ਼ੁਰੂ ਕਰੋ'], q:['Question','प्रश्न','ਸਵਾਲ'], of:['of','में से','ਵਿੱਚੋਂ'],
- next:['Next','अगला','ਅਗਲਾ'], prev:['Previous','पिछला','ਪਿਛਲਾ'], finish:['Finish and see marks','पूरा करें और अंक देखें','ਪੂਰਾ ਕਰੋ ਅਤੇ ਅੰਕ ਵੇਖੋ'], pick:['Choose one answer to continue.','आगे बढ़ने के लिए एक उत्तर चुनें।','ਅੱਗੇ ਵਧਣ ਲਈ ਇੱਕ ਜਵਾਬ ਚੁਣੋ।'],
+ next:['Next','अगला','ਅਗਲਾ'], prev:['Previous','पिछला','ਪਿਛਲਾ'], finish:['Finish and see marks','पूरा करें और अंक देखें','ਪੂਰਾ ਕਰੋ ਅਤੇ ਅੰਕ ਵੇਖੋ'], pick:['Choose one answer to continue. It turns green if right, red if wrong, and cannot be changed.','आगे बढ़ने के लिए एक उत्तर चुनें। सही हो तो हरा, गलत हो तो लाल होगा, और बदला नहीं जा सकेगा।','ਅੱਗੇ ਵਧਣ ਲਈ ਇੱਕ ਜਵਾਬ ਚੁਣੋ। ਸਹੀ ਹੋਵੇ ਤਾਂ ਹਰਾ, ਗਲਤ ਹੋਵੇ ਤਾਂ ਲਾਲ ਹੋਵੇਗਾ, ਅਤੇ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕੇਗਾ।'],
  quit:['Stop quiz','प्रश्नोत्तरी रोकें','ਕੁਇਜ਼ ਰੋਕੋ'],
  result:['Your result','आपका परिणाम','ਤੁਹਾਡਾ ਨਤੀਜਾ'], marks:['Marks','अंक','ਅੰਕ'], correct:['correct','सही','ਸਹੀ'], wrong:['wrong','गलत','ਗਲਤ'],
  great:['Excellent. You know this material well.','बहुत बढ़िया। आपको यह सामग्री अच्छी तरह आती है।','ਬਹੁਤ ਵਧੀਆ। ਤੁਹਾਨੂੰ ਇਹ ਸਮੱਗਰੀ ਚੰਗੀ ਤਰ੍ਹਾਂ ਆਉਂਦੀ ਹੈ।'],
@@ -8775,6 +8786,7 @@ const QZ_UI={
  rightlist:['Questions you got right','जो प्रश्न सही हुए','ਜੋ ਸਵਾਲ ਸਹੀ ਹੋਏ'], retrywrong:['Retry the wrong ones','गलत प्रश्न दोबारा करें','ਗਲਤ ਸਵਾਲ ਦੁਬਾਰਾ ਕਰੋ'], again:['New quiz','नई प्रश्नोत्तरी','ਨਵਾਂ ਕੁਇਜ਼'],
  hist:['Your recent scores','आपके हाल के अंक','ਤੁਹਾਡੇ ਹਾਲੀਆ ਅੰਕ'], histnote:['Only scores are saved on this phone; answers are not.','केवल अंक इस फ़ोन में सहेजे जाते हैं; उत्तर नहीं।','ਸਿਰਫ਼ ਅੰਕ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ ਹੁੰਦੇ ਹਨ; ਜਵਾਬ ਨਹੀਂ।'],
  note:['This quiz is for your own practice. The marks are not an official test or certificate. Questions are general learning points; confirm scheme details with the official source.','यह प्रश्नोत्तरी आपके अपने अभ्यास के लिए है। अंक कोई आधिकारिक परीक्षा या प्रमाणपत्र नहीं हैं। प्रश्न सामान्य सीख के बिंदु हैं; योजना की जानकारी आधिकारिक स्रोत से जाँचें।','ਇਹ ਕੁਇਜ਼ ਤੁਹਾਡੇ ਆਪਣੇ ਅਭਿਆਸ ਲਈ ਹੈ। ਅੰਕ ਕੋਈ ਅਧਿਕਾਰਤ ਪ੍ਰੀਖਿਆ ਜਾਂ ਸਰਟੀਫ਼ਿਕੇਟ ਨਹੀਂ ਹਨ। ਸਵਾਲ ਆਮ ਸਿੱਖਣ ਦੇ ਨੁਕਤੇ ਹਨ; ਯੋਜਨਾ ਦੀ ਜਾਣਕਾਰੀ ਅਧਿਕਾਰਤ ਸਰੋਤ ਤੋਂ ਜਾਂਚੋ।'],
+ rightmsg:['Correct!','सही!','ਸਹੀ!'], wrongmsg:['Not correct. The right answer is shown in green.','गलत। सही उत्तर हरे रंग में दिख रहा है।','ਗਲਤ। ਸਹੀ ਜਵਾਬ ਹਰੇ ਰੰਗ ਵਿੱਚ ਦਿਸ ਰਿਹਾ ਹੈ।'],
  skipped:['Not answered','उत्तर नहीं दिया','ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ']
 };
 function qzL(){ return SLANG==='pa'?2:SLANG==='hi'?1:0; }
@@ -8813,10 +8825,13 @@ function renderQuizRun(){
   const z=SAR.qz; if(!z){ renderQuizHome(); return; }
   sarNav(renderQuizRun, renderQuizHome, QZ_UI.title[qzL()]);
   const it=z.items[z.i], q=QZ_BANK[it.b], last=z.i===z.items.length-1, L=qzL();
-  const opts=it.order.map((oi,p)=>`<button class="qz-choice ${it.pick===p?'sel':''}" onclick="qzPick(${p})" aria-pressed="${it.pick===p}"><span class="qz-let">${'ABCD'[p]}</span><span>${esc(q[2][oi][L])}</span></button>`).join('');
+  const done=it.pick!==null, right=done&&it.order[it.pick]===q[3];
+  const opts=it.order.map((oi,p)=>{ let cls='',mark=''; if(done){ if(oi===q[3]){ cls='ok'; mark=' ✔'; } else if(it.pick===p){ cls='bad'; mark=' ✖'; } else cls='dim'; } else if(it.pick===p) cls='sel';
+    return `<button class="qz-choice ${cls}" ${done?'disabled':`onclick="qzPick(${p})"`} aria-pressed="${it.pick===p}"><span class="qz-let">${'ABCD'[p]}</span><span>${esc(q[2][oi][L])}${mark}</span></button>`; }).join('');
+  const fb=done?`<div class="qz-fb ${right?'ok':'bad'}" role="status"><b>${right?'✔ '+esc(qzT('rightmsg')):'✖ '+esc(qzT('wrongmsg'))}</b><br>${esc(q[4][L])}</div>`:'';
   const pct=Math.round((z.i+1)*100/z.items.length);
   document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><div class="qz-prog"><span>${esc(qzT('q'))} ${z.i+1} ${esc(qzT('of'))} ${z.items.length}</span><span class="muted small">${esc(qzTopicName(q[0]))}</span></div><div class="qz-bar"><i style="width:${pct}%"></i></div>
-   <h3 class="qz-q">${esc(q[1][L])}</h3><div class="qz-choices">${opts}</div>${it.pick===null?`<p class="small muted">${esc(qzT('pick'))}</p>`:''}</div>
+   <h3 class="qz-q">${esc(q[1][L])}</h3><div class="qz-choices">${opts}</div>${fb}${it.pick===null?`<p class="small muted">${esc(qzT('pick'))}</p>`:''}</div>
    <div class="btnrow">${z.i>0?`<button class="btn secondary" onclick="qzGo(-1)">← ${esc(qzT('prev'))}</button>`:''}
    ${last?`<button class="btn gold" ${it.pick===null?'disabled':''} onclick="qzFinish()">${esc(qzT('finish'))}</button>`:`<button class="btn gold" ${it.pick===null?'disabled':''} onclick="qzGo(1)">${esc(qzT('next'))} →</button>`}
    <button class="btn secondary" onclick="qzQuit()">✖ ${esc(qzT('quit'))}</button></div>`;
@@ -8932,6 +8947,84 @@ function renderAfterCur(){
    <div class="btnrow"><button class="btn secondary" onclick="SAR.af='${pv.id}';renderAfterCur()">← ${esc(afT('prev'))}</button><button class="btn gold" onclick="SAR.af='${nx.id}';renderAfterCur()">${esc(afT('next'))} →</button></div>
    <div class="card small"><div class="sar-note">${esc(afT('note'))}</div></div>`;
 }
+
+/* ---------- SAARTHI: Mentor knowledge from the app's own menus + My Links ----------
+   The offline AI Mentor answers questions from the app's Glossary, Financial Literacy, Fraud Safety, After the Loan, Learning Centre and Quiz
+   material, in the current language (English / Hindi / Punjabi where available). It is a keyword match, not an AI: it can miss or mis-pick.
+   Links: only the three pre-set links below are built in; own links are stored on this device only. */
+const KB_STOP=new Set('approved approve next week will what is are the how do does can you your my to of a an in and for with about me tell explain meaning mean define please why when which should will its it this that on at be as or from by i we us kya hai hain kaise kyon ka ki ke ko se me mein par aur क्या है हैं कैसे के का की में को से पर और मतलब अर्थ बताओ बताइए बताएँ ਕੀ ਹੈ ਹਨ ਕਿਵੇਂ ਦਾ ਦੀ ਦੇ ਵਿੱਚ ਨੂੰ ਤੋਂ ਅਤੇ ਮਤਲਬ'.split(' '));
+/* two extra glossary terms that borrowers often ask about (appended to the Glossary, so they also show in the Glossary menu) */
+GLOSS.push(['biz','Current liabilities','चालू देनदारियाँ','What the business must pay within about a year: money owed to suppliers, short-term loans and instalments due, wages and expenses not yet paid.','जो कारोबार को लगभग एक साल में चुकाना है: आपूर्तिकर्ताओं का बकाया, अल्पकालिक कर्ज़ और देय किस्तें, बिना चुकाई मज़दूरी और खर्च।']);
+GLOSS_PA.push(['ਚਾਲੂ ਦੇਣਦਾਰੀਆਂ','ਜੋ ਕਾਰੋਬਾਰ ਨੂੰ ਲਗਭਗ ਇੱਕ ਸਾਲ ਵਿੱਚ ਮੋੜਨਾ ਹੈ: ਸਪਲਾਇਰਾਂ ਦਾ ਬਕਾਇਆ, ਥੋੜ੍ਹੀ ਮਿਆਦ ਦੇ ਕਰਜ਼ੇ ਅਤੇ ਬਕਾਇਆ ਕਿਸ਼ਤਾਂ, ਨਾ ਚੁਕਾਈ ਮਜ਼ਦੂਰੀ ਅਤੇ ਖ਼ਰਚ।']);
+GLOSS.push(['biz','Net worth','निवल मूल्य (नेट वर्थ)','What the owner really owns in the business: total assets minus total liabilities (what the business owes). A rising net worth means the business is building value.','व्यवसाय में मालिक की असली हिस्सेदारी: कुल संपत्ति में से कुल देनदारियाँ (जो व्यवसाय को देना है) घटाने पर। बढ़ती नेट वर्थ यानी व्यवसाय मूल्य बना रहा है।']);
+GLOSS_PA.push(['ਨੈੱਟ ਵਰਥ (ਕੁੱਲ ਮੁੱਲ)','ਕਾਰੋਬਾਰ ਵਿੱਚ ਮਾਲਕ ਦੀ ਅਸਲੀ ਹਿੱਸੇਦਾਰੀ: ਕੁੱਲ ਜਾਇਦਾਦ ਵਿੱਚੋਂ ਕੁੱਲ ਦੇਣਦਾਰੀਆਂ (ਜੋ ਕਾਰੋਬਾਰ ਨੇ ਦੇਣਾ ਹੈ) ਘਟਾਉਣ ਤੇ। ਵਧਦੀ ਨੈੱਟ ਵਰਥ ਯਾਨੀ ਕਾਰੋਬਾਰ ਮੁੱਲ ਬਣਾ ਰਿਹਾ ਹੈ।']);
+function kbLang(){ return SLANG==='pa'?2:SLANG==='hi'?1:0; }
+function kbTok(s){ return (String(s||'').toLowerCase().match(/[a-z0-9]+|[ऀ-ॿ]+|[਀-੿]+/g)||[]).filter(w=>w.length>=3&&!KB_STOP.has(w)||/[ऀ-ॿ਀-੿]/.test(w)&&w.length>=2&&!KB_STOP.has(w)); }
+function kbMenu(k){ try{ return S(k); }catch(e){ return k; } }
+const KB_GENERIC=new Set(['loan','business','money','bank','borrower','new','good','time','pay','paid']);
+let _kbIdx=null,_kbLang=-1;
+function kbIndex(){
+  const L=kbLang(); if(_kbIdx&&_kbLang===L) return _kbIdx; const out=[], lc=['en','hi','pa'][L];
+  const sec=(arr,menu,tk)=>arr.forEach(s=>{ const t=s.n[lc]||s.n.en, items=(s.p&&(s.p[lc]||s.p.en))||[]; items.forEach(x=>out.push({t,b:x,m:kbMenu(tk),tok:kbTok(t+' '+x)})); });
+  if(typeof FL!=='undefined') sec(FL,'','tFinLit');
+  if(typeof AF_SECS!=='undefined') AF_SECS.filter(s=>s.p).forEach(s=>{ const t=s.n[lc], items=s.p[lc]; items.forEach(x=>out.push({t,b:x,m:kbMenu('tAfter'),tok:kbTok(t+' '+x)})); });
+  if(typeof FR_SCAMS!=='undefined') FR_SCAMS.forEach(c=>{ const t=c[2][lc]; out.push({t,b:c[3][lc]+' '+c[4][lc],m:kbMenu('tFraud'),tok:kbTok(t+' '+c[3][lc]+' '+c[4][lc])}); });
+  if(typeof LEARN!=='undefined') LEARN.forEach(s=>{ const t=(s.n[lc]||s.n.en); const arr=(L===2&&typeof LEARN_PA!=='undefined'&&LEARN_PA[s.id]&&LEARN_PA[s.id].t)||s.t[lc]||s.t.en; (Array.isArray(arr)?arr:[]).forEach(x=>out.push({t,b:x,m:kbMenu('tLearn'),tok:kbTok(t+' '+x)})); });
+  if(typeof QZ_BANK!=='undefined') QZ_BANK.forEach(q=>{ const ans=q[2][q[3]][L]; out.push({t:q[1][L],b:ans+'. '+q[4][L],m:kbMenu('tQuiz'),tok:kbTok(q[1][L]+' '+ans+' '+q[4][L])}); });
+  _kbIdx=out; _kbLang=L; return out;
+}
+/* glossary: find every term named in the question (longest first, so "working capital" is not also read as "capital") */
+function kbGloss(q){
+  if(typeof GLOSS==='undefined') return null; const L=kbLang();
+  const terms=[]; GLOSS.forEach((g,i)=>{ const pa=(GLOSS_PA[i]||[''])[0]; [g[1],g[2],pa].forEach(n=>{ if(!n) return; const v=new Set([n.toLowerCase()]); n.toLowerCase().split(/\s*[\/(),]\s*/).forEach(x=>{ x=x.replace(/[)]/g,'').trim(); if(x.length>=3) v.add(x); });
+      [...v].forEach(x=>{ if(x.length>=3) terms.push({n:x,i}); if(/[a-z]s$/.test(x)&&x.length>=5) terms.push({n:x.slice(0,-1),i}); if(/^[a-z ]+$/.test(x)&&x.length>=4&&!/s$/.test(x)) terms.push({n:x+'s',i}); }); }); });
+  terms.sort((a,b)=>b.n.length-a.n.length);
+  let s=' '+String(q||'').toLowerCase().replace(/[?.!;]/g,' ')+' '; const hits=[];
+  terms.forEach(t=>{ const ix=s.indexOf(t.n); if(ix<0) return; const pre=s[ix-1], post=s[ix+t.n.length]; const lat=/[a-z]/.test(t.n);
+    if(lat&&(/[a-z0-9]/.test(pre||' ')||/[a-z0-9]/.test(post&&post!=='s'?post:' '))) return;
+    if(!hits.includes(t.i)) hits.push(t.i); s=s.slice(0,ix)+' '.repeat(t.n.length)+s.slice(ix+t.n.length); });
+  if(!hits.length) return null;
+  const txt=hits.slice(0,4).map(i=>{ const g=GLOSS[i], pa=GLOSS_PA[i]||['','']; return '📖 '+(L===2?pa[0]:L===1?g[2]:g[1])+': '+(L===2?pa[1]:L===1?g[4]:g[3]); }).join('\n\n');
+  return {n:hits.length,text:txt+'\n\n'+({0:'Menu',1:'मेन्यू',2:'ਮੀਨੂ'}[L])+' → '+kbMenu('tGloss'),names:hits.map(i=>GLOSS[i][1].toLowerCase())};
+}
+function kbFuzzy(q){
+  const qt=[...new Set(kbTok(q))]; if(!qt.length) return null; const idx=kbIndex(); const sc=[]; const L=kbLang();
+  idx.forEach((e,i)=>{ if(!e.tt) e.tt=kbTok(e.t); let x=0,m=0,tm=0; qt.forEach(w=>{ if(e.tok.includes(w)){ m++; x+=w.length>5?2:1; if(e.tt.includes(w)){ x+=2; if(!KB_GENERIC.has(w)) tm++; } } else if(w.length>5&&e.tok.some(v=>v.startsWith(w.slice(0,5)))){ m++; x+=1; } }); if(x>=2&&(m>=2||x>=6||tm>=1)) sc.push([x,i]); });
+  if(!sc.length) return null; sc.sort((a,b)=>b[0]-a[0]||a[1]-b[1]); const best=idx[sc[0][1]];
+  const same=sc.filter(a=>idx[a[1]].t===best.t).slice(0,4).sort((a,b)=>a[1]-b[1]).map(a=>idx[a[1]]);
+  const top=same.length>1?same:sc.slice(0,2).map(a=>idx[a[1]]);
+  const menus=[...new Set(top.map(e=>e.m))].join(', ');
+  return {score:sc[0][0],text:(same.length>1?best.t+':\n':'')+top.map(e=>'• '+(same.length>1?'':e.t+': ')+e.b).join('\n\n')+'\n\n'+({0:'Menu',1:'मेन्यू',2:'ਮੀਨੂ'}[L])+' → '+menus};
+}
+/* ---- My links ---- */
+const SAR_ML_KEY='saarthi_mylinks_v1';
+const ML_BUILTIN=[
+ {id:'iela',ic:'🧮',u:'https://anilrajhor-dot.github.io/IELA-BFA/',t:['IELA Credit Advisor (loan assessment)','IELA क्रेडिट एडवाइज़र (ऋण आकलन)','IELA ਕ੍ਰੈਡਿਟ ਐਡਵਾਈਜ਼ਰ (ਕਰਜ਼ਾ ਮੁਲਾਂਕਣ)']},
+ {id:'khata',ic:'📒',u:'https://anilrajhor-dot.github.io/MSME-khata/',t:['ME Khata – accounting apps (Trading, Manufacturing, Service)','ME खाता – लेखा ऐप (व्यापार, विनिर्माण, सेवा)','ME ਖਾਤਾ – ਲੇਖਾ ਐਪ (ਵਪਾਰ, ਨਿਰਮਾਣ, ਸੇਵਾ)']},
+ {id:'gh',ic:'🐙',u:'https://github.com/anilrajhor-dot',t:['GitHub (all apps and source)','गिटहब (सभी ऐप और स्रोत)','ਗਿੱਟਹੱਬ (ਸਾਰੇ ਐਪ ਅਤੇ ਸਰੋਤ)']}];
+function mlLoad(){ try{ const a=JSON.parse(localStorage.getItem(SAR_ML_KEY)||'[]'); return Array.isArray(a)?a.filter(x=>x&&typeof x.t==='string'&&/^https?:\/\//i.test(x.u)):[]; }catch(e){ return []; } }
+function mlSave(a){ try{ localStorage.setItem(SAR_ML_KEY,JSON.stringify(a)); }catch(e){} }
+function mlAdd(){ const t=(document.getElementById('mlT').value||'').trim(), u=(document.getElementById('mlU').value||'').trim(), st=document.getElementById('mlStat');
+  if(!t||!/^https?:\/\/[^\s]+\.[^\s]+/i.test(u)){ st.textContent='✗ '+TP('Give a name and a link starting with https://','नाम और https:// से शुरू होने वाला लिंक दें','ਨਾਮ ਅਤੇ https:// ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਲਿੰਕ ਦਿਓ'); return; }
+  const a=mlLoad(); a.push({t:t.slice(0,60),u:u.slice(0,300)}); mlSave(a.slice(0,20)); renderIntegrate(); }
+function mlDel(i){ const a=mlLoad(); a.splice(i,1); mlSave(a); renderIntegrate(); }
+function mlHtml(){
+  const L=kbLang(), a=mlLoad();
+  const row=(ic,t,u,del)=>`<div class="ml-row"><a class="btn secondary ml-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span class="ic">${ic}</span> ${esc(t)}</a>${del!==undefined?`<button class="btn secondary ml-x" onclick="mlDel(${del})" aria-label="${esc(TP('Remove','हटाएँ','ਹਟਾਓ'))}">✖</button>`:''}</div>`;
+  const gh=ML_BUILTIN.find(x=>x.id==='gh'), ie=ML_BUILTIN.find(x=>x.id==='iela');
+  const dev=`<div class="card" id="devContact"><h3>👨‍💻 ${esc(TP('Contact the developer','डेवलपर से संपर्क करें','ਡਿਵੈਲਪਰ ਨਾਲ ਸੰਪਰਕ ਕਰੋ'))}</h3>
+   <p>${esc(TP('MSME SAARTHI is built by Anil Sharma (retired banker, DAY-NRLM resource person). For feedback, mistakes you found or ideas for new features, open the developer\'s GitHub page below and use its issue / contact option. The app itself never sends your data to the developer.','एमएसएमई सारथी अनिल शर्मा (सेवानिवृत्त बैंकर, दीनदयाल अंत्योदय योजना-राष्ट्रीय ग्रामीण आजीविका मिशन के संसाधन व्यक्ति) ने बनाया है। सुझाव, मिली गलतियों या नई सुविधाओं के विचार के लिए नीचे डेवलपर का गिटहब पेज खोलें और वहाँ का इश्यू / संपर्क विकल्प इस्तेमाल करें। ऐप आपका डेटा डेवलपर को कभी नहीं भेजता।','ਐਮਐਸਐਮਈ ਸਾਰਥੀ ਅਨਿਲ ਸ਼ਰਮਾ (ਸੇਵਾ-ਮੁਕਤ ਬੈਂਕਰ, ਦੀਨਦਿਆਲ ਅੰਤੋਦਯਾ ਯੋਜਨਾ-ਰਾਸ਼ਟਰੀ ਪੇਂਡੂ ਆਜੀਵਿਕਾ ਮਿਸ਼ਨ ਦੇ ਸਰੋਤ ਵਿਅਕਤੀ) ਨੇ ਬਣਾਇਆ ਹੈ। ਸੁਝਾਅ, ਮਿਲੀਆਂ ਗਲਤੀਆਂ ਜਾਂ ਨਵੀਆਂ ਸਹੂਲਤਾਂ ਦੇ ਵਿਚਾਰ ਲਈ ਹੇਠਾਂ ਡਿਵੈਲਪਰ ਦਾ ਗਿੱਟਹੱਬ ਪੇਜ ਖੋਲ੍ਹੋ ਅਤੇ ਉੱਥੇ ਦਾ ਇਸ਼ੂ / ਸੰਪਰਕ ਵਿਕਲਪ ਵਰਤੋ। ਐਪ ਤੁਹਾਡਾ ਡੇਟਾ ਡਿਵੈਲਪਰ ਨੂੰ ਕਦੇ ਨਹੀਂ ਭੇਜਦਾ।'))}</p>
+   ${row(gh.ic,gh.t[L],gh.u)}${row(ie.ic,ie.t[L],ie.u)}</div>`;
+  return dev+`<div class="card"><h3>🔗 ${esc(TP('My links','मेरे लिंक','ਮੇਰੇ ਲਿੰਕ'))}</h3>
+   ${ML_BUILTIN.map(x=>row(x.ic,x.t[L],x.u)).join('')}${a.map((x,i)=>row('🔖',x.t,x.u,i)).join('')}
+   <p class="small muted">${esc(TP('These open in your browser and need internet. Your own saved links stay only on this device.','ये आपके ब्राउज़र में खुलते हैं और इंटरनेट चाहिए। आपके अपने जोड़े लिंक केवल इसी डिवाइस पर रहते हैं।','ਇਹ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੁੱਲ੍ਹਦੇ ਹਨ ਅਤੇ ਇੰਟਰਨੈੱਟ ਚਾਹੀਦਾ ਹੈ। ਤੁਹਾਡੇ ਆਪਣੇ ਜੋੜੇ ਲਿੰਕ ਸਿਰਫ਼ ਇਸੇ ਡਿਵਾਈਸ ਤੇ ਰਹਿੰਦੇ ਹਨ।'))}</p>
+   <h4>${esc(TP('How to add a link','लिंक कैसे जोड़ें','ਲਿੰਕ ਕਿਵੇਂ ਜੋੜੀਏ'))}</h4>
+   <ol class="ft-list small"><li>${esc(TP('Open the app or page you want in your browser and copy its address from the address bar.','अपने ब्राउज़र में वह ऐप या पेज खोलें और पता-पट्टी से उसका पता कॉपी करें।','ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਉਹ ਐਪ ਜਾਂ ਪੇਜ ਖੋਲ੍ਹੋ ਅਤੇ ਐਡਰੈੱਸ ਬਾਰ ਤੋਂ ਉਸ ਦਾ ਪਤਾ ਕਾਪੀ ਕਰੋ।'))}</li><li>${esc(TP('Come back here, type a short name, and paste the address below.','यहाँ लौटकर छोटा नाम लिखें और नीचे पता चिपकाएँ।','ਇੱਥੇ ਵਾਪਸ ਆ ਕੇ ਛੋਟਾ ਨਾਮ ਲਿਖੋ ਅਤੇ ਹੇਠਾਂ ਪਤਾ ਪੇਸਟ ਕਰੋ।'))}</li><li>${esc(TP('Press Add link. It now appears in the list above; press ✖ to remove it.','"लिंक जोड़ें" दबाएँ। यह ऊपर सूची में दिखेगा; हटाने के लिए ✖ दबाएँ।','"ਲਿੰਕ ਜੋੜੋ" ਦਬਾਓ। ਇਹ ਉੱਪਰ ਸੂਚੀ ਵਿੱਚ ਦਿਸੇਗਾ; ਹਟਾਉਣ ਲਈ ✖ ਦਬਾਓ।'))}</li><li>${esc(TP('For your accounting apps (Trading, Manufacturing, Service), also paste each address in the boxes under "Links to your accounting apps" below.','अपने लेखा ऐप (व्यापार, विनिर्माण, सेवा) के लिए हर पता नीचे "आपके लेखा ऐप के लिंक" के बक्सों में भी चिपकाएँ।','ਆਪਣੇ ਲੇਖਾ ਐਪ (ਵਪਾਰ, ਨਿਰਮਾਣ, ਸੇਵਾ) ਲਈ ਹਰ ਪਤਾ ਹੇਠਾਂ "ਤੁਹਾਡੇ ਲੇਖਾ ਐਪ ਦੇ ਲਿੰਕ" ਦੇ ਡੱਬਿਆਂ ਵਿੱਚ ਵੀ ਪੇਸਟ ਕਰੋ।'))}</li></ol>
+   <div class="grid"><div><label for="mlT">${esc(TP('Name','नाम','ਨਾਮ'))}</label><input type="text" id="mlT" maxlength="60"></div><div><label for="mlU">${esc(TP('Link','लिंक','ਲਿੰਕ'))}</label><input type="text" id="mlU" placeholder="https://…" inputmode="url"></div></div>
+   <div class="btnrow"><button class="btn gold" onclick="mlAdd()">➕ ${esc(TP('Add link','लिंक जोड़ें','ਲਿੰਕ ਜੋੜੋ'))}</button></div><p id="mlStat" class="small"></p></div>`;
+}
+
+function mlContactBtn(){ return `<div style="margin-top:8px"><button class="btn secondary" onclick="renderIntegrate()">👨‍💻 ${esc(TP('Contact developer & my links','डेवलपर से संपर्क व मेरे लिंक','ਡਿਵੈਲਪਰ ਨਾਲ ਸੰਪਰਕ ਅਤੇ ਮੇਰੇ ਲਿੰਕ'))}</button></div>`; }
 
 /* ============================================================
    G. BUSINESS HEALTH CHECK — transparent rules, NO composite score
@@ -9057,7 +9150,7 @@ function hcClear(){ try{ localStorage.removeItem(SAR_HC_KEY); }catch(e){} render
 /* ============================================================
    BACKUP & RESTORE (JSON). API keys are never part of a backup.
    ============================================================ */
-const SAR_BACKUP_KEYS = () => [STORAGE_KEY, SETTINGS_KEY, SAR_VS_KEY, SAR_HC_KEY, SAR_LKEY, SAR_LINK_KEY, SAR_FT_KEY, SAR_QZ_KEY];
+const SAR_BACKUP_KEYS = () => [STORAGE_KEY, SETTINGS_KEY, SAR_VS_KEY, SAR_HC_KEY, SAR_LKEY, SAR_LINK_KEY, SAR_FT_KEY, SAR_QZ_KEY, SAR_ML_KEY];
 function sarDownload(name, text, mime){ const b=new Blob([text],{type:mime||'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500); }
 function sarBackupObj(){ const data={}; SAR_BACKUP_KEYS().forEach(k=>{ try{ const v=localStorage.getItem(k); if(v!=null) data[k]=v; }catch(e){} }); return {format:'saarthi-backup',version:'1.0',appVersion:APP_VERSION,exportedAt:new Date().toISOString(),note:'Contains your projects, Vitta Sakhi records, settings and health-check inputs. It does NOT contain AI keys. Keep this file private: it may hold borrower information.',data}; }
 function backupDownload(){ const o=sarBackupObj(); sarDownload('MSME_SAARTHI_backup_'+new Date().toISOString().slice(0,10)+'.json', JSON.stringify(o,null,1)); const e=document.getElementById('bkStat'); if(e) e.textContent=T3('Backup file created with '+Object.keys(o.data).length+' data sets.','बैकअप फ़ाइल '+Object.keys(o.data).length+' डेटा-समूहों सहित बनी।'); }
@@ -9144,7 +9237,7 @@ function renderIntegrate(){
   sarNav(renderIntegrate, renderHub, S('tIntegrate'));
   const L=linksLoad(), names={trading:['Trading accounts app','व्यापार लेखा ऐप'],manufacturing:['Manufacturing accounts app','विनिर्माण लेखा ऐप'],service:['Service accounts app','सेवा लेखा ऐप']};
   const projs=loadAllProjects().filter(p=>p.borrower&&p.borrower.existing==='Existing');
-  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><h2>🔗 ${S('tIntegrate')}</h2>
+  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}${mlHtml()}<div class="card"><h2>🔗 ${S('tIntegrate')}</h2>
   <p>${T3('The Trading, Manufacturing and Service accounting apps stay separate and independent — their accounting engines are not copied into SAARTHI. This page only links to them and lets you exchange summary figures through a documented JSON/CSV file.','व्यापार, विनिर्माण व सेवा लेखा ऐप अलग व स्वतंत्र रहते हैं — उनके लेखा इंजन सारथी में नहीं मिलाए गए। यह पृष्ठ केवल उनसे जोड़ता है और प्रलेखित JSON/CSV फ़ाइल से सारांश आँकड़ों का आदान-प्रदान कराता है।')}</p>
   <h4>${T3('Links to your accounting apps','आपके लेखा ऐप के लिंक')}</h4>
   <div class="grid fill-zone">${['trading','manufacturing','service'].map(k=>`<div><label>${T3(names[k][0],names[k][1])} (URL)</label><input type="text" id="lk_${k}" value="${esc(L[k])}" placeholder="https://…"><div class="btnrow"><button class="btn secondary" id="lkOpen_${k}" onclick="linkOpen('${k}')" ${L[k]?'':'disabled'}>${S('open')} ↗</button></div></div>`).join('')}</div>
