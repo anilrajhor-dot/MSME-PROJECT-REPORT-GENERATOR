@@ -341,8 +341,8 @@ const AI_SETTINGS_KEY = "msme_prg_ai_settings_v1";
 let LANG = 'en';
 let currentScreenRenderer = null;
 const BYLINE = {
-  en:"Developed by Anil Sharma, Former General Manager, Central Bank of India, and National Resource Person, NIRD&PR.",
-  hi:"विकासकर्ता: अनिल शर्मा, पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ इंडिया एवं नेशनल रिसोर्स पर्सन, NIRD&PR."
+  en:"Developed by Anil Sharma, Former General Manager, Central Bank of India, and National Resource Person, NIRD&PR.<br>✉ anilrajhor@gmail.com",
+  hi:"विकासकर्ता: अनिल शर्मा, पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ इंडिया एवं नेशनल रिसोर्स पर्सन, NIRD&PR.<br>✉ anilrajhor@gmail.com"
 };
 function byline(){ return BYLINE[LANG]; }
 function toggleLang(){
@@ -9167,6 +9167,7 @@ function mlHtml(){
   const gh=ML_BUILTIN.find(x=>x.id==='gh'), ie=ML_BUILTIN.find(x=>x.id==='iela');
   const dev=`<div class="card" id="devContact"><h3>👨‍💻 ${esc(TP('Contact the developer','डेवलपर से संपर्क करें','ਡਿਵੈਲਪਰ ਨਾਲ ਸੰਪਰਕ ਕਰੋ'))}</h3>
    <p>${esc(TP('MSME SAARTHI is built by Anil Sharma (retired banker, DAY-NRLM resource person). For feedback, mistakes you found or ideas for new features, open the developer\'s GitHub page below and use its issue / contact option. The app itself never sends your data to the developer.','एमएसएमई सारथी अनिल शर्मा (सेवानिवृत्त बैंकर, दीनदयाल अंत्योदय योजना-राष्ट्रीय ग्रामीण आजीविका मिशन के संसाधन व्यक्ति) ने बनाया है। सुझाव, मिली गलतियों या नई सुविधाओं के विचार के लिए नीचे डेवलपर का गिटहब पेज खोलें और वहाँ का इश्यू / संपर्क विकल्प इस्तेमाल करें। ऐप आपका डेटा डेवलपर को कभी नहीं भेजता।','ਐਮਐਸਐਮਈ ਸਾਰਥੀ ਅਨਿਲ ਸ਼ਰਮਾ (ਸੇਵਾ-ਮੁਕਤ ਬੈਂਕਰ, ਦੀਨਦਿਆਲ ਅੰਤੋਦਯਾ ਯੋਜਨਾ-ਰਾਸ਼ਟਰੀ ਪੇਂਡੂ ਆਜੀਵਿਕਾ ਮਿਸ਼ਨ ਦੇ ਸਰੋਤ ਵਿਅਕਤੀ) ਨੇ ਬਣਾਇਆ ਹੈ। ਸੁਝਾਅ, ਮਿਲੀਆਂ ਗਲਤੀਆਂ ਜਾਂ ਨਵੀਆਂ ਸਹੂਲਤਾਂ ਦੇ ਵਿਚਾਰ ਲਈ ਹੇਠਾਂ ਡਿਵੈਲਪਰ ਦਾ ਗਿੱਟਹੱਬ ਪੇਜ ਖੋਲ੍ਹੋ ਅਤੇ ਉੱਥੇ ਦਾ ਇਸ਼ੂ / ਸੰਪਰਕ ਵਿਕਲਪ ਵਰਤੋ। ਐਪ ਤੁਹਾਡਾ ਡੇਟਾ ਡਿਵੈਲਪਰ ਨੂੰ ਕਦੇ ਨਹੀਂ ਭੇਜਦਾ।'))}</p>
+   <p><a class="btn gold" href="mailto:anilrajhor@gmail.com">✉️ anilrajhor@gmail.com</a></p>
    ${row(gh.ic,gh.t[L],gh.u)}${row(ie.ic,ie.t[L],ie.u)}</div>`;
   return dev+`<div class="card"><h3>🔗 ${esc(TP('My links','मेरे लिंक','ਮੇਰੇ ਲਿੰਕ'))}</h3>
    ${ML_BUILTIN.map(x=>row(x.ic,x.t[L],x.u)).join('')}${a.map((x,i)=>row('🔖',x.t,x.u,i)).join('')}
