@@ -7282,9 +7282,60 @@ const CALCS = [
    fm:[['Margin % = (Price − Cost) ÷ Price','मार्जिन % = (मूल्य − लागत) ÷ मूल्य'],['Mark-up % = (Price − Cost) ÷ Cost','मार्क-अप % = (मूल्य − लागत) ÷ लागत'],['Price for target margin = Cost ÷ (1 − Target margin)','लक्ष्य मार्जिन हेतु मूल्य = लागत ÷ (1 − लक्ष्य मार्जिन)']],
    as:[['A 25% mark-up is only a 20% margin — many beginners mix the two up.','25% मार्क-अप केवल 20% मार्जिन है — कई नए उद्यमी दोनों में भ्रमित होते हैं।']] }
 ];
+
+/* ---- two more tools: loan-offer comparison, and EMI reminder calendar (.ics file for the phone calendar) ---- */
+function sarTrueRate(emi,n,net){ if(!(net>0)||!(emi>0)||emi*n<=net) return emi*n>net?0:null; let lo=0,hi=200; for(let i=0;i<80;i++){ const mid=(lo+hi)/2; if(sarAnnuityPV(emi,mid,n)>net) lo=mid; else hi=mid; } return (lo+hi)/2; }
+CALCS.push({ id:'offers', ic:'⚖️', n:['Compare two loan offers','दो ऋण प्रस्तावों की तुलना'],
+  d:['Which offer really costs less once fees are counted?','फ़ीस जोड़ने के बाद कौन-सा प्रस्ताव सच में सस्ता है?'],
+  f:[['amt','Loan amount (same for both offers)','ऋण राशि (दोनों प्रस्तावों के लिए समान)',0],
+     ['ra','Offer A: interest rate (% per year)','प्रस्ताव A: ब्याज दर (% प्रति वर्ष)',11,'%'],['ya','Offer A: period (years)','प्रस्ताव A: अवधि (वर्ष)',3,'yrs'],['fa','Offer A: processing fee (% of loan)','प्रस्ताव A: प्रोसेसिंग शुल्क (ऋण का %)',1,'%'],['oa','Offer A: other charges in ₹ (insurance, documentation, GST on fee)','प्रस्ताव A: अन्य शुल्क ₹ (बीमा, दस्तावेज़, फ़ीस पर जीएसटी)',0],
+     ['rb','Offer B: interest rate (% per year)','प्रस्ताव B: ब्याज दर (% प्रति वर्ष)',10.5,'%'],['yb','Offer B: period (years)','प्रस्ताव B: अवधि (वर्ष)',3,'yrs'],['fb','Offer B: processing fee (% of loan)','प्रस्ताव B: प्रोसेसिंग शुल्क (ऋण का %)',2,'%'],['ob','Offer B: other charges in ₹ (insurance, documentation, GST on fee)','प्रस्ताव B: अन्य शुल्क ₹ (बीमा, दस्तावेज़, फ़ीस पर जीएसटी)',0]],
+  run:v=>{ const one=(r,y,f,o)=>{ const n=Math.max(1,Math.round(y*12)), emi=sarPmt(v.amt,r,n), intr=emi*n-v.amt, fee=v.amt*f/100+o, tr=sarTrueRate(emi,n,v.amt-fee); return {n,emi,intr,fee,tot:intr+fee,tr}; };
+    if(!(v.amt>0)) return {rows:[],warn:[['Enter the loan amount to compare.','तुलना के लिए ऋण राशि लिखें।']]};
+    const A=one(v.ra,v.ya,v.fa,v.oa), B=one(v.rb,v.yb,v.fb,v.ob), d=A.tot-B.tot, warn=[];
+    if(Math.round(v.ya*12)!==Math.round(v.yb*12)) warn.push(['The periods differ. A longer period gives a smaller instalment but more total interest, so compare the instalment you can afford as well as the total cost.','अवधि अलग-अलग है। लंबी अवधि में किस्त छोटी पर कुल ब्याज ज़्यादा होता है, इसलिए कुल लागत के साथ अपनी सामर्थ्य की किस्त भी देखें।']);
+    const verdict=Math.abs(d)<1?['Both offers cost about the same in total.','दोनों प्रस्तावों की कुल लागत लगभग बराबर है।']:d>0?['Offer B costs '+sarMoney(d)+' less in total.','प्रस्ताव B कुल मिलाकर '+sarMoney(d)+' सस्ता है।']:['Offer A costs '+sarMoney(-d)+' less in total.','प्रस्ताव A कुल मिलाकर '+sarMoney(-d)+' सस्ता है।'];
+    return {rows:[['Monthly instalment, Offer A','मासिक किस्त, प्रस्ताव A',A.emi,'m','reducing balance, '+A.n+' months'],['Monthly instalment, Offer B','मासिक किस्त, प्रस्ताव B',B.emi,'m','reducing balance, '+B.n+' months'],
+      ['Total interest, Offer A','कुल ब्याज, प्रस्ताव A',A.intr,'m','EMI × months − Loan'],['Total interest, Offer B','कुल ब्याज, प्रस्ताव B',B.intr,'m','EMI × months − Loan'],
+      ['Fees and charges, Offer A','शुल्क, प्रस्ताव A',A.fee,'m',v.fa+'% × Loan + Other charges'],['Fees and charges, Offer B','शुल्क, प्रस्ताव B',B.fee,'m',v.fb+'% × Loan + Other charges'],
+      ['Total cost of borrowing, Offer A','कुल उधार लागत, प्रस्ताव A',A.tot,'m','Interest + Fees'],['Total cost of borrowing, Offer B','कुल उधार लागत, प्रस्ताव B',B.tot,'m','Interest + Fees'],
+      ['True yearly cost, Offer A','वास्तविक वार्षिक लागत, प्रस्ताव A',A.tr,'p','rate that makes the EMIs equal the money you actually receive'],['True yearly cost, Offer B','वास्तविक वार्षिक लागत, प्रस्ताव B',B.tr,'p','rate that makes the EMIs equal the money you actually receive'],
+      ['Which is cheaper','कौन सस्ता है',verdict,'t','Total cost A − Total cost B']],warn}; },
+  fm:[['Total cost of borrowing = Total interest + Processing fee + Other charges','कुल उधार लागत = कुल ब्याज + प्रोसेसिंग शुल्क + अन्य शुल्क'],['True yearly cost = the interest rate at which the instalments exactly repay the money you actually receive (loan minus fees)','वास्तविक वार्षिक लागत = वह ब्याज दर जिस पर किस्तें आपको वास्तव में मिली रकम (ऋण − शुल्क) ठीक चुका दें']],
+  as:[['The offer with the lower rate is not always cheaper: a higher processing fee can cancel the benefit.','कम ब्याज दर वाला प्रस्ताव हमेशा सस्ता नहीं होता: ऊँचा प्रोसेसिंग शुल्क फ़ायदा खत्म कर सकता है।'],['Reducing-balance interest and equal monthly instalments. Prepayment or foreclosure charges, penal interest and floating-rate changes are not included: ask the lender for the key fact statement.','घटते शेष पर ब्याज और समान मासिक किस्तें। पूर्व-भुगतान या फ़ोरक्लोज़र शुल्क, दंड ब्याज और बदलती दर शामिल नहीं हैं: ऋणदाता से मुख्य तथ्य विवरण माँगें।']] });
+function sarIcsEsc(t){ return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'); }
+function sarEmiDates(day,n,from){ const out=[]; const t=from||new Date(); let y=t.getFullYear(), m=t.getMonth(); if(t.getDate()>day) m++; for(let i=0;i<n;i++){ const yy=y+Math.floor((m+i)/12), mm=(m+i)%12, dim=new Date(yy,mm+1,0).getDate(); out.push(new Date(yy,mm,Math.min(day,dim))); } return out; }
+function sarIcsBuild(emi,day,n,before,from){
+  const pad=x=>String(x).padStart(2,'0'), ymd=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()), now=new Date();
+  const stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+'Z';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MSME SAARTHI//EMI reminders//EN','CALSCALE:GREGORIAN'];
+  sarEmiDates(day,n,from).forEach((d,i)=>{ const e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);
+    L.push('BEGIN:VEVENT','UID:saarthi-emi-'+ymd(d)+'-'+i+'@msme-saarthi','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(e),
+      'SUMMARY:'+sarIcsEsc('Loan instalment due: Rs '+Math.round(emi)+' ('+(i+1)+' of '+n+')'),
+      'DESCRIPTION:'+sarIcsEsc('Keep enough balance in your account. A late or missed instalment hurts your credit score and adds penal charges.'),
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+sarIcsEsc('Loan instalment due soon'),'TRIGGER:-P'+Math.max(0,Math.round(before))+'D','END:VALARM','END:VEVENT'); });
+  L.push('END:VCALENDAR'); return L.join('\r\n')+'\r\n';
+}
+function sarEmiIcsDownload(){
+  const c=CALCS.find(x=>x.id==='remind'); const v=calcValues(c), msg=document.getElementById('icsMsg');
+  if(!(v.emi>0)||!(v.day>=1&&v.day<=31)||!(v.n>=1&&v.n<=360)){ if(msg) msg.textContent=T3('Enter the instalment amount, a due day (1 to 31) and the number of instalments (1 to 360).','किस्त की राशि, देय तारीख़ (1 से 31) और किस्तों की संख्या (1 से 360) लिखें।'); return; }
+  const ics=sarIcsBuild(v.emi,Math.round(v.day),Math.round(v.n),v.before);
+  try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'})); a.download='emi-reminders.ics'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500);
+    if(msg) msg.textContent=T3('File emi-reminders.ics created. Open it from your downloads and choose Add to Calendar.','फ़ाइल emi-reminders.ics बन गई। डाउनलोड से खोलकर "कैलेंडर में जोड़ें" चुनें।'); }
+  catch(e){ if(msg) msg.textContent=T3('This browser could not create the file.','इस ब्राउज़र में फ़ाइल नहीं बन सकी।'); }
+}
+CALCS.push({ id:'remind', ic:'⏰', n:['EMI reminder calendar','किस्त याद-दिलाने वाला कैलेंडर'],
+  d:['Make a file that puts every instalment date, with an alert, in your phone calendar','एक फ़ाइल बनाएँ जो हर किस्त की तारीख़ अलर्ट के साथ आपके फ़ोन कैलेंडर में डाल दे'],
+  f:[['emi','Monthly instalment (₹)','मासिक किस्त (₹)',0],['day','Due day of the month (1 to 31)','महीने की देय तारीख़ (1 से 31)',5],['n','Number of instalments','किस्तों की संख्या',36],['before','Remind me this many days before','इतने दिन पहले याद दिलाएँ',2]],
+  run:v=>{ if(!(v.emi>0)||!(v.day>=1&&v.day<=31)||!(v.n>=1&&v.n<=360)) return {rows:[],warn:[['Enter the instalment amount, a due day (1 to 31) and the number of instalments (1 to 360).','किस्त की राशि, देय तारीख़ (1 से 31) और किस्तों की संख्या (1 से 360) लिखें।']]};
+    const ds=sarEmiDates(Math.round(v.day),Math.round(v.n)), f=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+    return {rows:[['First due date','पहली देय तारीख़',f(ds[0]),'x','next '+Math.round(v.day)+' of the month'],['Last due date','अंतिम देय तारीख़',f(ds[ds.length-1]),'x','after '+Math.round(v.n)+' instalments'],['Total to be paid','कुल देय राशि',v.emi*Math.round(v.n),'m','Instalment × number of instalments']],warn:[]}; },
+  act:['sarEmiIcsDownload()','⬇ Create calendar file (.ics)','⬇ कैलेंडर फ़ाइल (.ics) बनाएँ'],
+  fm:[['Each due date = the chosen day of every month (the last day of the month if the month is shorter)','हर देय तारीख़ = हर महीने की चुनी हुई तारीख़ (महीना छोटा हो तो महीने का अंतिम दिन)']],
+  as:[['The file is made on your phone; nothing is uploaded. Dates start from the next due day counted from today: check the first date against your loan sanction letter or repayment schedule.','फ़ाइल आपके फ़ोन में ही बनती है; कुछ भी अपलोड नहीं होता। तारीख़ें आज से अगली देय तारीख़ पर शुरू होती हैं: पहली तारीख़ को अपने मंज़ूरी पत्र या चुकौती अनुसूची से मिला लें।'],['Calendar apps differ: if your phone does not offer to add the events when you open the file, import it from the calendar app settings. Not every phone has been tested.','कैलेंडर ऐप अलग-अलग होते हैं: फ़ाइल खोलने पर फ़ोन इवेंट जोड़ने का विकल्प न दे तो कैलेंडर ऐप की सेटिंग से इम्पोर्ट करें। हर फ़ोन पर जाँच नहीं हुई है।']] });
 function renderTools(){
   sarNav(renderTools, renderHub, S('tTools'));
-  document.getElementById('mainArea').innerHTML = `${sarFallbackBanner()}<div class="card"><h2>${S('tTools')}</h2><p class="muted small">${T3('Ten calculators. Each one shows the formula, the working for every number, and its assumptions. Nothing is saved or sent anywhere.','दस कैलकुलेटर। हर एक सूत्र, हर संख्या की गणना और मान्यताएँ दिखाता है। कुछ भी सहेजा या भेजा नहीं जाता।')}</p>
+  document.getElementById('mainArea').innerHTML = `${sarFallbackBanner()}<div class="card"><h2>${S('tTools')}</h2><p class="muted small">${T3('Twelve calculators. Each one shows the formula, the working for every number, and its assumptions. Nothing is saved or sent anywhere.','बारह कैलकुलेटर। हर एक सूत्र, हर संख्या की गणना और मान्यताएँ दिखाता है। कुछ भी सहेजा या भेजा नहीं जाता।')}</p>
   <div class="sar-tiles">${CALCS.map(c=>`<button class="sar-tile" data-calc="${c.id}" onclick="openCalc('${c.id}')"><span class="ic">${c.ic}</span><span><b>${T3(c.n[0],c.n[1])}</b><br><span class="small muted">${T3(c.d[0],c.d[1])}</span></span></button>`).join('')}</div></div>`;
 }
 function openCalc(id){ SAR.calc=id; renderCalcCur(); }
@@ -7294,8 +7345,8 @@ function renderCalcCur(){
   const inputs=c.f.map(f=>`<div><label>${T3(f[1],f[2])}${f[4]?` <span class="muted">(${f[4]})</span>`:''}</label><input type="number" inputmode="decimal" step="any" id="cf_${f[0]}" value="${f[3]||''}" oninput="calcRun()"></div>`).join('');
   document.getElementById('mainArea').innerHTML = `${sarFallbackBanner()}<div class="card"><h2>${c.ic} ${T3(c.n[0],c.n[1])}</h2><p class="muted small">${T3(c.d[0],c.d[1])}</p>
   <div class="grid fill-zone">${inputs}</div>
-  <div class="btnrow"><button class="btn gold" onclick="calcRun()">${S('calc')}</button></div>
-  <div id="calcOut"></div>
+  <div class="btnrow"><button class="btn gold" onclick="calcRun()">${S('calc')}</button>${c.act?`<button class="btn secondary" onclick="${c.act[0]}">${T3(c.act[1],c.act[2])}</button>`:''}</div>
+  ${c.act?'<div id="icsMsg" class="sar-note" aria-live="polite"></div>':''}<div id="calcOut"></div>
   <details open><summary><b>${S('formula')}</b></summary><ul class="small">${c.fm.map(x=>'<li>'+esc(T3(x[0],x[1]))+'</li>').join('')}</ul></details>
   <details open><summary><b>${S('assump')}</b></summary><ul class="small">${c.as.map(x=>'<li>'+esc(T3(x[0],x[1]))+'</li>').join('')}</ul></details>
   <div class="sar-note">${S('notApproval')}</div></div>`;
@@ -7701,6 +7752,7 @@ const MENTOR_KB = [
  {kw:['low sales','sales down','बिक्री कम','sales are low'],en:'First find out why: fewer customers, lower bill value, or lower price? Then act on that one. See Growth Advisor → Increasing sales, and run the Business Health Check.',hi:'पहले कारण खोजें: ग्राहक कम, बिल का मूल्य कम, या दाम कम? फिर उसी पर काम करें। विकास सलाहकार → बिक्री बढ़ाना देखें और व्यवसाय स्वास्थ्य जाँच चलाएँ।'}
 ];
 function menOffline(q){
+  { const sc=(typeof kbScoreCode==='function')?kbScoreCode(q):null; if(sc) return sc; }
   { const sc=(typeof kbScoreHow==='function')?kbScoreHow(q):null; if(sc) return sc; }
   const s=(q||'').toLowerCase(); let best=null,sc=0;
   MENTOR_KB.forEach(e=>{ let x=0; e.kw.forEach(k=>{ if(s.includes(k.toLowerCase())) x+=k.length; }); if(x>sc){ sc=x; best=e; } });
@@ -8774,6 +8826,8 @@ const QZ_BANK=[
 ['after',['Why match the bank passbook with the cash book every month?', 'बैंक पासबुक को हर महीने कैश बुक से क्यों मिलाएँ?', 'ਬੈਂਕ ਪਾਸਬੁੱਕ ਨੂੰ ਹਰ ਮਹੀਨੇ ਕੈਸ਼ ਬੁੱਕ ਨਾਲ ਕਿਉਂ ਮਿਲਾਈਏ?'],[['To find missed entries and differences', 'छूटी प्रविष्टियाँ और अंतर पकड़ने के लिए', 'ਛੁੱਟੀਆਂ ਐਂਟਰੀਆਂ ਅਤੇ ਫ਼ਰਕ ਫੜਨ ਲਈ'], ['It is a bank rule only', 'यह केवल बैंक का नियम है', 'ਇਹ ਸਿਰਫ਼ ਬੈਂਕ ਦਾ ਨਿਯਮ ਹੈ'], ['To pay less tax', 'कम कर देने के लिए', 'ਘੱਟ ਟੈਕਸ ਦੇਣ ਲਈ'], ['No reason', 'कोई कारण नहीं', 'ਕੋਈ ਕਾਰਨ ਨਹੀਂ']],0,['Matching finds unrecorded charges, wrong entries and cheques not yet cleared.', 'मिलान से दर्ज न हुए शुल्क, गलत प्रविष्टियाँ और अभी न भुनाए चेक पकड़ में आते हैं।', 'ਮਿਲਾਨ ਨਾਲ ਦਰਜ ਨਾ ਹੋਏ ਖ਼ਰਚੇ, ਗਲਤ ਐਂਟਰੀਆਂ ਅਤੇ ਹਾਲੇ ਨਾ ਭੁਨਾਏ ਚੈੱਕ ਫੜੇ ਜਾਂਦੇ ਹਨ।']],
 ['after',['Before giving goods on credit you should:', 'उधार माल देने से पहले आपको:', 'ਉਧਾਰ ਮਾਲ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਨੂੰ:'],[['Give to anyone who asks', 'जो माँगे उसे दें', 'ਜੋ ਮੰਗੇ ਉਸ ਨੂੰ ਦਿਓ'], ['Give only to known customers, with a written limit and due date', 'केवल जाने-पहचाने ग्राहकों को, लिखित सीमा और तारीख के साथ दें', 'ਸਿਰਫ਼ ਜਾਣੇ-ਪਛਾਣੇ ਗਾਹਕਾਂ ਨੂੰ, ਲਿਖਤੀ ਹੱਦ ਅਤੇ ਤਾਰੀਖ਼ ਨਾਲ ਦਿਓ'], ['Never record it', 'इसे कभी दर्ज न करें', 'ਇਸ ਨੂੰ ਕਦੇ ਦਰਜ ਨਾ ਕਰੋ'], ['Give double the quantity', 'दोगुना माल दें', 'ਦੁੱਗਣਾ ਮਾਲ ਦਿਓ']],1,['Unrecorded or unlimited credit turns into bad debts that eat profit.', 'बिना रिकॉर्ड या असीमित उधार डूबे कर्ज़ में बदलकर लाभ खा जाता है।', 'ਬਿਨਾਂ ਰਿਕਾਰਡ ਜਾਂ ਅਸੀਮਤ ਉਧਾਰ ਡੁੱਬੇ ਕਰਜ਼ੇ ਵਿੱਚ ਬਦਲ ਕੇ ਮੁਨਾਫ਼ਾ ਖਾ ਜਾਂਦਾ ਹੈ।']],
 ['score',['Which is a safe way to check your own CIBIL score for free?', 'अपना सिबिल स्कोर मुफ़्त जाँचने का सुरक्षित तरीका कौन-सा है?', 'ਆਪਣਾ ਸਿਬਿਲ ਸਕੋਰ ਮੁਫ਼ਤ ਜਾਂਚਣ ਦਾ ਸੁਰੱਖਿਅਤ ਤਰੀਕਾ ਕਿਹੜਾ ਹੈ?'],[['The official bureau site/app or a trusted payment app you installed yourself', 'आधिकारिक ब्यूरो साइट/ऐप या आपके खुद इंस्टॉल किए भरोसेमंद पेमेंट ऐप', 'ਅਧਿਕਾਰਤ ਬਿਊਰੋ ਸਾਈਟ/ਐਪ ਜਾਂ ਤੁਹਾਡੇ ਆਪ ਇੰਸਟਾਲ ਕੀਤੇ ਭਰੋਸੇਮੰਦ ਪੇਮੈਂਟ ਐਪ'], ['A WhatsApp link from an unknown number', 'अनजान नंबर से आया व्हाट्सऐप लिंक', 'ਅਣਜਾਣ ਨੰਬਰ ਤੋਂ ਆਇਆ ਵਟਸਐਪ ਲਿੰਕ'], ['Pay a person to "show" the score', 'किसी को पैसे देकर स्कोर "दिखवाना"', 'ਕਿਸੇ ਨੂੰ ਪੈਸੇ ਦੇ ਕੇ ਸਕੋਰ "ਦਿਖਵਾਉਣਾ"'], ['Share your PIN with a helper', 'किसी सहायक को पिन बताना', 'ਕਿਸੇ ਸਹਾਇਕ ਨੂੰ ਪਿੰਨ ਦੱਸਣਾ']],0,['Use only official apps/sites. Nobody needs a fee or your PIN to show your score.', 'केवल आधिकारिक ऐप/साइट इस्तेमाल करें। स्कोर दिखाने के लिए किसी को शुल्क या आपका पिन नहीं चाहिए।', 'ਸਿਰਫ਼ ਅਧਿਕਾਰਤ ਐਪ/ਸਾਈਟ ਵਰਤੋ। ਸਕੋਰ ਦਿਖਾਉਣ ਲਈ ਕਿਸੇ ਨੂੰ ਫ਼ੀਸ ਜਾਂ ਤੁਹਾਡਾ ਪਿੰਨ ਨਹੀਂ ਚਾਹੀਦਾ।']],
+['score',['A CIBIL report shows your score as -1 (NH). What does it usually mean?', 'सिबिल रिपोर्ट में आपका स्कोर -1 (NH) दिखता है। इसका आम तौर पर क्या मतलब है?', 'ਸਿਬਿਲ ਰਿਪੋਰਟ ਵਿੱਚ ਤੁਹਾਡਾ ਸਕੋਰ -1 (NH) ਦਿਸਦਾ ਹੈ। ਇਸ ਦਾ ਆਮ ਤੌਰ ਤੇ ਕੀ ਮਤਲਬ ਹੈ?'],[['Very bad credit history', 'बहुत ख़राब क्रेडिट इतिहास', 'ਬਹੁਤ ਮਾੜਾ ਕ੍ਰੈਡਿਟ ਇਤਿਹਾਸ'], ['No credit history yet (or no activity for about two years)', 'अभी कोई क्रेडिट इतिहास नहीं (या लगभग दो साल से कोई लेन-देन नहीं)', 'ਹਾਲੇ ਕੋਈ ਕ੍ਰੈਡਿਟ ਇਤਿਹਾਸ ਨਹੀਂ (ਜਾਂ ਲਗਭਗ ਦੋ ਸਾਲ ਤੋਂ ਕੋਈ ਲੈਣ-ਦੇਣ ਨਹੀਂ)'], ['A perfect score', 'सबसे बढ़िया स्कोर', 'ਸਭ ਤੋਂ ਵਧੀਆ ਸਕੋਰ'], ['The loan is rejected for ever', 'ऋण हमेशा के लिए अस्वीकार', 'ਕਰਜ਼ਾ ਹਮੇਸ਼ਾ ਲਈ ਰੱਦ']],1,['NH means "no history": there is no score yet. It is not a bad score; build history by repaying a small loan on time.', 'NH का मतलब "कोई इतिहास नहीं": अभी स्कोर नहीं है। यह ख़राब स्कोर नहीं है; छोटा ऋण समय पर चुकाकर इतिहास बनाएँ।', 'NH ਦਾ ਮਤਲਬ "ਕੋਈ ਇਤਿਹਾਸ ਨਹੀਂ": ਹਾਲੇ ਸਕੋਰ ਨਹੀਂ ਹੈ। ਇਹ ਮਾੜਾ ਸਕੋਰ ਨਹੀਂ ਹੈ; ਛੋਟਾ ਕਰਜ਼ਾ ਸਮੇਂ ਸਿਰ ਮੋੜ ਕੇ ਇਤਿਹਾਸ ਬਣਾਓ।']],
+['score',['A normal CIBIL score lies between:', 'सामान्य सिबिल स्कोर किनके बीच होता है:', 'ਆਮ ਸਿਬਿਲ ਸਕੋਰ ਕਿਨ੍ਹਾਂ ਦੇ ਵਿਚਕਾਰ ਹੁੰਦਾ ਹੈ:'],[['0 and 100', '0 और 100', '0 ਅਤੇ 100'], ['300 and 900', '300 और 900', '300 ਅਤੇ 900'], ['1 and 10', '1 और 10', '1 ਅਤੇ 10'], ['500 and 5000', '500 और 5000', '500 ਅਤੇ 5000']],1,['The score is a three-digit number from 300 to 900. 0 (NA) and -1 (NH) are special codes meaning "no score yet".', 'स्कोर 300 से 900 के बीच तीन अंकों की संख्या है। 0 (NA) और -1 (NH) विशेष कोड हैं जिनका मतलब "अभी स्कोर नहीं" है।', 'ਸਕੋਰ 300 ਤੋਂ 900 ਦੇ ਵਿਚਕਾਰ ਤਿੰਨ ਅੰਕਾਂ ਦੀ ਸੰਖਿਆ ਹੈ। 0 (NA) ਅਤੇ -1 (NH) ਖ਼ਾਸ ਕੋਡ ਹਨ ਜਿਨ੍ਹਾਂ ਦਾ ਮਤਲਬ "ਹਾਲੇ ਸਕੋਰ ਨਹੀਂ" ਹੈ।']],
 ['score',['A call offers to "raise your CIBIL score" for a fee. This is:', 'एक कॉल शुल्क लेकर "आपका सिबिल स्कोर बढ़ाने" की पेशकश करता है। यह है:', 'ਇੱਕ ਕਾਲ ਫ਼ੀਸ ਲੈ ਕੇ "ਤੁਹਾਡਾ ਸਿਬਿਲ ਸਕੋਰ ਵਧਾਉਣ" ਦੀ ਪੇਸ਼ਕਸ਼ ਕਰਦੀ ਹੈ। ਇਹ ਹੈ:'],[['A bank service', 'बैंक की सेवा', 'ਬੈਂਕ ਦੀ ਸੇਵਾ'], ['A scam; hang up', 'ठगी; फ़ोन काट दें', 'ਠੱਗੀ; ਫ਼ੋਨ ਕੱਟ ਦਿਓ'], ['A government scheme', 'सरकारी योजना', 'ਸਰਕਾਰੀ ਯੋਜਨਾ'], ['A free upgrade', 'मुफ़्त अपग्रेड', 'ਮੁਫ਼ਤ ਅਪਗ੍ਰੇਡ']],1,['A score improves by paying on time, not by paying a stranger. Report such calls on 1930 or the cybercrime portal.', 'स्कोर समय पर भुगतान से सुधरता है, किसी अजनबी को पैसे देने से नहीं। ऐसे कॉल की शिकायत 1930 या साइबर क्राइम पोर्टल पर करें।', 'ਸਕੋਰ ਸਮੇਂ ਸਿਰ ਭੁਗਤਾਨ ਨਾਲ ਸੁਧਰਦਾ ਹੈ, ਕਿਸੇ ਅਜਨਬੀ ਨੂੰ ਪੈਸੇ ਦੇਣ ਨਾਲ ਨਹੀਂ। ਅਜਿਹੇ ਕਾਲ ਦੀ ਸ਼ਿਕਾਇਤ 1930 ਜਾਂ ਸਾਈਬਰ ਕ੍ਰਾਈਮ ਪੋਰਟਲ ਤੇ ਕਰੋ।']]
 ];
 const QZ_UI={
@@ -8966,6 +9020,28 @@ const SC_LINK=SC_FROM?SC_FROM.link:'https://www.cibil.com/freecibilscore';
 const SC_PICK=(a,idx)=>({en:idx.map(i=>SC_FROM.p.en[i]),hi:idx.map(i=>SC_FROM.p.hi[i]),pa:idx.map(i=>SC_FROM.p.pa[i])});
 const SC_SECS=SC_FROM?[
  {id:'what',ic:'📊',n:{en:'What is a credit score?',hi:'क्रेडिट स्कोर क्या है?',pa:'ਕ੍ਰੈਡਿਟ ਸਕੋਰ ਕੀ ਹੈ?'},p:SC_PICK(0,[0])},
+ {id:'range',ic:'🔢',chk:true,n:{en:'Score range, and what 0 and -1 (NA / NH) mean',hi:'स्कोर की सीमा, और 0 व -1 (NA / NH) का मतलब',pa:'ਸਕੋਰ ਦੀ ਹੱਦ, ਅਤੇ 0 ਤੇ -1 (NA / NH) ਦਾ ਮਤਲਬ'},p:{
+  en:['A CIBIL score is a three-digit number from 300 to 900. A higher number is better.',
+   'Rule of thumb: many lenders like 750 and above; 700 to 749 is usually acceptable; below 650 the bank may ask more questions or decline. Every lender has its own policy.',
+   'Score 0 (shown as "NA", not applicable): you do have some credit history, but it is less than about six months old, so a score cannot be made yet.',
+   'Score -1 (shown as "NH", no history): there is no credit history at all, or no credit activity for about two years. Rarely, it is an error in the report.',
+   'A 0 or -1 is not a bad score. It means "no score yet". Even so, some banks may ask for extra proof or a guarantor, or may decline because of their policy.',
+   'What to do: start small, for example a small loan, or a credit card against a fixed deposit, and repay every instalment on time for at least six months. If you have already taken loans but still see -1 or 0, check the name, date of birth, PAN and mobile number in the report against the bank records and ask the bank to correct them. Do not apply to many lenders at once.',
+   'These meanings are taken from published explanations by lenders and finance websites, not from a CIBIL rulebook: confirm with CIBIL or your bank.'],
+  hi:['सिबिल स्कोर 300 से 900 के बीच तीन अंकों की संख्या होती है। संख्या जितनी ज़्यादा, उतना अच्छा।',
+   'मोटा नियम: कई ऋणदाता 750 और उससे ऊपर पसंद करते हैं; 700 से 749 आम तौर पर ठीक माना जाता है; 650 से नीचे बैंक ज़्यादा सवाल पूछ सकता है या मना कर सकता है। हर ऋणदाता की अपनी नीति होती है।',
+   'स्कोर 0 (रिपोर्ट में "NA" यानी लागू नहीं): आपका क्रेडिट इतिहास है, पर लगभग छह महीने से कम पुराना है, इसलिए अभी स्कोर नहीं बन सकता।',
+   'स्कोर -1 (रिपोर्ट में "NH" यानी कोई इतिहास नहीं): कोई क्रेडिट इतिहास नहीं है, या लगभग दो साल से कोई लेन-देन नहीं हुआ। कभी-कभी रिपोर्ट की गलती भी हो सकती है।',
+   '0 या -1 ख़राब स्कोर नहीं है। इसका मतलब है "अभी स्कोर नहीं बना"। फिर भी कुछ बैंक नीति के कारण अतिरिक्त प्रमाण या गारंटर माँग सकते हैं, या मना कर सकते हैं।',
+   'क्या करें: छोटी शुरुआत करें, जैसे छोटा ऋण, या फिक्स्ड डिपॉज़िट के बदले क्रेडिट कार्ड, और हर किस्त कम से कम छह महीने समय पर चुकाएँ। अगर आप पहले ऋण ले चुके हैं पर फिर भी -1 या 0 दिखे, तो रिपोर्ट में नाम, जन्मतिथि, पैन और मोबाइल नंबर बैंक रिकॉर्ड से मिलाएँ और बैंक से सुधरवाएँ। एक साथ कई ऋणदाताओं को आवेदन न करें।',
+   'ये अर्थ ऋणदाताओं और वित्तीय वेबसाइटों की प्रकाशित व्याख्याओं से लिए गए हैं, सिबिल की नियमावली से नहीं: सिबिल या अपने बैंक से पक्का कर लें।'],
+  pa:['ਸਿਬਿਲ ਸਕੋਰ 300 ਤੋਂ 900 ਦੇ ਵਿਚਕਾਰ ਤਿੰਨ ਅੰਕਾਂ ਦੀ ਸੰਖਿਆ ਹੁੰਦੀ ਹੈ। ਸੰਖਿਆ ਜਿੰਨੀ ਵੱਧ, ਓਨਾ ਚੰਗਾ।',
+   'ਮੋਟਾ ਨਿਯਮ: ਕਈ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲੇ 750 ਅਤੇ ਉੱਪਰ ਪਸੰਦ ਕਰਦੇ ਹਨ; 700 ਤੋਂ 749 ਆਮ ਤੌਰ ਤੇ ਠੀਕ ਮੰਨਿਆ ਜਾਂਦਾ ਹੈ; 650 ਤੋਂ ਹੇਠਾਂ ਬੈਂਕ ਹੋਰ ਸਵਾਲ ਪੁੱਛ ਸਕਦਾ ਹੈ ਜਾਂ ਨਾਂਹ ਕਰ ਸਕਦਾ ਹੈ। ਹਰ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲੇ ਦੀ ਆਪਣੀ ਨੀਤੀ ਹੁੰਦੀ ਹੈ।',
+   'ਸਕੋਰ 0 (ਰਿਪੋਰਟ ਵਿੱਚ "NA" ਯਾਨੀ ਲਾਗੂ ਨਹੀਂ): ਤੁਹਾਡਾ ਕ੍ਰੈਡਿਟ ਇਤਿਹਾਸ ਹੈ, ਪਰ ਲਗਭਗ ਛੇ ਮਹੀਨਿਆਂ ਤੋਂ ਘੱਟ ਪੁਰਾਣਾ ਹੈ, ਇਸ ਲਈ ਹਾਲੇ ਸਕੋਰ ਨਹੀਂ ਬਣ ਸਕਦਾ।',
+   'ਸਕੋਰ -1 (ਰਿਪੋਰਟ ਵਿੱਚ "NH" ਯਾਨੀ ਕੋਈ ਇਤਿਹਾਸ ਨਹੀਂ): ਕੋਈ ਕ੍ਰੈਡਿਟ ਇਤਿਹਾਸ ਨਹੀਂ ਹੈ, ਜਾਂ ਲਗਭਗ ਦੋ ਸਾਲ ਤੋਂ ਕੋਈ ਲੈਣ-ਦੇਣ ਨਹੀਂ ਹੋਇਆ। ਕਦੇ-ਕਦੇ ਰਿਪੋਰਟ ਦੀ ਗ਼ਲਤੀ ਵੀ ਹੋ ਸਕਦੀ ਹੈ।',
+   '0 ਜਾਂ -1 ਮਾੜਾ ਸਕੋਰ ਨਹੀਂ ਹੈ। ਇਸ ਦਾ ਮਤਲਬ ਹੈ "ਹਾਲੇ ਸਕੋਰ ਨਹੀਂ ਬਣਿਆ"। ਫਿਰ ਵੀ ਕੁਝ ਬੈਂਕ ਨੀਤੀ ਕਾਰਨ ਵਾਧੂ ਸਬੂਤ ਜਾਂ ਗਾਰੰਟਰ ਮੰਗ ਸਕਦੇ ਹਨ, ਜਾਂ ਨਾਂਹ ਕਰ ਸਕਦੇ ਹਨ।',
+   'ਕੀ ਕਰੀਏ: ਛੋਟੀ ਸ਼ੁਰੂਆਤ ਕਰੋ, ਜਿਵੇਂ ਛੋਟਾ ਕਰਜ਼ਾ, ਜਾਂ ਫਿਕਸਡ ਡਿਪਾਜ਼ਿਟ ਦੇ ਬਦਲੇ ਕ੍ਰੈਡਿਟ ਕਾਰਡ, ਅਤੇ ਹਰ ਕਿਸ਼ਤ ਘੱਟੋ-ਘੱਟ ਛੇ ਮਹੀਨੇ ਸਮੇਂ ਸਿਰ ਮੋੜੋ। ਜੇ ਤੁਸੀਂ ਪਹਿਲਾਂ ਕਰਜ਼ਾ ਲਿਆ ਹੈ ਪਰ ਫਿਰ ਵੀ -1 ਜਾਂ 0 ਦਿਸੇ, ਤਾਂ ਰਿਪੋਰਟ ਵਿੱਚ ਨਾਂ, ਜਨਮ ਮਿਤੀ, ਪੈਨ ਅਤੇ ਮੋਬਾਈਲ ਨੰਬਰ ਬੈਂਕ ਰਿਕਾਰਡ ਨਾਲ ਮਿਲਾਓ ਅਤੇ ਬੈਂਕ ਤੋਂ ਠੀਕ ਕਰਵਾਓ। ਇੱਕੋ ਵੇਲੇ ਕਈ ਥਾਂ ਅਰਜ਼ੀ ਨਾ ਦਿਓ।',
+   'ਇਹ ਮਤਲਬ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲਿਆਂ ਅਤੇ ਵਿੱਤੀ ਵੈੱਬਸਾਈਟਾਂ ਦੀਆਂ ਛਪੀਆਂ ਵਿਆਖਿਆਵਾਂ ਤੋਂ ਲਏ ਗਏ ਹਨ, ਸਿਬਿਲ ਦੀ ਨਿਯਮਾਵਲੀ ਤੋਂ ਨਹੀਂ: ਸਿਬਿਲ ਜਾਂ ਆਪਣੇ ਬੈਂਕ ਤੋਂ ਪੱਕਾ ਕਰ ਲਓ।']}},
  {id:'gpay',ic:'🟦',n:{en:'Google Pay',hi:'गूगल पे',pa:'ਗੂਗਲ ਪੇ'},p:SC_PICK(0,[1])},
  {id:'phonepe',ic:'🟪',n:{en:'PhonePe',hi:'फ़ोनपे',pa:'ਫ਼ੋਨਪੇ'},p:SC_PICK(0,[2])},
  {id:'paytm',ic:'🟦',n:{en:'Paytm',hi:'पेटीएम',pa:'ਪੇਟੀਐਮ'},p:SC_PICK(0,[3])},
@@ -8978,9 +9054,32 @@ const SC_UI={
  intro:{en:'See your own credit score for free in Google Pay, PhonePe or Paytm, or from the credit bureau, and learn what to do with it. Press the Listen button to hear any part.',hi:'अपना क्रेडिट स्कोर गूगल पे, फ़ोनपे या पेटीएम में, या क्रेडिट ब्यूरो से मुफ़्त देखें और जानें कि उसका क्या करना है। कोई भी भाग सुनने के लिए सुनें बटन दबाएँ।',pa:'ਆਪਣਾ ਕ੍ਰੈਡਿਟ ਸਕੋਰ ਗੂਗਲ ਪੇ, ਫ਼ੋਨਪੇ ਜਾਂ ਪੇਟੀਐਮ ਵਿੱਚ, ਜਾਂ ਕ੍ਰੈਡਿਟ ਬਿਊਰੋ ਤੋਂ ਮੁਫ਼ਤ ਵੇਖੋ ਅਤੇ ਜਾਣੋ ਕਿ ਉਸ ਦਾ ਕੀ ਕਰਨਾ ਹੈ। ਕੋਈ ਵੀ ਹਿੱਸਾ ਸੁਣਨ ਲਈ ਸੁਣੋ ਬਟਨ ਦਬਾਓ।'},
  start:{en:'Start: what is a credit score?',hi:'शुरू करें: क्रेडिट स्कोर क्या है?',pa:'ਸ਼ੁਰੂ ਕਰੋ: ਕ੍ਰੈਡਿਟ ਸਕੋਰ ਕੀ ਹੈ?'},
  prev:{en:'Previous',hi:'पिछला',pa:'ਪਿਛਲਾ'}, next:{en:'Next',hi:'अगला',pa:'ਅਗਲਾ'},
+ chkq:{en:'Type the score you see (or tap NA or NH):',hi:'आपको जो स्कोर दिखे वह लिखें (या NA / NH दबाएँ):',pa:'ਤੁਹਾਨੂੰ ਜੋ ਸਕੋਰ ਦਿਸੇ ਉਹ ਲਿਖੋ (ਜਾਂ NA / NH ਦਬਾਓ):'},
+ chkgo:{en:'What does it mean?',hi:'इसका मतलब क्या है?',pa:'ਇਸ ਦਾ ਮਤਲਬ ਕੀ ਹੈ?'},
+ chkna:{en:'NA (0)',hi:'NA (0)',pa:'NA (0)'}, chknh:{en:'NH (-1)',hi:'NH (-1)',pa:'NH (-1)'},
+ chkhead:{en:'Check what your score means',hi:'अपने स्कोर का मतलब जाँचें',pa:'ਆਪਣੇ ਸਕੋਰ ਦਾ ਮਤਲਬ ਜਾਂਚੋ'},
  open:{en:'Official CIBIL free score page (needs internet)',hi:'सिबिल का आधिकारिक मुफ़्त स्कोर पेज (इंटरनेट चाहिए)',pa:'ਸਿਬਿਲ ਦਾ ਅਧਿਕਾਰਤ ਮੁਫ਼ਤ ਸਕੋਰ ਪੇਜ (ਇੰਟਰਨੈੱਟ ਚਾਹੀਦਾ)'},
  note:{en:'App menus and free-report terms change from time to time: confirm on the app or the official site. SAARTHI never fetches or stores your score, PAN or phone number.',hi:'ऐप के मेन्यू और मुफ़्त रिपोर्ट की शर्तें समय-समय पर बदलती हैं: ऐप या आधिकारिक साइट पर जाँचें। सारथी आपका स्कोर, पैन या फ़ोन नंबर न निकालता है, न सहेजता है।',pa:'ਐਪ ਦੇ ਮੀਨੂ ਅਤੇ ਮੁਫ਼ਤ ਰਿਪੋਰਟ ਦੀਆਂ ਸ਼ਰਤਾਂ ਸਮੇਂ-ਸਮੇਂ ਤੇ ਬਦਲਦੀਆਂ ਹਨ: ਐਪ ਜਾਂ ਅਧਿਕਾਰਤ ਸਾਈਟ ਤੇ ਜਾਂਚੋ। ਸਾਰਥੀ ਤੁਹਾਡਾ ਸਕੋਰ, ਪੈਨ ਜਾਂ ਫ਼ੋਨ ਨੰਬਰ ਨਾ ਕੱਢਦਾ ਹੈ, ਨਾ ਸੇਵ ਕਰਦਾ ਹੈ।'}
 };
+function scMeaning(raw,L){
+  const t=String(raw==null?'':raw).trim().toUpperCase().replace(/[−–—]/g,'-');
+  const M={
+   nan:{en:'Please type a number such as 742, or tap NA or NH.',hi:'कृपया 742 जैसी कोई संख्या लिखें, या NA / NH दबाएँ।',pa:'ਕਿਰਪਾ ਕਰਕੇ 742 ਵਰਗੀ ਕੋਈ ਸੰਖਿਆ ਲਿਖੋ, ਜਾਂ NA / NH ਦਬਾਓ।'},
+   nh:{en:'-1 (NH): no credit history, or no credit activity for about two years. It is not a bad score, it means "no score yet". Start small and repay on time; if you have had loans, check the report for errors.',hi:'-1 (NH): कोई क्रेडिट इतिहास नहीं, या लगभग दो साल से कोई लेन-देन नहीं। यह ख़राब स्कोर नहीं, "अभी स्कोर नहीं" है। छोटी शुरुआत करें और समय पर चुकाएँ; पहले ऋण लिया हो तो रिपोर्ट में गलती जाँचें।',pa:'-1 (NH): ਕੋਈ ਕ੍ਰੈਡਿਟ ਇਤਿਹਾਸ ਨਹੀਂ, ਜਾਂ ਲਗਭਗ ਦੋ ਸਾਲ ਤੋਂ ਕੋਈ ਲੈਣ-ਦੇਣ ਨਹੀਂ। ਇਹ ਮਾੜਾ ਸਕੋਰ ਨਹੀਂ, "ਹਾਲੇ ਸਕੋਰ ਨਹੀਂ" ਹੈ। ਛੋਟੀ ਸ਼ੁਰੂਆਤ ਕਰੋ ਅਤੇ ਸਮੇਂ ਸਿਰ ਮੋੜੋ; ਪਹਿਲਾਂ ਕਰਜ਼ਾ ਲਿਆ ਹੋਵੇ ਤਾਂ ਰਿਪੋਰਟ ਵਿੱਚ ਗ਼ਲਤੀ ਜਾਂਚੋ।'},
+   na:{en:'0 (NA): some credit history exists but it is less than about six months old, so a score cannot be made yet. Keep repaying on time and check again after a few months.',hi:'0 (NA): कुछ क्रेडिट इतिहास है पर लगभग छह महीने से कम पुराना है, इसलिए अभी स्कोर नहीं बन सकता। समय पर चुकाते रहें और कुछ महीने बाद फिर देखें।',pa:'0 (NA): ਕੁਝ ਕ੍ਰੈਡਿਟ ਇਤਿਹਾਸ ਹੈ ਪਰ ਲਗਭਗ ਛੇ ਮਹੀਨਿਆਂ ਤੋਂ ਘੱਟ ਪੁਰਾਣਾ ਹੈ, ਇਸ ਲਈ ਹਾਲੇ ਸਕੋਰ ਨਹੀਂ ਬਣ ਸਕਦਾ। ਸਮੇਂ ਸਿਰ ਮੋੜਦੇ ਰਹੋ ਅਤੇ ਕੁਝ ਮਹੀਨਿਆਂ ਬਾਅਦ ਫਿਰ ਵੇਖੋ।'},
+   out:{en:'This is outside the normal 300 to 900 range (and is not 0 or -1). Please check what you typed, or look at your report again.',hi:'यह सामान्य 300 से 900 की सीमा से बाहर है (और 0 या -1 भी नहीं)। कृपया जो लिखा है उसे जाँचें, या रिपोर्ट फिर देखें।',pa:'ਇਹ ਆਮ 300 ਤੋਂ 900 ਦੀ ਹੱਦ ਤੋਂ ਬਾਹਰ ਹੈ (ਅਤੇ 0 ਜਾਂ -1 ਵੀ ਨਹੀਂ)। ਕਿਰਪਾ ਕਰਕੇ ਜੋ ਲਿਖਿਆ ਹੈ ਉਸ ਨੂੰ ਜਾਂਚੋ, ਜਾਂ ਰਿਪੋਰਟ ਫਿਰ ਵੇਖੋ।'},
+   low:{en:'Low. Lenders may ask more questions or decline. Pay every due on time, keep card use low, and do not apply to many lenders at once.',hi:'कम। ऋणदाता ज़्यादा सवाल पूछ सकते हैं या मना कर सकते हैं। हर बकाया समय पर चुकाएँ, कार्ड का उपयोग कम रखें, और एक साथ कई जगह आवेदन न करें।',pa:'ਘੱਟ। ਕਰਜ਼ਾ ਦੇਣ ਵਾਲੇ ਹੋਰ ਸਵਾਲ ਪੁੱਛ ਸਕਦੇ ਹਨ ਜਾਂ ਨਾਂਹ ਕਰ ਸਕਦੇ ਹਨ। ਹਰ ਬਕਾਇਆ ਸਮੇਂ ਸਿਰ ਮੋੜੋ, ਕਾਰਡ ਦੀ ਵਰਤੋਂ ਘੱਟ ਰੱਖੋ, ਅਤੇ ਇੱਕੋ ਵੇਲੇ ਕਈ ਥਾਂ ਅਰਜ਼ੀ ਨਾ ਦਿਓ।'},
+   fair:{en:'Fair. Some lenders may lend, perhaps at a higher rate or with more questions. Repaying on time will improve it.',hi:'ठीक-ठाक। कुछ ऋणदाता ऋण दे सकते हैं, शायद ऊँची दर पर या ज़्यादा सवालों के बाद। समय पर चुकाने से यह सुधरेगा।',pa:'ਠੀਕ-ਠਾਕ। ਕੁਝ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲੇ ਕਰਜ਼ਾ ਦੇ ਸਕਦੇ ਹਨ, ਸ਼ਾਇਦ ਉੱਚੀ ਦਰ ਤੇ ਜਾਂ ਵਧੇਰੇ ਸਵਾਲਾਂ ਮਗਰੋਂ। ਸਮੇਂ ਸਿਰ ਮੋੜਨ ਨਾਲ ਇਹ ਸੁਧਰੇਗਾ।'},
+   good:{en:'Good. Usually acceptable to many lenders. Keep paying on time.',hi:'अच्छा। आम तौर पर कई ऋणदाताओं को स्वीकार्य। समय पर चुकाते रहें।',pa:'ਚੰਗਾ। ਆਮ ਤੌਰ ਤੇ ਕਈ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲਿਆਂ ਨੂੰ ਮਨਜ਼ੂਰ। ਸਮੇਂ ਸਿਰ ਮੋੜਦੇ ਰਹੋ।'},
+   vgood:{en:'Very good. Many lenders prefer this level. Keep it up.',hi:'बहुत अच्छा। कई ऋणदाता इस स्तर को पसंद करते हैं। इसे बनाए रखें।',pa:'ਬਹੁਤ ਚੰਗਾ। ਕਈ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲੇ ਇਸ ਪੱਧਰ ਨੂੰ ਪਸੰਦ ਕਰਦੇ ਹਨ। ਇਸ ਨੂੰ ਬਣਾਈ ਰੱਖੋ।'},
+   rule:{en:'Rule of thumb only; each lender decides for itself.',hi:'सिर्फ़ मोटा नियम; हर ऋणदाता अपना निर्णय खुद लेता है।',pa:'ਸਿਰਫ਼ ਮੋਟਾ ਨਿਯਮ; ਹਰ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲਾ ਆਪਣਾ ਫ਼ੈਸਲਾ ਆਪ ਕਰਦਾ ਹੈ।'}};
+  let k;
+  if(t==='NH'||t==='-1') k='nh'; else if(t==='NA'||t==='0') k='na';
+  else if(!/^\d{1,4}$/.test(t)) k='nan';
+  else { const n=+t; k=(n<300||n>900)?'out':n<650?'low':n<700?'fair':n<750?'good':'vgood'; }
+  return M[k][L]+((k==='nan'||k==='out'||k==='nh'||k==='na')?'':' '+M.rule[L]);
+}
+function scCheckRun(v){ const el=document.getElementById('scIn'); const val=(v!==undefined)?v:(el?el.value:''); if(el&&v!==undefined) el.value=v; const o=document.getElementById('scOut'); if(o) o.textContent=scMeaning(val,scL()); }
 function scL(){ return SLANG==='pa'?'pa':SLANG==='hi'?'hi':'en'; }
 function scT(k){ return SC_UI[k][scL()]; }
 function renderScore(){
@@ -8994,8 +9093,9 @@ function renderScoreCur(){
   sarNav(renderScoreCur, renderScore, SC_UI.title[scL()]);
   const L=scL(), i=Math.max(0,SC_SECS.findIndex(s=>s.id===SAR.sc)), s=SC_SECS[i];
   const body=`<ol class="ft-list">${s.p[L].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${s.link?`<p><a class="btn secondary" href="${esc(SC_LINK)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(scT('open'))}</a></p>`:''}`;
+  const chk=s.chk?`<div class="card"><h3>${esc(scT('chkhead'))}</h3><label for="scIn">${esc(scT('chkq'))}</label><input id="scIn" type="text" inputmode="text" autocomplete="off" maxlength="4" style="width:100%;padding:12px;font-size:18px;margin:6px 0;border:2px solid #c8962e;border-radius:8px" onkeydown="if(event.key==='Enter')scCheckRun()"><div class="btnrow"><button class="btn gold" onclick="scCheckRun()">${esc(scT('chkgo'))}</button><button class="btn secondary" onclick="scCheckRun('0')">${esc(scT('chkna'))}</button><button class="btn secondary" onclick="scCheckRun('-1')">${esc(scT('chknh'))}</button></div><div id="scOut" class="sar-note" aria-live="polite" style="margin-top:8px;font-weight:600"></div></div>`:'';
   const nx=SC_SECS[(i+1)%SC_SECS.length], pv=SC_SECS[(i+SC_SECS.length-1)%SC_SECS.length];
-  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><h2>${s.ic} ${i+1}. ${esc(s.n[L])}</h2>${body}</div>
+  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><h2>${s.ic} ${i+1}. ${esc(s.n[L])}</h2>${body}</div>${chk}
    <div class="btnrow"><button class="btn secondary" onclick="SAR.sc='${pv.id}';renderScoreCur()">← ${esc(scT('prev'))}</button><button class="btn gold" onclick="SAR.sc='${nx.id}';renderScoreCur()">${esc(scT('next'))} →</button></div>
    <div class="card small"><div class="sar-note">${esc(scT('note'))}</div></div>`;
 }
@@ -9080,6 +9180,14 @@ function mlHtml(){
 function mlContactBtn(){ return `<div style="margin-top:8px"><button class="btn secondary" onclick="renderIntegrate()">👨‍💻 ${esc(TP('Contact developer & my links','डेवलपर से संपर्क व मेरे लिंक','ਡਿਵੈਲਪਰ ਨਾਲ ਸੰਪਰਕ ਅਤੇ ਮੇਰੇ ਲਿੰਕ'))}</button></div>`; }
 
 /* "how do I check my CIBIL / credit score free (Google Pay, PhonePe, Paytm)?" → the step-by-step part of After the Loan */
+function kbScoreCode(q){
+  const t=String(q||'').toLowerCase(); if(typeof SC_SECS==='undefined') return null;
+  const about=/cibil|credit score|credit report|score|सिबिल|क्रेडिट स्कोर|स्कोर|ਸਿਬਿਲ|ਕ੍ਰੈਡਿਟ ਸਕੋਰ|ਸਕੋਰ/.test(t);
+  const code=/(^|[\s(])[-−–]\s?1(?![0-9])|minus|negative|(^|\s)0(\s|$|[?.,])|zero|\bnh\b|\bna\b|no history|no credit history|range|between 300|300|900|माइनस|शून्य|इतिहास नहीं|सीमा|ਮਾਈਨਸ|ਜ਼ੀਰੋ|ਸਿਫ਼ਰ|ਇਤਿਹਾਸ ਨਹੀਂ|ਹੱਦ/.test(t);
+  if(!(about&&code)) return null;
+  const L=kbLang(), lc=['en','hi','pa'][L], r=SC_SECS.find(x=>x.id==='range'); if(!r) return null;
+  return r.n[lc]+' / '+kbMenu('tScore')+':\n'+r.p[lc].map(x=>'• '+x).join('\n')+'\n\n'+({0:'Menu',1:'मेन्यू',2:'ਮੀਨੂ'}[L])+' → '+kbMenu('tScore');
+}
 function kbScoreHow(q){
   const t=String(q||'').toLowerCase(); if(typeof SC_SECS==='undefined'||!SC_SECS.length) return null;
   const about=/cibil|credit score|credit report|सिबिल|क्रेडिट स्कोर|क्रेडिट रिपोर्ट|ਸਿਬਿਲ|ਕ੍ਰੈਡਿਟ ਸਕੋਰ|ਕ੍ਰੈਡਿਟ ਰਿਪੋਰਟ/.test(t);
@@ -9342,8 +9450,8 @@ const SAR_HELP = {
   en:['Twelve short steps from choosing the activity to listing risks. Use Next and Back.','Write your own answers on paper or in Mentor while you go; the guide does not store them.','After step 12, use Financial Tools to put numbers on your plan.'],
   hi:['गतिविधि चुनने से जोखिम सूचीबद्ध करने तक बारह छोटे चरण। Next व Back का उपयोग करें।','चलते-चलते अपने उत्तर कागज़ पर या मेंटर में लिखें; गाइड उन्हें सहेजता नहीं।','चरण 12 के बाद योजना में आँकड़े भरने के लिए वित्तीय टूल्स उपयोग करें।']},
  tools:{ic:'🧮',n:['Financial Tools','वित्तीय टूल्स'],
-  en:['Ten calculators: project cost, working capital, break-even, profit, cash flow, DSCR, repayment capacity, EMI, ROI and margin.','Type numbers in the boxes; results update at once. Open Formula and Assumptions under each tool to see exactly how it is worked out.','All results are estimates from your inputs, not guarantees.'],
-  hi:['दस कैलकुलेटर: परियोजना लागत, कार्यशील पूँजी, ब्रेक-ईवन, लाभ, कैश फ़्लो, DSCR, चुकौती क्षमता, EMI, ROI व मार्जिन।','डिब्बों में संख्या लिखें; परिणाम तुरंत बदलते हैं। हर टूल में सूत्र व मान्यताएँ खोलकर देखें कि गणना कैसे हुई।','सभी परिणाम आपके इनपुट पर आधारित अनुमान हैं, गारंटी नहीं।']},
+  en:['Twelve calculators: project cost, working capital, break-even, profit, cash flow, DSCR, repayment capacity, EMI, ROI, margin, a comparison of two loan offers, and an EMI reminder calendar for your phone.','Type numbers in the boxes; results update at once. Open Formula and Assumptions under each tool to see exactly how it is worked out.','All results are estimates from your inputs, not guarantees.'],
+  hi:['बारह कैलकुलेटर (आख़िरी दो: दो ऋण प्रस्तावों की तुलना और फ़ोन के लिए किस्त याद-दिलाने वाला कैलेंडर): परियोजना लागत, कार्यशील पूँजी, ब्रेक-ईवन, लाभ, कैश फ़्लो, DSCR, चुकौती क्षमता, EMI, ROI व मार्जिन।','डिब्बों में संख्या लिखें; परिणाम तुरंत बदलते हैं। हर टूल में सूत्र व मान्यताएँ खोलकर देखें कि गणना कैसे हुई।','सभी परिणाम आपके इनपुट पर आधारित अनुमान हैं, गारंटी नहीं।']},
  mentor:{ic:'🤝',n:['AI Business Mentor','AI बिज़नेस मेंटर'],
   en:['Method 1 (Guided): answer one question at a time and get a plan summary. This works offline and is rule-based, not AI.','Method 2 (Free chat): ask anything. Without an AI service, you get an offline help-guide answer labelled "not AI". If nothing matches, it says so.','To use AI, open Settings (⚙) and add a proxy URL or key. The app asks your permission before sending anything, and never saves the key.','Every AI line is tagged Verified, Assumption or Suggestion. Treat Assumption and Suggestion as things to check.'],
   hi:['तरीका 1 (निर्देशित): एक-एक प्रश्न का उत्तर दें और योजना सारांश पाएँ। यह ऑफ़लाइन व नियम-आधारित है, AI नहीं।','तरीका 2 (खुली बातचीत): कुछ भी पूछें। AI सेवा न हो तो ऑफ़लाइन सहायता-गाइड का उत्तर "AI नहीं" लिखकर मिलता है। कुछ न मिले तो वही बताता है।','AI के लिए Settings (⚙) में प्रॉक्सी URL या कुंजी डालें। कुछ भी भेजने से पहले ऐप अनुमति माँगता है और कुंजी सहेजता नहीं।','हर AI पंक्ति पर Verified, Assumption या Suggestion लिखा होता है। Assumption व Suggestion को जाँचने योग्य मानें।']},
@@ -9392,7 +9500,7 @@ function sarHelpKeyFor(r){
   const m=new Map([[renderCalcCur,'tools'],[renderIdeaCur,'ideas'],[renderPlanCur,'plan'],[renderGrowthCur,'growth'],[renderLearnCur,'learn'],[renderSchemeCur,'schemes'],[renderGlossary,'gloss'],[renderVsStep,'vs'],[renderMentorGuided,'mentor'],[renderMentorResult,'mentor'],[renderMentorChat,'mentor'],[renderMentorConfig,'mentor'],[renderDashboard,'report'],[renderMantraCur,'mantra'],[renderFirstTimeCur,'first'],[renderFinLitCur,'finlit'],[renderFraudCur,'fraud'],[renderAfterCur,'after'],[renderScore,'score'],[renderScoreCur,'score'],[renderQuizRun,'quiz'],[renderQuizResult,'quiz']]);
   return m.get(r)||'hub';
 }
-let _sarVidUrl=null, _sarVidLang='en', _sarVoiceOn=false, _sarShot=-1;
+let _sarVidUrl=null, _sarVidCache={}, _sarVidLang='en', _sarVoiceOn=false, _sarShot=-1;
 /* Voice: the device's own text-to-speech reads each caption in step with the video. No audio is stored in the file. */
 function sarVoiceFor(l){ try{ const vs=speechSynthesis.getVoices(); const tag=(((typeof SAR_VID_TAG!=='undefined'&&SAR_VID_TAG[l])||'en-IN')).toLowerCase(); return vs.find(v=>v.lang.replace('_','-').toLowerCase()===tag)||vs.find(v=>v.lang.toLowerCase().startsWith(l)); }catch(e){ return null; } }
 function sarSpeak(txt){ try{ speechSynthesis.cancel(); if(!_sarVoiceOn||!txt) return; if(typeof lsClean==='function') txt=lsClean(txt,({hi:'hi',pa:'pa'})[_sarVidLang]||'en'); const v=sarVoiceFor(_sarVidLang); if(!v&&!['en','hi','pa'].includes(_sarVidLang)) return; const u=new SpeechSynthesisUtterance(txt); u.lang=(typeof SAR_VID_TAG!=='undefined'&&SAR_VID_TAG[_sarVidLang])||'en-IN'; u.rate=0.9; if(v) u.voice=v; speechSynthesis.speak(u); }catch(e){} }
@@ -9414,9 +9522,10 @@ function sarVoiceToggle(){
 }
 function sarVidBind(){ const v=document.getElementById('sarVid'); if(!v) return; v.addEventListener('timeupdate',sarVidTick); v.addEventListener('pause',sarStopSpeech); v.addEventListener('ended',sarStopSpeech); v.addEventListener('seeking',()=>{ _sarShot=-1; sarStopSpeech(); }); v.addEventListener('play',()=>{ _sarShot=-1; }); }
 function sarVidBlob(l){
-  const el=document.getElementById('vid_s_'+l)||document.getElementById('vid_s_en'); if(!el) return null;
+  const key=document.getElementById('vid_s_'+l)?l:'en'; if(_sarVidCache[key]) return _sarVidCache[key];   /* decode each video once, not on every screen */
+  const el=document.getElementById('vid_s_'+key); if(!el) return null;
   const bin=atob(el.textContent.trim()); const u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
-  return URL.createObjectURL(new Blob([u8],{type:'video/mp4'}));
+  return (_sarVidCache[key]=URL.createObjectURL(new Blob([u8],{type:'video/mp4'})));
 }
 function sarSeek(t){ const v=document.getElementById('sarVid'); if(v){ v.currentTime=t; v.play&&v.play().catch(()=>{}); window.scrollTo(0,0); } }
 function renderSarHelp(key,lang){
@@ -9424,7 +9533,6 @@ function renderSarHelp(key,lang){
   SAR.helpKey = key || SAR.helpKey || 'hub';
   if(lang) _sarVidLang=lang; else _sarVidLang = (typeof SAR_VID_CAP!=='undefined'&&SAR_VID_CAP[SLANG])?SLANG:'en';
   sarStopSpeech(); _sarShot=-1; _sarVoiceOn=false;
-  try{ if(_sarVidUrl) URL.revokeObjectURL(_sarVidUrl); }catch(e){}
   _sarVidUrl=sarVidBlob(_sarVidLang);
   const ch=(typeof SAR_VID_CH!=='undefined'?SAR_VID_CH:[]);
   const cur=ch.find(c=>c[0]===SAR.helpKey);
@@ -9458,7 +9566,7 @@ const SAR_HELP_PA = {
  report:{n:'ਪ੍ਰੋਜੈਕਟ ਰਿਪੋਰਟ',t:['ਇਹ ਪੂਰਾ ਪ੍ਰੋਜੈਕਟ ਰਿਪੋਰਟ ਜਨਰੇਟਰ ਹੈ, ਜਿਵੇਂ ਪਹਿਲਾਂ ਸੀ: ਨਵੀਂ ਜਾਂ ਚਾਲੂ ਇਕਾਈ, ਗਤੀਵਿਧੀ, ਵਿਕਰੀ, ਕਰਜ਼ਾ ਚੁਣੋ, ਫਿਰ ਰਿਪੋਰਟ ਜਾਂਚੋ।','ਪ੍ਰੋਜੈਕਟ ਇਸੇ ਡਿਵਾਈਸ ਉੱਤੇ ਸੇਵ ਹੁੰਦੇ ਹਨ। ਕਾਪੀ ਰੱਖਣ ਲਈ Export ਕਰੋ।','ਕਰਜ਼ਾ ਅਰਜ਼ੀ ਅਤੇ ਰਿਪੋਰਟ ਤਿਆਰੀ ਲਈ ਖਰੜੇ ਹਨ। ਫ਼ੈਸਲਾ ਰਿਣਦਾਤਾ ਦਾ ਹੈ।']},
  ideas:{n:'ਬਿਜ਼ਨਸ ਆਈਡੀਆ ਐਕਸਪਲੋਰਰ',t:['ਸ਼੍ਰੇਣੀ ਨਾਲ ਆਈਡੀਏ ਛਾਂਟੋ, ਫਿਰ ਖੋਲ੍ਹ ਕੇ ਨਿਵੇਸ਼ ਹੱਦ, ਮਸ਼ੀਨਰੀ, ਕੱਚਾ ਮਾਲ, ਬਾਜ਼ਾਰ, ਖ਼ਰਚੇ, ਚੁਣੌਤੀਆਂ ਅਤੇ ਬਿਜ਼ਨਸ ਮਾਡਲ ਵੇਖੋ।','ਨਿਵੇਸ਼ ਹੱਦਾਂ ਸੰਕੇਤਕ ਹਨ, ਪੜਤਾਲੇ ਹੋਏ ਬਾਜ਼ਾਰੀ ਅੰਕੜੇ ਨਹੀਂ। ਫ਼ੈਸਲੇ ਤੋਂ ਪਹਿਲਾਂ ਸਥਾਨਕ ਭਾਅ ਜਾਂਚੋ।','"ਵਿੱਤ ਸਖੀ ਵਿੱਚ ਯੋਜਨਾ ਬਣਾਓ" ਦਬਾ ਕੇ ਆਈਡੀਏ ਨੂੰ ਕਰਜ਼ਾ-ਯੋਜਨਾ ਦੇ ਕਦਮਾਂ ਵਿੱਚ ਲੈ ਜਾਓ।']},
  plan:{n:'ਬਿਜ਼ਨਸ ਪਲੈਨਿੰਗ ਗਾਈਡ',t:['ਗਤੀਵਿਧੀ ਚੁਣਨ ਤੋਂ ਜੋਖਮ ਲਿਖਣ ਤੱਕ ਬਾਰਾਂ ਛੋਟੇ ਕਦਮ। Next ਅਤੇ Back ਵਰਤੋ।','ਨਾਲ-ਨਾਲ ਆਪਣੇ ਜਵਾਬ ਕਾਗਜ਼ ਉੱਤੇ ਜਾਂ ਮੈਂਟਰ ਵਿੱਚ ਲਿਖੋ; ਗਾਈਡ ਉਨ੍ਹਾਂ ਨੂੰ ਸੇਵ ਨਹੀਂ ਕਰਦੀ।','ਕਦਮ 12 ਤੋਂ ਬਾਅਦ ਯੋਜਨਾ ਵਿੱਚ ਅੰਕੜੇ ਪਾਉਣ ਲਈ ਵਿੱਤੀ ਟੂਲ ਵਰਤੋ।']},
- tools:{n:'ਵਿੱਤੀ ਟੂਲ',t:['ਦਸ ਕੈਲਕੁਲੇਟਰ: ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ, ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ, ਬ੍ਰੇਕ-ਈਵਨ, ਮੁਨਾਫ਼ਾ, ਕੈਸ਼ ਫ਼ਲੋ, DSCR, ਮੁੜ-ਅਦਾਇਗੀ ਸਮਰੱਥਾ, EMI, ROI ਅਤੇ ਮਾਰਜਿਨ।','ਡੱਬਿਆਂ ਵਿੱਚ ਸੰਖਿਆ ਲਿਖੋ; ਨਤੀਜੇ ਉਸੇ ਵੇਲੇ ਬਦਲਦੇ ਹਨ। ਹਰ ਟੂਲ ਵਿੱਚ ਫਾਰਮੂਲਾ ਅਤੇ ਮੰਨਤਾਂ ਖੋਲ੍ਹ ਕੇ ਵੇਖੋ ਕਿ ਗਣਨਾ ਕਿਵੇਂ ਹੋਈ।','ਸਾਰੇ ਨਤੀਜੇ ਤੁਹਾਡੇ ਇਨਪੁਟ ਉੱਤੇ ਆਧਾਰਿਤ ਅੰਦਾਜ਼ੇ ਹਨ, ਗਾਰੰਟੀ ਨਹੀਂ।']},
+ tools:{n:'ਵਿੱਤੀ ਟੂਲ',t:['ਬਾਰਾਂ ਕੈਲਕੁਲੇਟਰ (ਆਖ਼ਰੀ ਦੋ: ਦੋ ਕਰਜ਼ਾ ਪੇਸ਼ਕਸ਼ਾਂ ਦੀ ਤੁਲਨਾ ਅਤੇ ਫ਼ੋਨ ਲਈ ਕਿਸ਼ਤ ਯਾਦ-ਦਿਵਾਊ ਕੈਲੰਡਰ): ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ, ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ, ਬ੍ਰੇਕ-ਈਵਨ, ਮੁਨਾਫ਼ਾ, ਕੈਸ਼ ਫ਼ਲੋ, DSCR, ਮੁੜ-ਅਦਾਇਗੀ ਸਮਰੱਥਾ, EMI, ROI ਅਤੇ ਮਾਰਜਿਨ।','ਡੱਬਿਆਂ ਵਿੱਚ ਸੰਖਿਆ ਲਿਖੋ; ਨਤੀਜੇ ਉਸੇ ਵੇਲੇ ਬਦਲਦੇ ਹਨ। ਹਰ ਟੂਲ ਵਿੱਚ ਫਾਰਮੂਲਾ ਅਤੇ ਮੰਨਤਾਂ ਖੋਲ੍ਹ ਕੇ ਵੇਖੋ ਕਿ ਗਣਨਾ ਕਿਵੇਂ ਹੋਈ।','ਸਾਰੇ ਨਤੀਜੇ ਤੁਹਾਡੇ ਇਨਪੁਟ ਉੱਤੇ ਆਧਾਰਿਤ ਅੰਦਾਜ਼ੇ ਹਨ, ਗਾਰੰਟੀ ਨਹੀਂ।']},
  mentor:{n:'AI ਬਿਜ਼ਨਸ ਮੈਂਟਰ',t:['ਤਰੀਕਾ 1 (ਗਾਈਡਡ): ਇੱਕ-ਇੱਕ ਸਵਾਲ ਦਾ ਜਵਾਬ ਦਿਓ ਅਤੇ ਯੋਜਨਾ ਸਾਰ ਲਓ। ਇਹ ਔਫ਼ਲਾਈਨ ਅਤੇ ਨਿਯਮ-ਆਧਾਰਿਤ ਹੈ, AI ਨਹੀਂ।','ਤਰੀਕਾ 2 (ਖੁੱਲ੍ਹੀ ਗੱਲਬਾਤ): ਕੁਝ ਵੀ ਪੁੱਛੋ। AI ਸੇਵਾ ਨਾ ਹੋਵੇ ਤਾਂ ਔਫ਼ਲਾਈਨ ਮਦਦ-ਗਾਈਡ ਦਾ ਜਵਾਬ "AI ਨਹੀਂ" ਲਿਖ ਕੇ ਮਿਲਦਾ ਹੈ। ਕੁਝ ਨਾ ਮਿਲੇ ਤਾਂ ਇਹੀ ਦੱਸਦਾ ਹੈ।','AI ਲਈ Settings (⚙) ਵਿੱਚ ਪ੍ਰੌਕਸੀ URL ਜਾਂ ਕੁੰਜੀ ਪਾਓ। ਕੁਝ ਵੀ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਐਪ ਇਜਾਜ਼ਤ ਮੰਗਦੀ ਹੈ ਅਤੇ ਕੁੰਜੀ ਸੇਵ ਨਹੀਂ ਕਰਦੀ।','ਹਰ AI ਸਤਰ ਉੱਤੇ Verified, Assumption ਜਾਂ Suggestion ਲਿਖਿਆ ਹੁੰਦਾ ਹੈ। Assumption ਅਤੇ Suggestion ਨੂੰ ਜਾਂਚਣ ਯੋਗ ਸਮਝੋ।']},
  vs:{n:'ਵਿੱਤ ਸਖੀ (13 ਕਦਮ)',t:['ਵਿੱਤ ਸਖੀ ਨੂੰ ਮੈਂਬਰ ਦਾ ਕਰਜ਼ਾ ਪ੍ਰਸਤਾਵ 13 ਕਦਮਾਂ ਵਿੱਚ ਤਿਆਰ ਕਰਨ ਵਿੱਚ ਮਦਦ: ਮੈਂਬਰ, ਕਾਰੋਬਾਰ, ਗਤੀਵਿਧੀ, ਹੁਨਰ, ਘਰ, ਨਿਵੇਸ਼, ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ, ਵਿਕਰੀ, ਖ਼ਰਚੇ, ਮੁਨਾਫ਼ਾ, ਕੈਸ਼ ਫ਼ਲੋ, ਯੋਜਨਾ ਅਤੇ ਰਿਪੋਰਟ।','ਹਰ ਕਦਮ ਐਂਟਰੀਆਂ ਜਾਂਚਦਾ ਹੈ। ਅੰਕੜਿਆਂ ਉੱਤੇ Entered, Calculated ਜਾਂ Assumed ਲਿਖਿਆ ਹੁੰਦਾ ਹੈ।','ਇਹ ਸਿਰਫ਼ ਸਹਾਇਤਾ ਕਰਦਾ ਹੈ। ਕਰਜ਼ਾ ਮਨਜ਼ੂਰ ਜਾਂ ਰੱਦ ਨਹੀਂ ਕਰਦਾ; ਇਹ ਰਿਣਦਾਤਾ ਦਾ ਫ਼ੈਸਲਾ ਹੈ। ਆਧਾਰ, PAN ਜਾਂ ਫ਼ੋਨ ਨਹੀਂ ਮੰਗਿਆ ਜਾਂਦਾ।','ਅਖ਼ੀਰ ਵਿੱਚ "ਪ੍ਰੋਜੈਕਟ ਰਿਪੋਰਟ ਬਣਾਓ" ਡੇਟਾ ਨੂੰ ਰਿਪੋਰਟ ਜਨਰੇਟਰ ਵਿੱਚ ਭੇਜਦਾ ਹੈ।']},
  health:{n:'ਬਿਜ਼ਨਸ ਹੈਲਥ ਚੈੱਕ',t:['ਪਿਛਲੇ ਮਹੀਨੇ ਦੇ ਅੰਕੜੇ ਭਰੋ (ਘੱਟੋ-ਘੱਟ ਵਿਕਰੀ)। ਐਪ 11 ਸੂਚਕ ਜਾਂਚ ਕੇ ਹਰ ਇੱਕ ਨੂੰ Good, Watch ਜਾਂ Weak ਨਿਸ਼ਾਨਦੇਹ ਕਰਦੀ ਹੈ।','ਵਰਤਿਆ ਨਿਯਮ ਵੇਖਣ ਲਈ ਸੂਚਕ ਦਬਾਓ। ਕੁੱਲ ਸਕੋਰ ਜਾਣ-ਬੁੱਝ ਕੇ ਨਹੀਂ ਹੈ।','Weak ਅਤੇ Watch ਉੱਤੇ ਸੁਧਾਰ ਦੇ ਕਦਮ ਦਿਸਦੇ ਹਨ। ਹੱਦਾਂ ਤਜਰਬੇ ਅਧਾਰਿਤ ਹਨ, ਬੈਂਕ ਮਾਪਦੰਡ ਨਹੀਂ।']},
@@ -9510,9 +9618,9 @@ SAR_HELP.after={ic:'🧭',n:['After the Loan','कर्ज़ के बाद'
  hi:['नौ भाग: कर्ज़ मिलने के बाद आपके कर्तव्य, समय पर चुकाना, सावधानी से खरीद, सावधानी से बिक्री, खर्च पर नियंत्रण, ग्राहकों से व्यवहार, हिसाब-किताब की सही किताबें (कैश बुक, बिक्री, खरीद, स्टॉक, बैंक मिलान, वार्षिक विवरण), सुरक्षित बढ़ना और मासिक जाँच-सूची।','अच्छी-प्रथा की सलाह, कानूनी, कर या बैंकिंग सलाह नहीं। स्वीकृति पत्र और बैंक के नियम सबसे ऊपर हैं। मासिक टिक सहेजे नहीं जाते।','कोई भी भाग सुनने के लिए सुनें बटन दबाएँ; यह अपने आप अगले भाग पर चला जाता है।']};
 SAR_HELP_PA.after={n:'ਕਰਜ਼ੇ ਤੋਂ ਬਾਅਦ',t:['ਨੌਂ ਹਿੱਸੇ: ਕਰਜ਼ਾ ਮਿਲਣ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੇ ਫ਼ਰਜ਼, ਸਮੇਂ ਸਿਰ ਮੋੜਨਾ, ਸਾਵਧਾਨੀ ਨਾਲ ਖ਼ਰੀਦ, ਸਾਵਧਾਨੀ ਨਾਲ ਵਿਕਰੀ, ਖ਼ਰਚ ਤੇ ਕਾਬੂ, ਗਾਹਕਾਂ ਨਾਲ ਵਰਤਾਓ, ਹਿਸਾਬ-ਕਿਤਾਬ ਦੀਆਂ ਸਹੀ ਕਿਤਾਬਾਂ (ਕੈਸ਼ ਬੁੱਕ, ਵਿਕਰੀ, ਖ਼ਰੀਦ, ਸਟਾਕ, ਬੈਂਕ ਮਿਲਾਨ, ਸਾਲਾਨਾ ਵੇਰਵੇ), ਸੁਰੱਖਿਅਤ ਵਧਣਾ ਅਤੇ ਮਾਸਿਕ ਜਾਂਚ-ਸੂਚੀ।','ਚੰਗੀ-ਪ੍ਰਥਾ ਦੀ ਸਲਾਹ, ਕਾਨੂੰਨੀ, ਟੈਕਸ ਜਾਂ ਬੈਂਕਿੰਗ ਸਲਾਹ ਨਹੀਂ। ਮਨਜ਼ੂਰੀ ਪੱਤਰ ਅਤੇ ਬੈਂਕ ਦੇ ਨਿਯਮ ਸਭ ਤੋਂ ਉੱਪਰ ਹਨ। ਮਾਸਿਕ ਟਿੱਕ ਸੇਵ ਨਹੀਂ ਹੁੰਦੇ।','ਕੋਈ ਵੀ ਹਿੱਸਾ ਸੁਣਨ ਲਈ ਸੁਣੋ ਬਟਨ ਦਬਾਓ; ਇਹ ਆਪਣੇ ਆਪ ਅਗਲੇ ਹਿੱਸੇ ਤੇ ਚਲਾ ਜਾਂਦਾ ਹੈ।']};
 SAR_HELP.score={ic:'📊',n:['Check CIBIL Score','सिबिल स्कोर जाँचें'],
- en:['Seven parts: what a credit score is, then how to see yours free in Google Pay, PhonePe and Paytm, the free yearly full report from the credit bureau (and what to do if you cannot find the option), what to do after you see it, and how to stay safe from scams.','App menus change from time to time, so the app tells you to search "credit score" inside the app. SAARTHI never fetches or stores your score, PAN or phone number.','Press the Listen button to hear any part. A button opens the official CIBIL free-score page (needs internet).'],
- hi:['सात भाग: क्रेडिट स्कोर क्या है, फिर गूगल पे, फ़ोनपे और पेटीएम में अपना स्कोर मुफ़्त कैसे देखें, क्रेडिट ब्यूरो की मुफ़्त वार्षिक पूरी रिपोर्ट (और विकल्प न मिले तो क्या करें), स्कोर देखने के बाद क्या करें, और ठगी से कैसे बचें।','ऐप के मेन्यू समय-समय पर बदलते हैं, इसलिए ऐप में "credit score" खोजने को कहा गया है। सारथी आपका स्कोर, पैन या फ़ोन नंबर न निकालता है, न सहेजता है।','कोई भी भाग सुनने के लिए सुनें बटन दबाएँ। एक बटन सिबिल का आधिकारिक मुफ़्त स्कोर पेज खोलता है (इंटरनेट चाहिए)।']};
-SAR_HELP_PA.score={n:'ਸਿਬਿਲ ਸਕੋਰ ਜਾਂਚੋ',t:['ਸੱਤ ਹਿੱਸੇ: ਕ੍ਰੈਡਿਟ ਸਕੋਰ ਕੀ ਹੈ, ਫਿਰ ਗੂਗਲ ਪੇ, ਫ਼ੋਨਪੇ ਅਤੇ ਪੇਟੀਐਮ ਵਿੱਚ ਆਪਣਾ ਸਕੋਰ ਮੁਫ਼ਤ ਕਿਵੇਂ ਵੇਖੀਏ, ਕ੍ਰੈਡਿਟ ਬਿਊਰੋ ਦੀ ਮੁਫ਼ਤ ਸਾਲਾਨਾ ਪੂਰੀ ਰਿਪੋਰਟ (ਅਤੇ ਵਿਕਲਪ ਨਾ ਮਿਲੇ ਤਾਂ ਕੀ ਕਰੀਏ), ਸਕੋਰ ਵੇਖਣ ਤੋਂ ਬਾਅਦ ਕੀ ਕਰੀਏ, ਅਤੇ ਠੱਗੀ ਤੋਂ ਕਿਵੇਂ ਬਚੀਏ।','ਐਪ ਦੇ ਮੀਨੂ ਸਮੇਂ-ਸਮੇਂ ਤੇ ਬਦਲਦੇ ਹਨ, ਇਸ ਲਈ ਐਪ ਵਿੱਚ "credit score" ਖੋਜਣ ਲਈ ਕਿਹਾ ਗਿਆ ਹੈ। ਸਾਰਥੀ ਤੁਹਾਡਾ ਸਕੋਰ, ਪੈਨ ਜਾਂ ਫ਼ੋਨ ਨੰਬਰ ਨਾ ਕੱਢਦਾ ਹੈ, ਨਾ ਸੇਵ ਕਰਦਾ ਹੈ।','ਕੋਈ ਵੀ ਹਿੱਸਾ ਸੁਣਨ ਲਈ ਸੁਣੋ ਬਟਨ ਦਬਾਓ। ਇੱਕ ਬਟਨ ਸਿਬਿਲ ਦਾ ਅਧਿਕਾਰਤ ਮੁਫ਼ਤ ਸਕੋਰ ਪੇਜ ਖੋਲ੍ਹਦਾ ਹੈ (ਇੰਟਰਨੈੱਟ ਚਾਹੀਦਾ)।']};
+ en:['Eight parts: what a credit score is, the score range and what 0 and -1 (NA / NH) mean, then how to see yours free in Google Pay, PhonePe and Paytm, the free yearly full report from the credit bureau (and what to do if you cannot find the option), what to do after you see it, and how to stay safe from scams.','App menus change from time to time, so the app tells you to search "credit score" inside the app. SAARTHI never fetches or stores your score, PAN or phone number.','Press the Listen button to hear any part. A button opens the official CIBIL free-score page (needs internet).'],
+ hi:['आठ भाग: क्रेडिट स्कोर क्या है, स्कोर की सीमा और 0 व -1 (NA / NH) का मतलब, फिर गूगल पे, फ़ोनपे और पेटीएम में अपना स्कोर मुफ़्त कैसे देखें, क्रेडिट ब्यूरो की मुफ़्त वार्षिक पूरी रिपोर्ट (और विकल्प न मिले तो क्या करें), स्कोर देखने के बाद क्या करें, और ठगी से कैसे बचें।','ऐप के मेन्यू समय-समय पर बदलते हैं, इसलिए ऐप में "credit score" खोजने को कहा गया है। सारथी आपका स्कोर, पैन या फ़ोन नंबर न निकालता है, न सहेजता है।','कोई भी भाग सुनने के लिए सुनें बटन दबाएँ। एक बटन सिबिल का आधिकारिक मुफ़्त स्कोर पेज खोलता है (इंटरनेट चाहिए)।']};
+SAR_HELP_PA.score={n:'ਸਿਬਿਲ ਸਕੋਰ ਜਾਂਚੋ',t:['ਅੱਠ ਹਿੱਸੇ: ਕ੍ਰੈਡਿਟ ਸਕੋਰ ਕੀ ਹੈ, ਸਕੋਰ ਦੀ ਹੱਦ ਅਤੇ 0 ਤੇ -1 (NA / NH) ਦਾ ਮਤਲਬ, ਫਿਰ ਗੂਗਲ ਪੇ, ਫ਼ੋਨਪੇ ਅਤੇ ਪੇਟੀਐਮ ਵਿੱਚ ਆਪਣਾ ਸਕੋਰ ਮੁਫ਼ਤ ਕਿਵੇਂ ਵੇਖੀਏ, ਕ੍ਰੈਡਿਟ ਬਿਊਰੋ ਦੀ ਮੁਫ਼ਤ ਸਾਲਾਨਾ ਪੂਰੀ ਰਿਪੋਰਟ (ਅਤੇ ਵਿਕਲਪ ਨਾ ਮਿਲੇ ਤਾਂ ਕੀ ਕਰੀਏ), ਸਕੋਰ ਵੇਖਣ ਤੋਂ ਬਾਅਦ ਕੀ ਕਰੀਏ, ਅਤੇ ਠੱਗੀ ਤੋਂ ਕਿਵੇਂ ਬਚੀਏ।','ਐਪ ਦੇ ਮੀਨੂ ਸਮੇਂ-ਸਮੇਂ ਤੇ ਬਦਲਦੇ ਹਨ, ਇਸ ਲਈ ਐਪ ਵਿੱਚ "credit score" ਖੋਜਣ ਲਈ ਕਿਹਾ ਗਿਆ ਹੈ। ਸਾਰਥੀ ਤੁਹਾਡਾ ਸਕੋਰ, ਪੈਨ ਜਾਂ ਫ਼ੋਨ ਨੰਬਰ ਨਾ ਕੱਢਦਾ ਹੈ, ਨਾ ਸੇਵ ਕਰਦਾ ਹੈ।','ਕੋਈ ਵੀ ਹਿੱਸਾ ਸੁਣਨ ਲਈ ਸੁਣੋ ਬਟਨ ਦਬਾਓ। ਇੱਕ ਬਟਨ ਸਿਬਿਲ ਦਾ ਅਧਿਕਾਰਤ ਮੁਫ਼ਤ ਸਕੋਰ ਪੇਜ ਖੋਲ੍ਹਦਾ ਹੈ (ਇੰਟਰਨੈੱਟ ਚਾਹੀਦਾ)।']};
 Object.keys(SAR_HELP_PA).forEach(k=>{ if(SAR_HELP[k]){ SAR_HELP[k].pa=SAR_HELP_PA[k].t; SAR_HELP[k].n[2]=SAR_HELP_PA[k].n; } });
 
 const SAR_VID_CH=[["hub", 8, "Home & roles", "होम और भूमिकाएँ", "ਹੋਮ ਅਤੇ ਰੋਲ"], ["ideas", 30, "Business Idea Explorer", "बिज़नेस आइडिया एक्सप्लोरर", "ਬਿਜ਼ਨਸ ਆਈਡੀਆ ਐਕਸਪਲੋਰਰ"], ["plan", 52, "Planning Guide", "प्लानिंग गाइड", "ਪਲੈਨਿੰਗ ਗਾਈਡ"], ["tools", 62, "Financial Tools", "वित्तीय टूल्स", "ਵਿੱਤੀ ਟੂਲ"], ["vs", 88, "Vitta Sakhi", "वित्त सखी", "ਵਿੱਤ ਸਖੀ"], ["mentor", 116, "AI Business Mentor", "AI बिज़नेस मेंटर", "AI ਬਿਜ਼ਨਸ ਮੈਂਟਰ"], ["health", 149, "Health Check", "हेल्थ चेक", "ਹੈਲਥ ਚੈੱਕ"], ["growth", 166, "Growth Advisor", "ग्रोथ एडवाइज़र", "ਗਰੋਥ ਐਡਵਾਈਜ਼ਰ"], ["learn", 175, "Learning Centre", "लर्निंग सेंटर", "ਲਰਨਿੰਗ ਸੈਂਟਰ"], ["schemes", 184, "Government Schemes", "सरकारी योजनाएँ", "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ"], ["backup", 200, "Backup & Restore", "बैकअप व रिस्टोर", "ਬੈਕਅੱਪ ਅਤੇ ਰੀਸਟੋਰ"], ["integ", 216, "Accounting apps", "लेखा ऐप", "ਲੇਖਾ ਐਪਾਂ"], ["gloss", 230, "Glossary", "शब्दावली", "ਸ਼ਬਦਾਵਲੀ"], ["mantra", 241, "Business Mantras", "बिज़नेस मंत्र", "ਬਿਜ਼ਨਸ ਮੰਤਰ"], ["first", 254, "First-Time Guide", "पहली बार का मार्गदर्शन", "ਪਹਿਲੀ ਵਾਰ ਦਾ ਮਾਰਗਦਰਸ਼ਨ"], ["finlit", 272, "Financial Literacy", "वित्तीय साक्षरता", "ਵਿੱਤੀ ਸਾਖਰਤਾ"], ["fraud", 283, "Fraud Safety", "धोखाधड़ी से सुरक्षा", "ਧੋਖਾਧੜੀ ਤੋਂ ਸੁਰੱਖਿਆ"], ["listen", 313, "Listen button", "सुनें बटन", "ਸੁਣੋ ਬਟਨ"]];
