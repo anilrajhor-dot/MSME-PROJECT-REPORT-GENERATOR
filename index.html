@@ -7812,15 +7812,15 @@ const PLAN_STEPS = [
 ];
 function renderPlanGuide(){
   sarNav(renderPlanGuide, renderHub, S('tPlan'));
-  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><h2>🧭 ${S('tPlan')}</h2><p class="muted small">${T3('Twelve steps from an idea to a bank-ready plan. Tap a step.','विचार से बैंक-योग्य योजना तक बारह चरण। किसी चरण को दबाएँ।')}</p>
-  <div class="sar-tiles">${PLAN_STEPS.map((s,i)=>`<button class="sar-tile" data-plan="${i}" onclick="SAR.plan=${i};renderPlanCur()"><span class="ic">${i+1}</span><span><b>${T3(s.n[0],s.n[1])}</b></span></button>`).join('')}</div></div>`;
+  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><h2>🧭 ${S('tPlan')}</h2><p class="muted small">${TP('Twelve steps from an idea to a bank-ready plan. Tap a step.','विचार से बैंक-योग्य योजना तक बारह चरण। किसी चरण को दबाएँ।','ਵਿਚਾਰ ਤੋਂ ਬੈਂਕ-ਯੋਗ ਯੋਜਨਾ ਤੱਕ ਬਾਰ੍ਹਾਂ ਕਦਮ। ਕਿਸੇ ਕਦਮ ਨੂੰ ਦਬਾਓ।')}</p>
+  <div class="sar-tiles">${PLAN_STEPS.map((s,i)=>`<button class="sar-tile" data-plan="${i}" onclick="SAR.plan=${i};renderPlanCur()"><span class="ic">${i+1}</span><span><b>${TP(s.n[0],s.n[1],s.n[2])}</b></span></button>`).join('')}</div></div>`;
 }
 function renderPlanCur(){
   sarNav(renderPlanCur, renderPlanGuide, S('tPlan'));
   const i=SAR.plan, s=PLAN_STEPS[i];
-  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><div class="small muted">${T3('Step','चरण')} ${i+1} / 12</div><div class="sar-prog"><div style="width:${Math.round((i+1)/12*100)}%"></div></div><h2>${T3(s.n[0],s.n[1])}</h2><p>${esc(T3(s.w[0],s.w[1]))}</p>
-  <h4>${T3('What to do','क्या करें')}</h4><ul>${s.d.map(x=>'<li>'+esc(T3(x[0],x[1]))+'</li>').join('')}</ul><div class="sar-note">${esc(T3(s.ex[0],s.ex[1]))}</div>
-  <div class="btnrow">${i>0?`<button class="btn secondary" id="planPrev" onclick="SAR.plan=${i-1};renderPlanCur()">← ${S('prev')}</button>`:''}${s.go?`<button class="btn gold" onclick="${s.go}">🧮 ${T3('Open the related tool','संबंधित उपकरण खोलें')}</button>`:''}${i<11?`<button class="btn gold" id="planNext" onclick="SAR.plan=${i+1};renderPlanCur()">${S('next')} →</button>`:`<button class="btn gold" onclick="renderVsList()">👩‍💼 ${S('roleVs')}</button>`}</div></div>`;
+  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><div class="small muted">${TP('Step','चरण','ਕਦਮ')} ${i+1} / 12</div><div class="sar-prog"><div style="width:${Math.round((i+1)/12*100)}%"></div></div><h2>${TP(s.n[0],s.n[1],s.n[2])}</h2><p>${esc(TP(s.w[0],s.w[1],s.w[2]))}</p>
+  <h4>${TP('What to do','क्या करें','ਕੀ ਕਰੀਏ')}</h4><ul>${s.d.map(x=>'<li>'+esc(TP(x[0],x[1],x[2]))+'</li>').join('')}</ul><div class="sar-note">${esc(TP(s.ex[0],s.ex[1],s.ex[2]))}</div>
+  <div class="btnrow">${i>0?`<button class="btn secondary" id="planPrev" onclick="SAR.plan=${i-1};renderPlanCur()">← ${S('prev')}</button>`:''}${s.go?`<button class="btn gold" onclick="${s.go}">🧮 ${TP('Open the related tool','संबंधित उपकरण खोलें','ਸਬੰਧਤ ਟੂਲ ਖੋਲ੍ਹੋ')}</button>`:''}${i<11?`<button class="btn gold" id="planNext" onclick="SAR.plan=${i+1};renderPlanCur()">${S('next')} →</button>`:`<button class="btn gold" onclick="renderVsList()">👩‍💼 ${S('roleVs')}</button>`}</div></div>`;
 }
 
 /* ============================================================
@@ -7891,13 +7891,13 @@ const LEARN = [
 ];
 function renderLearn(){
   sarNav(renderLearn, renderHub, S('tLearn'));
-  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><h2>🎓 ${S('tLearn')}</h2><p class="muted small">${T3('Eleven short lessons with examples. Available in English and Hindi now; the content is stored per language so others can be added.','उदाहरणों सहित ग्यारह छोटे पाठ। अभी अंग्रेज़ी व हिंदी में; सामग्री भाषा-वार रखी है ताकि अन्य जोड़ी जा सकें।')}</p>
+  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><h2>🎓 ${S('tLearn')}</h2><p class="muted small">${TP('Eleven short lessons with examples.','उदाहरणों सहित ग्यारह छोटे पाठ।','ਉਦਾਹਰਨਾਂ ਸਮੇਤ ਗਿਆਰਾਂ ਛੋਟੇ ਪਾਠ।')}</p>
   <div class="sar-tiles">${LEARN.map((l,i)=>`<button class="sar-tile" data-learn="${l.id}" onclick="SAR.learn='${l.id}';renderLearnCur()"><span class="ic">${i+1}</span><span><b>${esc(LC(l.n))}</b></span></button>`).join('')}</div></div>`;
 }
 function renderLearnCur(){
   sarNav(renderLearnCur, renderLearn, S('tLearn'));
   const i=Math.max(0,LEARN.findIndex(x=>x.id===SAR.learn)), l=LEARN[i];
-  document.getElementById('mainArea').innerHTML=`${LCbanner(l.t)}<div class="card"><div class="small muted">${T3('Lesson','पाठ')} ${i+1} / ${LEARN.length}</div><h2>${esc(LC(l.n))}</h2><ul>${LC(l.t).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
+  document.getElementById('mainArea').innerHTML=`${LCbanner(l.t)}<div class="card"><div class="small muted">${TP('Lesson','पाठ','ਪਾਠ')} ${i+1} / ${LEARN.length}</div><h2>${esc(LC(l.n))}</h2><ul>${LC(l.t).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
   <div class="btnrow">${i>0?`<button class="btn secondary" id="lnPrev" onclick="SAR.learn='${LEARN[i-1].id}';renderLearnCur()">← ${S('prev')}</button>`:''}${i<LEARN.length-1?`<button class="btn gold" id="lnNext" onclick="SAR.learn='${LEARN[i+1].id}';renderLearnCur()">${S('next')} →</button>`:''}</div></div>`;
 }
 /* ---------------- Government Scheme Navigator ----------------
@@ -7957,6 +7957,86 @@ function renderSchemeCur(){
   <table class="sar-tbl"><tbody><tr><th style="width:26%">${T3('Purpose','उद्देश्य')}</th><td>${esc(LC(s.purpose))}</td></tr>${rows}<tr><th>${T3('Official website','आधिकारिक वेबसाइट')}</th><td><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.url}</a></td></tr><tr><th>${T3('Last verified','अंतिम सत्यापन')}</th><td>${s.lastVerified||T3('Never — treat everything above except the general purpose as unconfirmed','कभी नहीं — सामान्य उद्देश्य के अलावा सब कुछ अपुष्ट मानें')} ${stale?`<span class="sar-red">— ${T3('needs updating / re-verification','अद्यतन / पुनः सत्यापन आवश्यक')}</span>`:''}</td></tr></tbody></table>
   <div class="sar-note">${S('notApproval')}</div></div>`;
 }
+
+/* ---------- SAARTHI: Glossary in Punjabi. Same order as GLOSS. [Punjabi term, Punjabi meaning]. Model-written: needs native-speaker review. ---------- */
+const GLOSS_PA=[
+['ਪੂੰਜੀ','ਕਾਰੋਬਾਰ ਸ਼ੁਰੂ ਕਰਨ ਅਤੇ ਚਲਾਉਣ ਵਿੱਚ ਲੱਗਿਆ ਪੈਸਾ। ਆਪਣੀ ਪੂੰਜੀ ਤੁਹਾਡਾ ਆਪਣਾ ਪੈਸਾ ਹੈ। ਉਧਾਰ ਪੂੰਜੀ ਕਰਜ਼ਾ ਹੈ।'],
+['ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ','ਰੋਜ਼ ਦੇ ਕੰਮ ਲਈ ਲੋੜੀਂਦਾ ਪੈਸਾ: ਮਾਲ ਖ਼ਰੀਦਣਾ, ਮਜ਼ਦੂਰੀ ਅਤੇ ਕਿਰਾਇਆ ਦੇਣਾ, ਜਦੋਂ ਤੱਕ ਗਾਹਕ ਪੈਸੇ ਨਹੀਂ ਦਿੰਦੇ। ਇਹ ਘੱਟ ਹੋਵੇ ਤਾਂ ਮੁਨਾਫ਼ੇ ਵਾਲਾ ਕਾਰੋਬਾਰ ਵੀ ਰੁਕ ਸਕਦਾ ਹੈ।'],
+['ਸਥਾਈ ਜਾਇਦਾਦ','ਇੱਕ ਵਾਰ ਖ਼ਰੀਦੀਆਂ ਅਤੇ ਕਈ ਸਾਲ ਚੱਲਣ ਵਾਲੀਆਂ ਚੀਜ਼ਾਂ: ਮਸ਼ੀਨਾਂ, ਫ਼ਰਨੀਚਰ, ਦੁਕਾਨ ਦਾ ਸਾਮਾਨ, ਵਾਹਨ।'],
+['ਚਾਲੂ ਜਾਇਦਾਦ','ਜੋ ਲਗਭਗ ਇੱਕ ਸਾਲ ਵਿੱਚ ਨਕਦ ਬਣ ਜਾਣ: ਮਾਲ, ਗਾਹਕਾਂ ਤੋਂ ਲੈਣਾ ਪੈਸਾ, ਹੱਥ ਅਤੇ ਬੈਂਕ ਵਿੱਚ ਨਕਦੀ।'],
+['ਮਾਲ / ਸਟਾਕ','ਵੇਚਣ ਲਈ ਰੱਖਿਆ ਮਾਲ, ਕੱਚਾ ਮਾਲ ਅਤੇ ਅੱਧ-ਬਣਿਆ ਮਾਲ। ਬਹੁਤ ਜ਼ਿਆਦਾ ਮਾਲ ਤੁਹਾਡਾ ਪੈਸਾ ਫਸਾ ਦਿੰਦਾ ਹੈ; ਬਹੁਤ ਘੱਟ ਮਾਲ ਨਾਲ ਵਿਕਰੀ ਘਟਦੀ ਹੈ।'],
+['ਵਿਕਰੀ / ਟਰਨਓਵਰ','ਕਿਸੇ ਸਮੇਂ ਵਿੱਚ ਵੇਚੇ ਮਾਲ ਜਾਂ ਸੇਵਾਵਾਂ ਦੀ ਕੁੱਲ ਕੀਮਤ, ਕੋਈ ਖ਼ਰਚਾ ਘਟਾਉਣ ਤੋਂ ਪਹਿਲਾਂ।'],
+['ਮੁਨਾਫ਼ਾ','ਸਾਰੇ ਖ਼ਰਚੇ ਦੇਣ ਤੋਂ ਬਾਅਦ ਵਿਕਰੀ ਵਿੱਚੋਂ ਜੋ ਬਚਦਾ ਹੈ।'],
+['ਕੁੱਲ ਮੁਨਾਫ਼ਾ','ਵਿਕਰੀ ਵਿੱਚੋਂ ਵੇਚੇ ਮਾਲ ਦੀ ਸਿੱਧੀ ਲਾਗਤ (ਕੱਚਾ ਮਾਲ, ਖ਼ਰੀਦ ਮੁੱਲ) ਘਟਾ ਕੇ। ਕਿਰਾਇਆ, ਤਨਖ਼ਾਹ ਅਤੇ ਵਿਆਜ ਹਾਲੇ ਨਹੀਂ ਘਟਾਏ ਗਏ।'],
+['ਸ਼ੁੱਧ ਮੁਨਾਫ਼ਾ','ਸਾਰੇ ਖ਼ਰਚੇ, ਵਿਆਜ ਅਤੇ ਟੈਕਸ ਤੋਂ ਬਾਅਦ ਅਖ਼ੀਰ ਵਿੱਚ ਜੋ ਬਚਦਾ ਹੈ। ਇਹੀ ਕਾਰੋਬਾਰ ਦੀ ਅਸਲ ਕਮਾਈ ਹੈ।'],
+['ਮਾਰਜਨ','ਵੇਚਣ ਦੀ ਕੀਮਤ ਦੇ ਪ੍ਰਤੀਸ਼ਤ ਵਜੋਂ ਦਿਖਾਇਆ ਮੁਨਾਫ਼ਾ। 20% ਮਾਰਜਨ ਦਾ ਮਤਲਬ ਹਰ ₹100 ਦੀ ਵਿਕਰੀ ਉੱਤੇ ₹20 ਮੁਨਾਫ਼ਾ।'],
+['ਮਾਰਕ-ਅੱਪ','ਵੇਚਣ ਦੀ ਕੀਮਤ ਬਣਾਉਣ ਲਈ ਲਾਗਤ ਉੱਤੇ ਜੋੜਿਆ ਪ੍ਰਤੀਸ਼ਤ। ਲਾਗਤ ₹80, ਕੀਮਤ ₹100 ਦਾ ਮਤਲਬ 25% ਮਾਰਕ-ਅੱਪ ਪਰ 20% ਮਾਰਜਨ।'],
+['ਬਰੇਕ-ਈਵਨ ਬਿੰਦੂ','ਵਿਕਰੀ ਦਾ ਉਹ ਪੱਧਰ ਜਿੱਥੇ ਨਾ ਮੁਨਾਫ਼ਾ ਹੋਵੇ ਨਾ ਘਾਟਾ। ਇਸ ਤੋਂ ਉੱਪਰ ਦੀ ਵਿਕਰੀ ਮੁਨਾਫ਼ਾ ਦਿੰਦੀ ਹੈ।'],
+['ਸਥਾਈ ਖ਼ਰਚਾ','ਉਹ ਖ਼ਰਚਾ ਜੋ ਵਿਕਰੀ ਘੱਟ ਹੋਵੇ ਜਾਂ ਵੱਧ, ਲਗਭਗ ਇੱਕੋ ਜਿਹਾ ਰਹਿੰਦਾ ਹੈ: ਕਿਰਾਇਆ, ਪੱਕੇ ਸਟਾਫ਼ ਦੀ ਤਨਖ਼ਾਹ, ਬੀਮਾ।'],
+['ਬਦਲਵਾਂ ਖ਼ਰਚਾ','ਉਹ ਖ਼ਰਚਾ ਜੋ ਵਿਕਰੀ ਨਾਲ ਵਧਦਾ-ਘਟਦਾ ਹੈ: ਕੱਚਾ ਮਾਲ, ਪੈਕਿੰਗ, ਹਰ ਆਰਡਰ ਦੀ ਡਲਿਵਰੀ।'],
+['ਉੱਪਰਲੇ ਖ਼ਰਚੇ','ਆਮ ਚਲਾਉਣ ਦੇ ਖ਼ਰਚੇ ਜੋ ਕਿਸੇ ਇੱਕ ਚੀਜ਼ ਨਾਲ ਨਹੀਂ ਜੁੜੇ: ਬਿਜਲੀ, ਕਿਰਾਇਆ, ਫ਼ੋਨ, ਮੁਰੰਮਤ।'],
+['ਘਿਸਾਈ (ਡੈਪ੍ਰੀਸ਼ੀਏਸ਼ਨ)','ਵਰਤੋਂ ਅਤੇ ਉਮਰ ਕਰਕੇ ਮਸ਼ੀਨ ਜਾਂ ਵਾਹਨ ਦੀ ਕੀਮਤ ਵਿੱਚ ਸਾਲਾਨਾ ਕਮੀ। ਇਹ ਲੇਖੇ ਦਾ ਖ਼ਰਚਾ ਹੈ, ਹਰ ਸਾਲ ਨਕਦ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦਾ।'],
+['ਕਾਰੋਬਾਰੀ ਚੱਕਰ','ਮਾਲ ਜਾਂ ਕੱਚੇ ਮਾਲ ਦਾ ਪੈਸਾ ਦੇਣ ਤੋਂ ਲੈ ਕੇ ਗਾਹਕ ਤੋਂ ਨਕਦ ਮਿਲਣ ਤੱਕ ਦਾ ਸਮਾਂ। ਲੰਮਾ ਚੱਕਰ ਮਤਲਬ ਵੱਧ ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ।'],
+['ਦੇਣਦਾਰ ਗਾਹਕ (ਲੈਣੇ ਪੈਸੇ)','ਉਹ ਗਾਹਕ ਜਿਨ੍ਹਾਂ ਨੇ ਉਧਾਰ ਮਾਲ ਲਿਆ ਅਤੇ ਹਾਲੇ ਤੁਹਾਨੂੰ ਪੈਸੇ ਦੇਣੇ ਹਨ।'],
+['ਲੈਣਦਾਰ (ਦੇਣੇ ਪੈਸੇ)','ਸਪਲਾਇਰ ਜਾਂ ਹੋਰ ਲੋਕ ਜਿਨ੍ਹਾਂ ਦਾ ਤੁਸੀਂ ਪੈਸਾ ਦੇਣਾ ਹੈ।'],
+['ਨਿੱਜੀ ਨਿਕਾਸੀ (ਡਰਾਇੰਗਜ਼)','ਉਹ ਪੈਸਾ ਜੋ ਮਾਲਕ ਆਪਣੇ ਜਾਂ ਪਰਿਵਾਰ ਦੇ ਨਿੱਜੀ ਖ਼ਰਚ ਲਈ ਕਾਰੋਬਾਰ ਵਿੱਚੋਂ ਕੱਢਦਾ ਹੈ। ਇਹ ਕਾਰੋਬਾਰ ਦਾ ਖ਼ਰਚਾ ਨਹੀਂ ਹੈ।'],
+['ਨਿਵੇਸ਼ ਉੱਤੇ ਮੁਨਾਫ਼ਾ (ROI)','ਲਗਾਏ ਪੈਸੇ ਦੇ ਪ੍ਰਤੀਸ਼ਤ ਵਜੋਂ ਕਮਾਇਆ ਮੁਨਾਫ਼ਾ। ਪੇਬੈਕ ਉਹ ਸਮਾਂ ਹੈ ਜਿਸ ਵਿੱਚ ਤੁਹਾਡਾ ਲਗਾਇਆ ਪੈਸਾ ਵਾਪਸ ਮਿਲ ਜਾਵੇ।'],
+['ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ','ਕਾਰੋਬਾਰ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਲੋੜੀਂਦਾ ਕੁੱਲ ਪੈਸਾ: ਸਥਾਈ ਜਾਇਦਾਦ, ਸ਼ੁਰੂ ਤੋਂ ਪਹਿਲਾਂ ਦੇ ਖ਼ਰਚੇ ਅਤੇ ਪਹਿਲੀ ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ।'],
+['ਬੈਲੇਂਸ ਸ਼ੀਟ (ਤੁਲਨ ਪੱਤਰ)','ਇੱਕ ਤਾਰੀਖ਼ ਦਾ ਬਿਆਨ ਜੋ ਦਿਖਾਉਂਦਾ ਹੈ ਕਾਰੋਬਾਰ ਕੋਲ ਕੀ ਹੈ (ਜਾਇਦਾਦ) ਅਤੇ ਕੀ ਦੇਣਾ ਹੈ (ਦੇਣਦਾਰੀਆਂ ਅਤੇ ਮਾਲਕ ਦਾ ਪੈਸਾ)।'],
+['ਲਾਭ-ਹਾਨੀ ਖਾਤਾ','ਇੱਕ ਸਮੇਂ (ਮਹੀਨਾ ਜਾਂ ਸਾਲ) ਦਾ ਬਿਆਨ ਜੋ ਵਿਕਰੀ, ਖ਼ਰਚੇ ਅਤੇ ਮੁਨਾਫ਼ਾ ਜਾਂ ਘਾਟਾ ਦਿਖਾਉਂਦਾ ਹੈ।'],
+['ਨਕਦੀ ਦਾ ਵਹਾਅ (ਕੈਸ਼ ਫਲੋ)','ਸਮੇਂ ਨਾਲ ਆਉਂਦੀ ਅਤੇ ਜਾਂਦੀ ਨਕਦੀ। ਜੇ ਗਾਹਕ ਦੇਰ ਨਾਲ ਪੈਸੇ ਦੇਣ ਤਾਂ ਕਾਰੋਬਾਰ ਮੁਨਾਫ਼ਾ ਦਿਖਾ ਕੇ ਵੀ ਨਕਦੀ ਦੀ ਤੰਗੀ ਵਿੱਚ ਆ ਸਕਦਾ ਹੈ।'],
+['ਰੋਕੜ ਬਹੀ (ਕੈਸ਼ ਬੁੱਕ)','ਹਰ ਨਕਦ ਅਤੇ ਬੈਂਕ ਪ੍ਰਾਪਤੀ ਅਤੇ ਭੁਗਤਾਨ ਦਾ ਰੋਜ਼ਾਨਾ ਰਿਕਾਰਡ।'],
+['ਖਾਤਾ ਬਹੀ (ਲੈਜਰ)','ਉਹ ਕਿਤਾਬ ਜਿਸ ਵਿੱਚ ਹਰ ਗਾਹਕ, ਸਪਲਾਇਰ, ਖ਼ਰਚੇ ਆਦਿ ਦਾ ਵੱਖਰਾ ਖਾਤਾ ਹੁੰਦਾ ਹੈ।'],
+['ਦੋਹਰੀ ਪ੍ਰਵਿਸ਼ਟੀ','ਹਰ ਲੈਣ-ਦੇਣ ਦੋ ਵਾਰ ਦਰਜ ਹੁੰਦਾ ਹੈ, ਇੱਕ ਵਾਰ ਡੈਬਿਟ ਅਤੇ ਇੱਕ ਵਾਰ ਕ੍ਰੈਡਿਟ, ਤਾਂ ਜੋ ਹਿਸਾਬ ਸੰਤੁਲਿਤ ਰਹੇ।'],
+['ਡੈਬਿਟ ਅਤੇ ਕ੍ਰੈਡਿਟ','ਲੇਖੇ ਵਿੱਚ ਡੈਬਿਟ ਖੱਬਾ ਪਾਸਾ ਅਤੇ ਕ੍ਰੈਡਿਟ ਸੱਜਾ ਪਾਸਾ ਹੈ। ਬੈਂਕ ਸਟੇਟਮੈਂਟ ਉੱਤੇ ਕ੍ਰੈਡਿਟ ਦਾ ਮਤਲਬ ਪੈਸਾ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਆਇਆ ਅਤੇ ਡੈਬਿਟ ਦਾ ਮਤਲਬ ਪੈਸਾ ਬਾਹਰ ਗਿਆ।'],
+['ਮਿਲਾਨ (ਰੀਕਨਸਿਲੀਏਸ਼ਨ)','ਇਹ ਜਾਂਚਣਾ ਕਿ ਦੋ ਰਿਕਾਰਡ ਮੇਲ ਖਾਂਦੇ ਹਨ, ਜਿਵੇਂ ਤੁਹਾਡੀ ਰੋਕੜ ਬਹੀ ਅਤੇ ਬੈਂਕ ਸਟੇਟਮੈਂਟ, ਅਤੇ ਕੋਈ ਫ਼ਰਕ ਹੋਵੇ ਤਾਂ ਉਸ ਦਾ ਕਾਰਨ ਦੱਸਣਾ।'],
+['ਆਡਿਟ (ਲੇਖਾ ਪੜਤਾਲ)','ਕਿਸੇ ਯੋਗ ਵਿਅਕਤੀ ਵੱਲੋਂ ਖਾਤਿਆਂ ਦੀ ਸੁਤੰਤਰ ਜਾਂਚ ਕਿ ਉਹ ਸਹੀ ਅਤੇ ਨਿਰਪੱਖ ਹਨ।'],
+['ਅਨੁਮਾਨ (ਪ੍ਰੋਜੈਕਸ਼ਨ)','ਤੁਹਾਡੀਆਂ ਧਾਰਨਾਵਾਂ ਤੋਂ ਬਣਾਇਆ ਭਵਿੱਖ ਦੀ ਵਿਕਰੀ, ਖ਼ਰਚੇ ਅਤੇ ਮੁਨਾਫ਼ੇ ਦਾ ਅੰਦਾਜ਼ਾ। ਇਹ ਯੋਜਨਾ ਹੈ, ਵਾਅਦਾ ਨਹੀਂ।'],
+['ਬਿੱਲ / ਚਲਾਨ','ਗਾਹਕ ਨੂੰ ਦਿੱਤਾ ਕਾਗ਼ਜ਼ ਜਿਸ ਵਿੱਚ ਵੇਚੀ ਚੀਜ਼, ਮਾਤਰਾ, ਕੀਮਤ ਅਤੇ ਟੈਕਸ ਲਿਖਿਆ ਹੁੰਦਾ ਹੈ।'],
+['ਮੂਲ ਰਕਮ (ਪ੍ਰਿੰਸੀਪਲ)','ਉਧਾਰ ਲਈ ਅਸਲ ਰਕਮ, ਵਿਆਜ ਗਿਣੇ ਬਿਨਾਂ।'],
+['ਵਿਆਜ','ਕਰਜ਼ਾ ਦੇਣ ਵਾਲੇ ਦੇ ਪੈਸੇ ਵਰਤਣ ਦੀ ਕੀਮਤ ਜੋ ਤੁਸੀਂ ਦਿੰਦੇ ਹੋ, ਆਮ ਤੌਰ ਉੱਤੇ ਸਾਲਾਨਾ ਪ੍ਰਤੀਸ਼ਤ ਵਜੋਂ ਦੱਸੀ ਜਾਂਦੀ ਹੈ।'],
+['ਸਧਾਰਨ ਅਤੇ ਚੱਕਰਵਿਆਜ ਵਿਆਜ','ਸਧਾਰਨ ਵਿਆਜ ਸਿਰਫ਼ ਮੂਲ ਰਕਮ ਉੱਤੇ ਲੱਗਦਾ ਹੈ। ਚੱਕਰਵਿਆਜ ਵਿਆਜ ਮੂਲ ਰਕਮ ਅਤੇ ਪਹਿਲਾਂ ਜੁੜ ਚੁੱਕੇ ਵਿਆਜ ਦੋਹਾਂ ਉੱਤੇ ਲੱਗਦਾ ਹੈ।'],
+['ਈਐੱਮਆਈ (ਮਾਸਿਕ ਕਿਸ਼ਤ)','ਬਰਾਬਰ ਮਾਸਿਕ ਕਿਸ਼ਤ: ਹਰ ਮਹੀਨੇ ਦਿੱਤੀ ਜਾਣ ਵਾਲੀ ਪੱਕੀ ਰਕਮ ਜਿਸ ਵਿੱਚ ਮੂਲ ਰਕਮ ਦਾ ਹਿੱਸਾ ਅਤੇ ਵਿਆਜ ਦੋਵੇਂ ਹੁੰਦੇ ਹਨ।'],
+['ਮਿਆਦ','ਉਹ ਸਮਾਂ ਜਿਸ ਵਿੱਚ ਕਰਜ਼ਾ ਮੋੜਨਾ ਹੈ।'],
+['ਮਿਆਦੀ ਕਰਜ਼ਾ (ਟਰਮ ਲੋਨ)','ਮਸ਼ੀਨਾਂ, ਸਾਜ਼ੋ-ਸਾਮਾਨ ਜਾਂ ਇਮਾਰਤ ਖ਼ਰੀਦਣ ਲਈ ਕਰਜ਼ਾ, ਜੋ ਕਈ ਸਾਲਾਂ ਵਿੱਚ ਪੱਕੀਆਂ ਕਿਸ਼ਤਾਂ ਨਾਲ ਮੋੜਿਆ ਜਾਂਦਾ ਹੈ।'],
+['ਨਕਦ ਕਰਜ਼ਾ ਹੱਦ / ਓਵਰਡਰਾਫ਼ਟ','ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਲਈ ਬੈਂਕ ਵੱਲੋਂ ਦਿੱਤੀ ਹੱਦ। ਤੁਸੀਂ ਲੋੜ ਅਨੁਸਾਰ ਕੱਢਦੇ ਅਤੇ ਮੋੜਦੇ ਹੋ ਅਤੇ ਵਿਆਜ ਸਿਰਫ਼ ਵਰਤੀ ਰਕਮ ਉੱਤੇ ਦਿੰਦੇ ਹੋ।'],
+['ਕੱਢਣ ਦੀ ਸ਼ਕਤੀ (ਡਰਾਇੰਗ ਪਾਵਰ)','ਨਕਦ ਕਰਜ਼ਾ ਖਾਤੇ ਵਿੱਚੋਂ ਇੱਕ ਸਮੇਂ ਅਸਲ ਵਿੱਚ ਕੱਢੀ ਜਾ ਸਕਣ ਵਾਲੀ ਰਕਮ, ਜੋ ਬੈਂਕ ਤੁਹਾਡੇ ਮਾਲ ਅਤੇ ਦੇਣਦਾਰਾਂ ਦੇ ਬਿਆਨ ਤੋਂ ਕੱਢਦਾ ਹੈ।'],
+['ਮਾਰਜਨ ਮਨੀ (ਆਪਣਾ ਹਿੱਸਾ)','ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ ਵਿੱਚ ਤੁਹਾਡਾ ਆਪਣਾ ਹਿੱਸਾ। ਬੈਂਕ ਸਿਰਫ਼ ਬਾਕੀ ਰਕਮ ਦਿੰਦਾ ਹੈ। ਇਹ ਮੁਨਾਫ਼ਾ ਮਾਰਜਨ ਤੋਂ ਵੱਖਰਾ ਹੈ।'],
+['ਕੋਲੈਟਰਲ (ਵਾਧੂ ਜ਼ਮਾਨਤ)','ਕਰਜ਼ੇ ਨਾਲ ਖ਼ਰੀਦੀ ਚੀਜ਼ ਤੋਂ ਇਲਾਵਾ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲੇ ਨੂੰ ਸੁਰੱਖਿਆ ਵਜੋਂ ਦਿੱਤੀ ਵਾਧੂ ਜਾਇਦਾਦ, ਜਿਵੇਂ ਜ਼ਮੀਨ ਜਾਂ ਮਕਾਨ। ਕੁਝ ਛੋਟੇ ਕਰਜ਼ਿਆਂ ਲਈ ਇਹ ਨਹੀਂ ਚਾਹੀਦੀ।'],
+['ਹਾਈਪੋਥਿਕੇਸ਼ਨ ਅਤੇ ਗਿਰਵੀ','ਹਾਈਪੋਥਿਕੇਸ਼ਨ: ਬੈਂਕ ਦਾ ਹੱਕ ਚੱਲ ਜਾਇਦਾਦ ਜਿਵੇਂ ਮਾਲ ਅਤੇ ਮਸ਼ੀਨਾਂ ਉੱਤੇ, ਜੋ ਤੁਹਾਡੇ ਕੋਲ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਗਿਰਵੀ: ਬੈਂਕ ਦਾ ਹੱਕ ਅਚੱਲ ਜਾਇਦਾਦ ਜਿਵੇਂ ਜ਼ਮੀਨ ਜਾਂ ਇਮਾਰਤ ਉੱਤੇ।'],
+['ਜ਼ਾਮਨ','ਉਹ ਵਿਅਕਤੀ ਜੋ ਵਾਅਦਾ ਕਰਦਾ ਹੈ ਕਿ ਜੇ ਕਰਜ਼ਾ ਲੈਣ ਵਾਲਾ ਨਾ ਮੋੜ ਸਕਿਆ ਤਾਂ ਉਹ ਮੋੜੇਗਾ।'],
+['ਮੋਰੇਟੋਰੀਅਮ (ਛੋਟ ਮਿਆਦ)','ਕਰਜ਼ੇ ਦੀ ਸ਼ੁਰੂਆਤੀ ਮਿਆਦ, ਜੋ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲਾ ਤੈਅ ਕਰਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਕੋਈ ਕਿਸ਼ਤ ਨਹੀਂ ਜਾਂ ਸਿਰਫ਼ ਅੱਧੀ-ਪੁੱਧੀ ਕਿਸ਼ਤ ਦੇਣੀ ਹੁੰਦੀ ਹੈ।'],
+['ਡੀਐੱਸਸੀਆਰ (ਕਰਜ਼ਾ ਸੇਵਾ ਕਵਰੇਜ ਅਨੁਪਾਤ)','ਤੁਹਾਡੀ ਸਾਲਾਨਾ ਕਮਾਈ (ਮੁਨਾਫ਼ਾ ਜੋੜ ਘਿਸਾਈ ਜੋੜ ਵਿਆਜ) ਸਾਲਾਨਾ ਵਿਆਜ ਅਤੇ ਮੂਲ ਰਕਮ ਦੀ ਕਿਸ਼ਤ ਨੂੰ ਕਿੰਨੀ ਵਾਰ ਢੱਕਦੀ ਹੈ। ਵੱਧ ਹੋਵੇ ਤਾਂ ਵੱਧ ਸੁਰੱਖਿਅਤ। ਹਰ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲਾ ਆਪਣਾ ਲੋੜੀਂਦਾ ਪੱਧਰ ਤੈਅ ਕਰਦਾ ਹੈ।'],
+['ਮੋੜਨ ਦੀ ਸਮਰੱਥਾ','ਕਾਰੋਬਾਰ ਅਤੇ ਪਰਿਵਾਰ ਦੇ ਖ਼ਰਚੇ ਕੱਢਣ ਤੋਂ ਬਾਅਦ ਤੁਸੀਂ ਹਰ ਮਹੀਨੇ ਕਰਜ਼ੇ ਲਈ ਕਿੰਨਾ ਦੇ ਸਕਦੇ ਹੋ।'],
+['ਕ੍ਰੈਡਿਟ ਸਕੋਰ (ਸਿਬਿਲ)','ਕ੍ਰੈਡਿਟ ਬਿਊਰੋ ਵੱਲੋਂ ਦਿੱਤਾ ਨੰਬਰ ਜੋ ਕਰਜ਼ੇ ਅਤੇ ਕਾਰਡ ਦੇ ਬਕਾਏ ਮੋੜਨ ਦਾ ਤੁਹਾਡਾ ਪਿਛਲਾ ਰਿਕਾਰਡ ਦਿਖਾਉਂਦਾ ਹੈ। ਸਮੇਂ ਸਿਰ ਮੋੜਨ ਨਾਲ ਇਹ ਚੰਗਾ ਰਹਿੰਦਾ ਹੈ।'],
+['ਬਕਾਇਆ ਅਤੇ ਡਿਫ਼ਾਲਟ','ਬਕਾਇਆ: ਕਿਸ਼ਤ ਜੋ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਤੱਕ ਨਹੀਂ ਦਿੱਤੀ ਗਈ। ਡਿਫ਼ਾਲਟ: ਲੰਮੇ ਸਮੇਂ ਤੱਕ ਤੈਅ ਅਨੁਸਾਰ ਨਾ ਮੋੜ ਸਕਣਾ।'],
+['ਐੱਨਪੀਏ (ਗ਼ੈਰ-ਕਾਰਗੁਜ਼ਾਰ ਜਾਇਦਾਦ)','ਅਜਿਹਾ ਕਰਜ਼ਾ ਜਿਸ ਦਾ ਵਿਆਜ ਜਾਂ ਕਿਸ਼ਤ 90 ਦਿਨਾਂ ਤੋਂ ਵੱਧ ਸਮਾਂ ਨਾ ਭਰੀ ਗਈ ਹੋਵੇ। ਇਹ ਕਰਜ਼ਾ ਲੈਣ ਵਾਲੇ ਦੇ ਕ੍ਰੈਡਿਟ ਰਿਕਾਰਡ ਨੂੰ ਨੁਕਸਾਨ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।'],
+['ਮਨਜ਼ੂਰੀ ਅਤੇ ਰਕਮ ਜਾਰੀ ਕਰਨਾ','ਮਨਜ਼ੂਰੀ: ਬੈਂਕ ਕਰਜ਼ੇ ਨੂੰ ਪ੍ਰਵਾਨ ਕਰਦਾ ਹੈ। ਰਕਮ ਜਾਰੀ ਕਰਨਾ: ਪੈਸਾ ਅਸਲ ਵਿੱਚ ਤੁਹਾਨੂੰ ਜਾਂ ਸਪਲਾਇਰ ਨੂੰ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।'],
+['ਪ੍ਰੋਸੈਸਿੰਗ ਫ਼ੀਸ','ਕਰਜ਼ੇ ਦੀ ਅਰਜ਼ੀ ਸੰਭਾਲਣ ਲਈ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲੇ ਦਾ ਇੱਕ ਵਾਰ ਦਾ ਖ਼ਰਚਾ। ਇਹ ਲਿਖਤੀ ਰੂਪ ਵਿੱਚ ਮੰਗੋ।'],
+['ਪਹਿਲਾਂ ਮੋੜਨਾ / ਕਰਜ਼ਾ ਬੰਦ ਕਰਨਾ','ਕਰਜ਼ੇ ਦੀ ਮਿਆਦ ਪੂਰੀ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਕੁਝ ਜਾਂ ਸਾਰਾ ਕਰਜ਼ਾ ਮੋੜ ਦੇਣਾ। ਕਰਜ਼ਾ ਦੇਣ ਵਾਲੇ ਤੋਂ ਪੁੱਛੋ ਕਿ ਕੋਈ ਖ਼ਰਚਾ ਲੱਗੇਗਾ ਜਾਂ ਨਹੀਂ।'],
+['ਸੀਐੱਮਏ ਡਾਟਾ','ਕ੍ਰੈਡਿਟ ਮਾਨੀਟਰਿੰਗ ਅਰੇਂਜਮੈਂਟ: ਪਿਛਲੇ ਅਤੇ ਅੰਦਾਜ਼ੇ ਵਾਲੇ ਅੰਕੜਿਆਂ ਦਾ ਮਿਆਰੀ ਫ਼ਾਰਮੈਟ, ਜੋ ਬੈਂਕ ਵੱਡੇ ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਕਰਜ਼ਿਆਂ ਨੂੰ ਪਰਖਣ ਲਈ ਵਰਤਦੇ ਹਨ।'],
+['ਕੇਵਾਈਸੀ','ਆਪਣੇ ਗਾਹਕ ਨੂੰ ਜਾਣੋ: ਪਛਾਣ ਅਤੇ ਪਤੇ ਦਾ ਸਬੂਤ ਜੋ ਬੈਂਕ ਖਾਤਾ ਖੋਲ੍ਹਣ ਜਾਂ ਕਰਜ਼ਾ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਲੈਂਦਾ ਹੈ।'],
+['ਬੈਂਕ ਸਟੇਟਮੈਂਟ / ਪਾਸਬੁੱਕ','ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਸਾਰੀਆਂ ਜਮ੍ਹਾਂ, ਕਢਵਾਈਆਂ ਅਤੇ ਬਕਾਇਆ ਦਾ ਰਿਕਾਰਡ। ਕਰਜ਼ਾ ਦੇਣ ਵਾਲੇ ਇਸ ਤੋਂ ਤੁਹਾਡੀ ਅਸਲ ਨਕਦੀ ਦਾ ਵਹਾਅ ਦੇਖਦੇ ਹਨ।'],
+['ਕਰਜ਼ਾ ਹੱਦ','ਸਭ ਤੋਂ ਵੱਧ ਰਕਮ ਜੋ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲਾ ਤੁਹਾਨੂੰ ਲੈਣ ਜਾਂ ਵਰਤਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ।'],
+['ਯੂਪੀਆਈ','ਯੂਨੀਫਾਈਡ ਪੇਮੈਂਟਸ ਇੰਟਰਫੇਸ: ਫ਼ੋਨ ਤੋਂ ਯੂਪੀਆਈ ਆਈਡੀ, ਨੰਬਰ ਜਾਂ ਕਿਊਆਰ ਕੋਡ ਨਾਲ ਬੈਂਕ ਤੋਂ ਬੈਂਕ ਤੁਰੰਤ ਭੁਗਤਾਨ।'],
+['ਐੱਨਈਐੱਫ਼ਟੀ, ਆਰਟੀਜੀਐੱਸ, ਆਈਐੱਮਪੀਐੱਸ','ਬੈਂਕ ਖਾਤਿਆਂ ਵਿਚਕਾਰ ਪੈਸੇ ਭੇਜਣ ਦੇ ਤਰੀਕੇ। ਆਈਐੱਮਪੀਐੱਸ ਤੁਰੰਤ ਹੈ। ਐੱਨਈਐੱਫ਼ਟੀ ਆਮ ਭੁਗਤਾਨਾਂ ਲਈ ਹੈ। ਆਰਟੀਜੀਐੱਸ ਵੱਡੀਆਂ ਰਕਮਾਂ ਲਈ ਹੈ। ਸਮਾਂ ਅਤੇ ਖ਼ਰਚੇ ਆਪਣੇ ਬੈਂਕ ਤੋਂ ਪੁੱਛੋ।'],
+['ਨੈੱਟ ਬੈਂਕਿੰਗ / ਮੋਬਾਈਲ ਬੈਂਕਿੰਗ','ਬਕਾਇਆ ਦੇਖਣ ਅਤੇ ਭੁਗਤਾਨ ਕਰਨ ਲਈ ਬੈਂਕ ਦੀ ਵੈੱਬਸਾਈਟ ਜਾਂ ਐਪ ਵਰਤਣਾ। ਆਪਣਾ ਪਿੰਨ, ਓਟੀਪੀ ਜਾਂ ਪਾਸਵਰਡ ਕਿਸੇ ਨਾਲ ਸਾਂਝਾ ਨਾ ਕਰੋ।'],
+['ਚੈੱਕ ਅਤੇ ਚੈੱਕ ਬਾਊਂਸ','ਚੈੱਕ ਬੈਂਕ ਨੂੰ ਪੈਸੇ ਦੇਣ ਦਾ ਲਿਖਤੀ ਹੁਕਮ ਹੈ। ਜਦੋਂ ਖਾਤੇ ਵਿੱਚ ਪੈਸੇ ਘੱਟ ਹੋਣ ਆਦਿ ਕਾਰਨ ਇਹ ਬਿਨਾਂ ਭੁਗਤਾਨ ਵਾਪਸ ਆ ਜਾਵੇ ਤਾਂ ਇਹ ਬਾਊਂਸ ਹੋਇਆ ਕਹਾਉਂਦਾ ਹੈ। ਬਾਊਂਸ ਚੈੱਕਾਂ ਉੱਤੇ ਖ਼ਰਚੇ ਅਤੇ ਕਾਨੂੰਨੀ ਮੁਸੀਬਤ ਆ ਸਕਦੀ ਹੈ।'],
+['ਸਥਾਈ ਹਦਾਇਤ / ਆਟੋ-ਡੈਬਿਟ (ਨੈਕ)','ਇੱਕ ਪੱਕੀ ਬੇਨਤੀ ਜਿਸ ਨਾਲ ਬੈਂਕ ਤੁਹਾਡੀ ਈਐੱਮਆਈ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚੋਂ ਨੀਯਤ ਤਾਰੀਖ਼ ਨੂੰ ਕੱਟ ਲੈਂਦਾ ਹੈ। ਉਸ ਤਾਰੀਖ਼ ਤੋਂ ਪਹਿਲਾਂ ਖਾਤੇ ਵਿੱਚ ਕਾਫ਼ੀ ਪੈਸੇ ਰੱਖੋ।'],
+['ਐੱਮਐੱਸਐੱਮਈ','ਸੂਖਮ, ਲਘੂ ਅਤੇ ਦਰਮਿਆਨੇ ਉੱਦਮ। ਸ਼੍ਰੇਣੀ ਸਰਕਾਰ ਵੱਲੋਂ ਤੈਅ ਨਿਵੇਸ਼ ਅਤੇ ਟਰਨਓਵਰ ਦੀਆਂ ਹੱਦਾਂ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦੀ ਹੈ; ਮੌਜੂਦਾ ਸਰਕਾਰੀ ਹੱਦਾਂ ਦੇਖੋ।'],
+['ਉਦਯਮ ਰਜਿਸਟ੍ਰੇਸ਼ਨ','ਉਦਯਮ ਪੋਰਟਲ ਉੱਤੇ ਐੱਮਐੱਸਐੱਮਈ ਦੀ ਸਰਕਾਰੀ ਆਨਲਾਈਨ ਰਜਿਸਟ੍ਰੇਸ਼ਨ। ਕਰਜ਼ੇ ਅਤੇ ਯੋਜਨਾਵਾਂ ਲਈ ਅਰਜ਼ੀ ਦੇਣ ਵੇਲੇ ਅਕਸਰ ਮੰਗੀ ਜਾਂਦੀ ਹੈ। ਨਿਯਮਾਂ ਲਈ ਸਰਕਾਰੀ ਪੋਰਟਲ ਦੇਖੋ।'],
+['ਜੀਐੱਸਟੀ','ਵਸਤੂ ਅਤੇ ਸੇਵਾ ਕਰ, ਵਸਤਾਂ ਅਤੇ ਸੇਵਾਵਾਂ ਦੀ ਸਪਲਾਈ ਉੱਤੇ ਟੈਕਸ। ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਜ਼ਰੂਰੀ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਹ ਤੁਹਾਡੇ ਟਰਨਓਵਰ ਅਤੇ ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ; ਸਰਕਾਰੀ ਨਿਯਮ ਦੇਖੋ।'],
+['ਸਬਸਿਡੀ (ਅਨੁਦਾਨ)','ਸਰਕਾਰ ਵੱਲੋਂ ਕਿਸੇ ਯੋਜਨਾ ਅਧੀਨ ਪ੍ਰੋਜੈਕਟ ਲਾਗਤ ਜਾਂ ਵਿਆਜ ਲਈ ਦਿੱਤਾ ਪੈਸਾ, ਜੇ ਤੁਸੀਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦੇ ਹੋ। ਹਰ ਯੋਜਨਾ ਦੇ ਨਿਯਮ ਵੱਖਰੇ ਹਨ।'],
+['ਵਿਆਜ ਸਹਾਇਤਾ (ਸਬਵੈਂਸ਼ਨ)','ਅਜਿਹੀ ਯੋਜਨਾ ਜਿਸ ਵਿੱਚ ਸਰਕਾਰ ਵਿਆਜ ਦਾ ਕੁਝ ਹਿੱਸਾ ਦਿੰਦੀ ਹੈ ਤਾਂ ਜੋ ਕਰਜ਼ਾ ਲੈਣ ਵਾਲੇ ਨੂੰ ਘੱਟ ਦੇਣਾ ਪਵੇ। ਕਿਸ ਨੂੰ ਮਿਲੇਗੀ, ਇਹ ਯੋਜਨਾ ਵਿੱਚ ਦੇਖੋ।'],
+['ਕ੍ਰੈਡਿਟ ਗਾਰੰਟੀ (ਸੀਜੀਟੀਐੱਮਐੱਸਈ)','ਸੂਖਮ ਅਤੇ ਲਘੂ ਉੱਦਮਾਂ ਦੇ ਯੋਗ ਕਰਜ਼ਿਆਂ ਲਈ ਗਾਰੰਟੀ ਕਵਰ ਤਾਂ ਜੋ ਬੈਂਕ ਬਿਨਾਂ ਕੋਲੈਟਰਲ ਦੇ ਕਰਜ਼ਾ ਦੇ ਸਕਣ। ਵੇਰਵੇ ਅਤੇ ਹੱਦਾਂ ਸਰਕਾਰੀ ਸਾਈਟ ਉੱਤੇ ਹਨ।'],
+['ਸਵੈ-ਸਹਾਇਤਾ ਸਮੂਹ (ਐੱਸਐੱਚਜੀ)','ਲੋਕਾਂ ਦਾ ਇੱਕ ਛੋਟਾ ਸਮੂਹ, ਆਮ ਤੌਰ ਉੱਤੇ ਔਰਤਾਂ, ਜੋ ਮਿਲ ਕੇ ਨਿਯਮਿਤ ਬੱਚਤ ਕਰਦੇ ਹਨ, ਇੱਕ-ਦੂਜੇ ਨੂੰ ਕਰਜ਼ਾ ਦਿੰਦੇ ਹਨ ਅਤੇ ਬੈਂਕ ਤੋਂ ਕਰਜ਼ਾ ਲੈ ਸਕਦੇ ਹਨ।'],
+['ਅੰਦਰੂਨੀ ਕਰਜ਼ਾ','ਐੱਸਐੱਚਜੀ ਦੀ ਆਪਣੀ ਬੱਚਤ ਦੇ ਪੂਲ ਵਿੱਚੋਂ ਮੈਂਬਰਾਂ ਨੂੰ ਕਰਜ਼ਾ ਦੇਣਾ।'],
+['ਐੱਸਐੱਚਜੀ-ਬੈਂਕ ਜੋੜ','ਉਹ ਪ੍ਰਬੰਧ ਜਿਸ ਵਿੱਚ ਬੈਂਕ ਐੱਸਐੱਚਜੀ ਦਾ ਬੱਚਤ ਖਾਤਾ ਖੋਲ੍ਹਦਾ ਹੈ ਅਤੇ ਉਸ ਦੀ ਬੱਚਤ ਅਤੇ ਚੰਗੇ ਰਿਕਾਰਡ ਦੇ ਆਧਾਰ ਉੱਤੇ ਉਸ ਨੂੰ ਕਰਜ਼ਾ ਦਿੰਦਾ ਹੈ।'],
+['ਵੀਓ ਅਤੇ ਸੀਐੱਲਐੱਫ਼','ਵਿਲੇਜ ਆਰਗੇਨਾਈਜ਼ੇਸ਼ਨ: ਪਿੰਡ ਦੇ ਐੱਸਐੱਚਜੀ ਦਾ ਸੰਘ। ਕਲੱਸਟਰ ਲੈਵਲ ਫੈਡਰੇਸ਼ਨ: ਕਈ ਵੀਓ ਦਾ ਸੰਘ।'],
+['ਦੀਨ ਦਿਆਲ ਅੰਤੋਦਿਆ ਯੋਜਨਾ - ਰਾਸ਼ਟਰੀ ਗ੍ਰਾਮੀਣ ਆਜੀਵਿਕਾ ਮਿਸ਼ਨ (DAY-NRLM)','ਭਾਰਤ ਸਰਕਾਰ ਦਾ ਮਿਸ਼ਨ ਜੋ ਪੇਂਡੂ ਗ਼ਰੀਬ ਔਰਤਾਂ ਨੂੰ ਐੱਸਐੱਚਜੀ ਵਿੱਚ ਜੋੜਦਾ ਹੈ ਅਤੇ ਉਨ੍ਹਾਂ ਦੀ ਆਜੀਵਿਕਾ ਅਤੇ ਵਿੱਤ ਤੱਕ ਪਹੁੰਚ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।'],
+['ਵਿੱਤ ਸਖੀ','ਸਿਖਲਾਈ ਪ੍ਰਾਪਤ ਪਿੰਡ ਦੀ ਔਰਤ ਜੋ ਐੱਸਐੱਚਜੀ ਮੈਂਬਰਾਂ ਅਤੇ ਪਰਿਵਾਰਾਂ ਨੂੰ ਖਾਤੇ, ਭੁਗਤਾਨ, ਬੀਮਾ ਅਤੇ ਕਰਜ਼ੇ ਵਰਗੀਆਂ ਬੈਂਕਿੰਗ ਅਤੇ ਵਿੱਤੀ ਸੇਵਾਵਾਂ ਵਿੱਚ ਮਦਦ ਕਰਦੀ ਹੈ।']
+];
+const GLOSS_CATS_PA={biz:'ਕਾਰੋਬਾਰ ਦੀ ਬੁਨਿਆਦ',acc:'ਲੇਖਾ-ਜੋਖਾ',loan:'ਕਰਜ਼ੇ ਅਤੇ ਕ੍ਰੈਡਿਟ',bank:'ਬੈਂਕਿੰਗ ਅਤੇ ਭੁਗਤਾਨ',gov:'ਯੋਜਨਾਵਾਂ, ਐੱਸਐੱਚਜੀ ਅਤੇ ਰਜਿਸਟ੍ਰੇਸ਼ਨ'};
 
 /* ---------- SAARTHI: Business & Banking Glossary (English + Hindi) ----------
    Entry: [category, English term, Hindi term, English meaning, Hindi meaning, optional calculator id]
@@ -8043,29 +8123,29 @@ const GLOSS = [
  ['gov','Vitta Sakhi','वित्त सखी','A trained community woman who helps SHG members and families with banking and financial services such as accounts, payments, insurance and loans.','प्रशिक्षित सामुदायिक महिला जो SHG सदस्यों व परिवारों को खाता, भुगतान, बीमा और ऋण जैसी बैंकिंग व वित्तीय सेवाओं में मदद करती है।']
 ];
 function glState(){ if(!SAR.gq) SAR.gq=''; if(!SAR.gc) SAR.gc='all'; }
-function glMatch(g,q){ if(!q) return true; const t=(g[1]+' '+g[2]+' '+g[3]+' '+g[4]).toLowerCase(); return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>t.includes(w)); }
+function glMatch(g,q){ if(!q) return true; const pa=GLOSS_PA[GLOSS.indexOf(g)]||['','']; const t=(g[1]+' '+g[2]+' '+g[3]+' '+g[4]+' '+(SLANG==='pa'?pa[0]+' '+pa[1]:'')).toLowerCase(); return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>t.includes(w)); }
 function glListHtml(){
-  glState(); const hi=SLANG==='hi';
+  glState(); const hi=SLANG==='hi', pa=SLANG==='pa';
   const rows=GLOSS.filter(g=>(SAR.gc==='all'||g[0]===SAR.gc)&&glMatch(g,SAR.gq)).sort((a,b)=>a[1].localeCompare(b[1]));
-  if(!rows.length) return `<div class="card"><p class="muted">${T3('No term found. Try a shorter word, or clear the search.','कोई शब्द नहीं मिला। छोटा शब्द आज़माएँ या खोज हटाएँ।')}</p></div>`;
-  return `<p class="small muted">${rows.length} ${T3('terms','शब्द')}</p>`+rows.map(g=>{
+  if(!rows.length) return `<div class="card"><p class="muted">${TP('No term found. Try a shorter word, or clear the search.','कोई शब्द नहीं मिला। छोटा शब्द आज़माएँ या खोज हटाएँ।','ਕੋਈ ਸ਼ਬਦ ਨਹੀਂ ਮਿਲਿਆ। ਛੋਟਾ ਸ਼ਬਦ ਅਜ਼ਮਾਓ ਜਾਂ ਖੋਜ ਹਟਾਓ।')}</p></div>`;
+  return `<p class="small muted">${rows.length} ${TP('terms','शब्द','ਸ਼ਬਦ')}</p>`+rows.map(g=>{
     const ti=GLOSS.indexOf(g);
-    return `<details class="gl-item"><summary><b>${esc(hi?g[2]:g[1])}</b> <span class="muted small">${esc(hi?g[1]:g[2])}</span></summary>
-      <p>${esc(hi?g[4]:g[3])}</p>${hi?'':`<p class="small muted">${esc(g[4])}</p>`}
-      ${g[5]?`<div class="btnrow"><button class="btn secondary" onclick="openCalc('${g[5]}')">🧮 ${T3('Open the calculator','कैलकुलेटर खोलें')}</button></div>`:''}</details>`;
+    return `<details class="gl-item"><summary><b>${esc(pa?GLOSS_PA[ti][0]:hi?g[2]:g[1])}</b> <span class="muted small">${esc(pa?g[1]:hi?g[1]:g[2])}</span></summary>
+      <p>${esc(pa?GLOSS_PA[ti][1]:hi?g[4]:g[3])}</p>${(hi||pa)?'':`<p class="small muted">${esc(g[4])}</p>`}
+      ${g[5]?`<div class="btnrow"><button class="btn secondary" onclick="openCalc('${g[5]}')">🧮 ${TP('Open the calculator','कैलकुलेटर खोलें','ਕੈਲਕੁਲੇਟਰ ਖੋਲ੍ਹੋ')}</button></div>`:''}</details>`;
   }).join('');
 }
 function glRefresh(){ const el=document.getElementById('glList'); if(el) el.innerHTML=glListHtml(); }
 function glSet(c){ SAR.gc=c; document.querySelectorAll('.pill[data-gcat]').forEach(p=>p.classList.toggle('active',p.dataset.gcat===c)); glRefresh(); }
 function glQuery(v){ SAR.gq=v; glRefresh(); }
 function renderGlossary(){
-  sarNav(renderGlossary, renderHub, T3('Glossary','शब्दावली')); glState(); const hi=SLANG==='hi';
-  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><h2>📖 ${T3('Business & Banking Terms','व्यापार व बैंकिंग शब्दावली')}</h2>
-   <p class="muted small">${T3('Simple meanings of words you will meet with banks, accounts and schemes. Tap a word to read it. Tap Open the calculator where one is linked.','बैंक, लेखा और योजनाओं में आने वाले शब्दों के सरल अर्थ। शब्द दबाकर पढ़ें। जहाँ कैलकुलेटर जुड़ा है वहाँ उसे खोल सकते हैं।')}</p>
-   <input id="glQ" type="search" placeholder="🔎 ${T3('Search a word, e.g. EMI, margin, collateral','शब्द खोजें, जैसे EMI, मार्जिन, जमानत')}" value="${esc(SAR.gq)}" oninput="glQuery(this.value)" autocomplete="off">
-   <div class="pillrow" style="margin-top:8px"><div class="pill ${SAR.gc==='all'?'active':''}" data-gcat="all" onclick="glSet('all')">${T3('All','सभी')}</div>${Object.keys(GLOSS_CATS).map(k=>`<div class="pill ${SAR.gc===k?'active':''}" data-gcat="${k}" onclick="glSet('${k}')">${GLOSS_CATS[k][hi?1:0]}</div>`).join('')}</div></div>
+  sarNav(renderGlossary, renderHub, TP('Glossary','शब्दावली','ਸ਼ਬਦਾਵਲੀ')); glState(); const hi=SLANG==='hi', pa=SLANG==='pa';
+  document.getElementById('mainArea').innerHTML=`${sarFallbackBanner()}<div class="card"><h2>📖 ${TP('Business & Banking Terms','व्यापार व बैंकिंग शब्दावली','ਕਾਰੋਬਾਰ ਅਤੇ ਬੈਂਕਿੰਗ ਸ਼ਬਦਾਵਲੀ')}</h2>
+   <p class="muted small">${TP('Simple meanings of words you will meet with banks, accounts and schemes. Tap a word to read it. Tap Open the calculator where one is linked.','बैंक, लेखा और योजनाओं में आने वाले शब्दों के सरल अर्थ। शब्द दबाकर पढ़ें। जहाँ कैलकुलेटर जुड़ा है वहाँ उसे खोल सकते हैं।','ਬੈਂਕ, ਲੇਖੇ ਅਤੇ ਯੋਜਨਾਵਾਂ ਵਿੱਚ ਆਉਣ ਵਾਲੇ ਸ਼ਬਦਾਂ ਦੇ ਸਰਲ ਅਰਥ। ਸ਼ਬਦ ਦਬਾ ਕੇ ਪੜ੍ਹੋ। ਜਿੱਥੇ ਕੈਲਕੁਲੇਟਰ ਜੁੜਿਆ ਹੈ ਉੱਥੇ ਉਸ ਨੂੰ ਖੋਲ੍ਹ ਸਕਦੇ ਹੋ।')}</p>
+   <input id="glQ" type="search" placeholder="🔎 ${TP('Search a word, e.g. EMI, margin, collateral','शब्द खोजें, जैसे EMI, मार्जिन, जमानत','ਸ਼ਬਦ ਖੋਜੋ, ਜਿਵੇਂ EMI, ਮਾਰਜਨ, ਕੋਲੈਟਰਲ')}" value="${esc(SAR.gq)}" oninput="glQuery(this.value)" autocomplete="off">
+   <div class="pillrow" style="margin-top:8px"><div class="pill ${SAR.gc==='all'?'active':''}" data-gcat="all" onclick="glSet('all')">${TP('All','सभी','ਸਾਰੇ')}</div>${Object.keys(GLOSS_CATS).map(k=>`<div class="pill ${SAR.gc===k?'active':''}" data-gcat="${k}" onclick="glSet('${k}')">${pa?GLOSS_CATS_PA[k]:GLOSS_CATS[k][hi?1:0]}</div>`).join('')}</div></div>
    <div id="glList">${glListHtml()}</div>
-   <div class="card small"><div class="sar-note">${T3('These are general explanations to help you understand. Limits, rates, fees and rules differ by lender and scheme and change over time. Always ask your bank, and check the official website for scheme rules.','ये समझने में मदद के लिए सामान्य व्याख्याएँ हैं। सीमा, दर, शुल्क व नियम ऋणदाता व योजना के अनुसार अलग होते हैं और समय के साथ बदलते हैं। हमेशा अपने बैंक से पूछें और योजना के नियम आधिकारिक वेबसाइट पर देखें।')}</div></div>`;
+   <div class="card small"><div class="sar-note">${TP('These are general explanations to help you understand. Limits, rates, fees and rules differ by lender and scheme and change over time. Always ask your bank, and check the official website for scheme rules.','ये समझने में मदद के लिए सामान्य व्याख्याएँ हैं। सीमा, दर, शुल्क व नियम ऋणदाता व योजना के अनुसार अलग होते हैं और समय के साथ बदलते हैं। हमेशा अपने बैंक से पूछें और योजना के नियम आधिकारिक वेबसाइट पर देखें।','ਇਹ ਸਮਝਣ ਵਿੱਚ ਮਦਦ ਲਈ ਆਮ ਵਿਆਖਿਆਵਾਂ ਹਨ। ਹੱਦ, ਦਰ, ਫ਼ੀਸ ਅਤੇ ਨਿਯਮ ਕਰਜ਼ਾ ਦੇਣ ਵਾਲੇ ਅਤੇ ਯੋਜਨਾ ਅਨੁਸਾਰ ਵੱਖਰੇ ਹੁੰਦੇ ਹਨ ਅਤੇ ਸਮੇਂ ਨਾਲ ਬਦਲਦੇ ਹਨ। ਹਮੇਸ਼ਾ ਆਪਣੇ ਬੈਂਕ ਤੋਂ ਪੁੱਛੋ ਅਤੇ ਯੋਜਨਾ ਦੇ ਨਿਯਮਾਂ ਲਈ ਸਰਕਾਰੀ ਵੈੱਬਸਾਈਟ ਦੇਖੋ।')}</div></div>`;
 }
 
 /* ---------- SAARTHI: Business Mantras (English + Hindi). Original plain-language principles; none is a quotation from any person. ---------- */
@@ -8239,6 +8319,38 @@ function renderFirstTimeCur(){
    <div class="card"><h3>${esc(ftT('tools'))}</h3><div class="btnrow"><button class="btn secondary" onclick="renderTools()">🧮 ${S('tTools')}</button><button class="btn secondary" onclick="renderVsList()">👩‍💼 ${S('roleVs')}</button><button class="btn secondary" onclick="renderSchemes()">🏛️ ${S('tSchemes')}</button><button class="btn secondary" onclick="renderGlossary()">📖 ${S('tGloss')}</button><button class="btn secondary" onclick="renderMantras()">🌟 ${S('tMantra')}</button></div></div>
    <div class="card small"><div class="sar-note">${esc(ftT('note'))}</div></div>`;
 }
+
+/* ---------- SAARTHI: Punjabi for Learning Centre and Planning Guide. Model-written: needs native-speaker review. ---------- */
+const LEARN_PA={
+biz:['ਕਾਰੋਬਾਰ ਨੂੰ ਸਮਝਣਾ',['ਕਾਰੋਬਾਰ ਉਦੋਂ ਕਮਾਉਂਦਾ ਹੈ ਜਦੋਂ ਉਹ ਗਾਹਕ ਨੂੰ ਅਜਿਹੀ ਚੀਜ਼ ਦਿੰਦਾ ਹੈ ਜਿਸ ਦੀ ਕੀਮਤ ਗਾਹਕ ਲਈ ਤੁਹਾਡੀ ਲਾਗਤ ਤੋਂ ਵੱਧ ਹੋਵੇ।','ਤਿੰਨ ਸਵਾਲ: ਮੈਂ ਕੀ ਵੇਚਦਾ ਹਾਂ? ਕੌਣ ਖ਼ਰੀਦਦਾ ਹੈ? ਉਹ ਮੇਰੇ ਤੋਂ ਕਿਉਂ ਖ਼ਰੀਦਣਗੇ?','ਕਿਸਮਾਂ: ਵਪਾਰ (ਖ਼ਰੀਦ-ਵਿਕਰੀ), ਨਿਰਮਾਣ (ਬਣਾ ਕੇ ਵੇਚਣਾ), ਸੇਵਾ (ਗਾਹਕਾਂ ਲਈ ਕੰਮ)।','ਉਦਾਹਰਨ: ਰੇਖਾ ਸਬਜ਼ੀ ₹20 ਵਿੱਚ ਖ਼ਰੀਦ ਕੇ ₹28 ਕਿਲੋ ਵੇਚਦੀ ਹੈ। ₹8 ਦੇ ਫ਼ਰਕ ਨਾਲ ਢੋਆ-ਢੁਆਈ, ਉਸ ਦਾ ਸਮਾਂ ਅਤੇ ਖ਼ਰਾਬੀ ਪੂਰੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ — ਜੋ ਬਚੇ ਉਹ ਮੁਨਾਫ਼ਾ ਹੈ।']],
+price:['ਵਿਕਰੀ ਮੁੱਲ ਕਿਵੇਂ ਕੱਢੀਏ',['ਪਹਿਲਾ ਕਦਮ: ਇੱਕ ਇਕਾਈ ਦੀ ਸਾਰੀ ਲਾਗਤ ਜੋੜੋ — ਸਮੱਗਰੀ, ਪੈਕਿੰਗ, ਢੁਆਈ, ਅਤੇ ਕਿਰਾਏ, ਬਿਜਲੀ ਤੇ ਮਜ਼ਦੂਰੀ ਦਾ ਹਿੱਸਾ।','ਦੂਜਾ ਕਦਮ: ਹਰ ਇਕਾਈ ਉੱਤੇ ਜਿੰਨਾ ਮੁਨਾਫ਼ਾ ਚਾਹੀਦਾ ਹੈ ਤੈਅ ਕਰੋ।','ਤੀਜਾ ਕਦਮ: ਕੀਮਤ = ਪੂਰੀ ਲਾਗਤ ÷ (1 − ਮਾਰਜਨ)। ₹80 ਲਾਗਤ ਉੱਤੇ 20% ਮਾਰਜਨ ਲਈ: 80 ÷ 0.8 = ₹100।','ਚੌਥਾ ਕਦਮ: ਆਪਣੇ ਨੇੜੇ ਦੇ ਗਾਹਕ ਜੋ ਦੇਣਗੇ ਉਸ ਨਾਲ ਮਿਲਾਓ; ਕੀਮਤ ਵੱਧ ਹੋਵੇ ਤਾਂ ਲਾਗਤ ਘਟਾਓ, ਸਿਰਫ਼ ਮੁਨਾਫ਼ਾ ਨਾ ਘਟਾਓ।','ਵਿੱਤੀ ਟੂਲ → ਮਾਰਜਨ ਅਤੇ ਕੀਮਤ ਵਿੱਚ ਅਭਿਆਸ ਕਰੋ।']],
+profit:['ਮੁਨਾਫ਼ਾ ਕਿਵੇਂ ਕੱਢੀਏ',['ਕੁੱਲ ਮੁਨਾਫ਼ਾ = ਵਿਕਰੀ − ਵੇਚੇ ਮਾਲ ਦੀ ਲਾਗਤ।','ਸ਼ੁੱਧ ਮੁਨਾਫ਼ਾ = ਕੁੱਲ ਮੁਨਾਫ਼ਾ − ਹੋਰ ਸਾਰੇ ਖ਼ਰਚੇ (ਕਿਰਾਇਆ, ਮਜ਼ਦੂਰੀ, ਬਿਜਲੀ, ਵਿਆਜ, ਘਿਸਾਈ, ਟੈਕਸ)।','ਉਦਾਹਰਨ: ਵਿਕਰੀ ₹50,000, ਮਾਲ ₹35,000, ਹੋਰ ਖ਼ਰਚੇ ₹9,000 → ਕੁੱਲ ਮੁਨਾਫ਼ਾ ₹15,000, ਸ਼ੁੱਧ ਮੁਨਾਫ਼ਾ ₹6,000।','ਮੁਨਾਫ਼ਾ ਕਾਗ਼ਜ਼ ਉੱਤੇ ਹੁੰਦਾ ਹੈ; ਇਹ ਨਕਦ ਤਾਂ ਹੀ ਬਣਦਾ ਹੈ ਜਦੋਂ ਗਾਹਕ ਪੈਸੇ ਦੇਣ ਅਤੇ ਮਾਲ ਵਿਕ ਜਾਵੇ।','ਵਿੱਤੀ ਟੂਲ → ਕੁੱਲ ਅਤੇ ਸ਼ੁੱਧ ਮੁਨਾਫ਼ਾ ਵਿੱਚ ਅਭਿਆਸ ਕਰੋ।']],
+wc:['ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਦੀ ਅਹਿਮੀਅਤ',['ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਉਹ ਪੈਸਾ ਹੈ ਜੋ ਕਾਰੋਬਾਰ ਨੂੰ ਰੋਜ਼ ਚਲਾਉਣ ਲਈ ਚਾਹੀਦਾ ਹੈ।','ਫਾਰਮੂਲਾ: ਮਾਲ + ਗਾਹਕਾਂ ਵੱਲੋਂ ਦੇਣ ਵਾਲਾ ਪੈਸਾ − ਸਪਲਾਇਰਾਂ ਨੂੰ ਦੇਣ ਵਾਲਾ ਪੈਸਾ।','ਮੁਨਾਫ਼ੇ ਵਾਲਾ ਕਾਰੋਬਾਰ ਵੀ ਫੇਲ੍ਹ ਹੋ ਸਕਦਾ ਹੈ ਜੇ ਨਕਦੀ ਮਾਲ ਜਾਂ ਨਾ ਮਿਲੇ ਬਿੱਲਾਂ ਵਿੱਚ ਫਸ ਜਾਵੇ।','ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਦੀ ਯੋਜਨਾ ਬਣਾਓ ਅਤੇ ਇਸ ਦਾ ਪ੍ਰਬੰਧ ਕਰੋ (ਆਪਣਾ ਪੈਸਾ, ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਕਰਜ਼ਾ) ਤਾਂ ਜੋ ਸਮੱਗਰੀ ਖ਼ਰੀਦਣੀ ਕਦੇ ਬੰਦ ਨਾ ਕਰਨੀ ਪਵੇ।','ਵਿੱਤੀ ਟੂਲ → ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਵਿੱਚ ਅਭਿਆਸ ਕਰੋ।']],
+accounts:['ਹਿਸਾਬ-ਕਿਤਾਬ ਰੱਖਣਾ',['ਇੱਕ ਕਾਪੀ ਜਾਂ ਰੋਕੜ ਬਹੀ ਰੱਖੋ: ਤਾਰੀਖ਼, ਕੀ, ਆਇਆ ਪੈਸਾ, ਗਿਆ ਪੈਸਾ, ਬਕਾਇਆ।','ਉਸੇ ਦਿਨ ਲਿਖੋ। ਬਿੱਲ ਅਤੇ ਰਸੀਦਾਂ ਇੱਕ ਫ਼ਾਈਲ ਵਿੱਚ ਰੱਖੋ।','ਮਹੀਨੇ ਦੇ ਅੰਤ ਵਿੱਚ ਵਿਕਰੀ, ਖ਼ਰੀਦ, ਖ਼ਰਚੇ ਜੋੜੋ ਅਤੇ ਮੁਨਾਫ਼ਾ ਦੇਖੋ।','ਘਰ ਦਾ ਖ਼ਰਚਾ ਕਾਰੋਬਾਰ ਦੀ ਬਹੀ ਤੋਂ ਵੱਖ ਰੱਖੋ — ਸਿਰਫ਼ ਉਹੀ ਲਿਖੋ ਜੋ ਤੁਸੀਂ ਨਿੱਜੀ ਨਿਕਾਸੀ ਵਜੋਂ ਕੱਢਦੇ ਹੋ।','ਚੰਗਾ ਹਿਸਾਬ ਬੈਂਕ ਕਰਜ਼ਾ ਆਸਾਨ ਬਣਾਉਂਦਾ ਹੈ ਕਿਉਂਕਿ ਬੈਂਕ ਤੁਹਾਡਾ ਰਿਕਾਰਡ ਦੇਖ ਸਕਦਾ ਹੈ।']],
+stock:['ਮਾਲ ਦਾ ਪ੍ਰਬੰਧ',['ਮਾਲ ਸ਼ੈਲਫ਼ ਉੱਤੇ ਪਿਆ ਪੈਸਾ ਹੈ। ਬਹੁਤ ਜ਼ਿਆਦਾ ਹੋਵੇ ਤਾਂ ਨਕਦੀ ਫਸਦੀ ਹੈ; ਬਹੁਤ ਘੱਟ ਹੋਵੇ ਤਾਂ ਵਿਕਰੀ ਘਟਦੀ ਹੈ।','ਹਰ ਹਫ਼ਤੇ ਗਿਣੋ; ਤੇਜ਼ ਅਤੇ ਹੌਲੀ ਵਿਕਣ ਵਾਲੀਆਂ ਚੀਜ਼ਾਂ ਨੋਟ ਕਰੋ।','ਜਦੋਂ ਤੇਜ਼ ਵਿਕਣ ਵਾਲੀ ਚੀਜ਼ ਘੱਟੋ-ਘੱਟ ਪੱਧਰ ਤੱਕ ਆ ਜਾਵੇ ਤਾਂ ਦੁਬਾਰਾ ਮੰਗਵਾਓ।','ਪੁਰਾਣਾ ਪਹਿਲਾਂ ਵੇਚੋ। ਖਾਣ ਦੀਆਂ ਚੀਜ਼ਾਂ ਦੀ ਮਿਆਦ ਦੀ ਤਾਰੀਖ਼ ਦੇਖੋ।','ਮਾਲ ਦੇ ਦਿਨ = ਮਾਲ ਦੀ ਕੀਮਤ ÷ (ਮਾਲ ਦੀ ਲਾਗਤ ÷ 30)। ਮਹੀਨੇ-ਦਰ-ਮਹੀਨੇ ਮਿਲਾਓ।']],
+customer:['ਗਾਹਕ ਦਾ ਪ੍ਰਬੰਧ',['ਤੁਹਾਡੇ ਪੱਕੇ ਗਾਹਕ ਤੁਹਾਡੀ ਸਭ ਤੋਂ ਕੀਮਤੀ ਪੂੰਜੀ ਹਨ; ਇੱਕ ਨੂੰ ਸਾਂਭਣਾ ਨਵਾਂ ਲੱਭਣ ਨਾਲੋਂ ਸਸਤਾ ਹੈ।','ਇੱਕ ਸਾਦੀ ਸੂਚੀ ਰੱਖੋ: ਨਾਮ, ਸੰਪਰਕ, ਕੀ ਖ਼ਰੀਦਦੇ ਹਨ, ਬਕਾਇਆ।','ਉਨ੍ਹਾਂ ਦਾ ਧੰਨਵਾਦ ਕਰੋ, ਸੁਝਾਅ ਪੁੱਛੋ, ਤਿਉਹਾਰ ਅਤੇ ਖ਼ਾਸ ਆਰਡਰ ਯਾਦ ਰੱਖੋ।','ਉਧਾਰ ਸਿਰਫ਼ ਜਾਣੇ-ਪਛਾਣੇ ਲੋਕਾਂ ਨੂੰ ਦਿਓ, ਹੱਦ ਅਤੇ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਨਾਲ।']],
+digital:['ਡਿਜੀਟਲ ਭੁਗਤਾਨ',['ਯੂਪੀਆਈ/ਕਿਊਆਰ ਨਾਲ ਗਾਹਕ ਨਕਦੀ ਤੋਂ ਬਿਨਾਂ ਭੁਗਤਾਨ ਕਰ ਸਕਦੇ ਹਨ ਅਤੇ ਤੁਹਾਡੀ ਵਿਕਰੀ ਦਾ ਰਿਕਾਰਡ ਬਣਦਾ ਹੈ।','ਆਪਣੇ ਬੈਂਕ ਦੀ ਅਧਿਕਾਰਤ ਐਪ ਵਰਤੋ। ਪਿੰਨ, ਓਟੀਪੀ ਜਾਂ ਕਾਰਡ ਦੇ ਵੇਰਵੇ ਕਦੇ ਸਾਂਝੇ ਨਾ ਕਰੋ।','ਮਾਲ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਦੇਖੋ ਕਿ ਪੈਸੇ ਆਉਣ ਦਾ ਸੁਨੇਹਾ ਆ ਗਿਆ ਹੈ।','ਕਰਜ਼ੇ ਲਈ ਅਰਜ਼ੀ ਦੇਣ ਵੇਲੇ ਬੈਂਕ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਨਿਯਮਿਤ ਡਿਜੀਟਲ ਜਮ੍ਹਾਂ ਦੇਖਣਾ ਪਸੰਦ ਕਰਦੇ ਹਨ।']],
+bank:['ਬੈਂਕ ਤੋਂ ਵਿੱਤ',['ਮਿਆਦੀ ਕਰਜ਼ਾ: ਮਸ਼ੀਨਾਂ ਅਤੇ ਜਾਇਦਾਦ ਲਈ, ਕਈ ਸਾਲਾਂ ਵਿੱਚ ਕਿਸ਼ਤਾਂ ਨਾਲ ਮੋੜਿਆ ਜਾਂਦਾ ਹੈ।','ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਕਰਜ਼ਾ: ਮਾਲ ਅਤੇ ਰੋਜ਼ ਦੀਆਂ ਲੋੜਾਂ ਲਈ; ਹੱਦ ਹਰ ਸਾਲ ਨਵੀਂ ਕਰਵਾਈ ਜਾਂਦੀ ਹੈ।','ਬੈਂਕ ਦੇਖਦਾ ਹੈ: ਤੁਹਾਡੀ ਯੋਜਨਾ, ਤੁਹਾਡਾ ਤਜਰਬਾ, ਤੁਸੀਂ ਕਿਵੇਂ ਮੋੜੋਗੇ, ਤੁਹਾਡਾ ਆਪਣਾ ਹਿੱਸਾ ਅਤੇ ਤੁਹਾਡਾ ਪਿਛਲਾ ਮੋੜਨ ਦਾ ਰਿਕਾਰਡ।','ਤਿਆਰੀ ਕਰੋ: ਪ੍ਰੋਜੈਕਟ ਰਿਪੋਰਟ, ਕੋਟੇਸ਼ਨਾਂ, ਪਛਾਣ ਅਤੇ ਪਤੇ ਦਾ ਸਬੂਤ, ਬੈਂਕ ਸਟੇਟਮੈਂਟਾਂ।','ਫ਼ੈਸਲਾ ਬੈਂਕ ਕਰਦਾ ਹੈ; ਇਹ ਐਪ ਸਿਰਫ਼ ਤਿਆਰੀ ਵਿੱਚ ਮਦਦ ਕਰਦੀ ਹੈ। ਵੱਖ-ਵੱਖ ਬੈਂਕਾਂ ਦੀਆਂ ਨੀਤੀਆਂ ਵੱਖਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ।']],
+repay:['ਕਰਜ਼ਾ ਮੋੜਨ ਦਾ ਅਨੁਸ਼ਾਸਨ',['ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਨੂੰ ਜਾਂ ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਮੋੜੋ। ਦੇਰੀ ਨਾਲ ਖ਼ਰਚੇ ਲੱਗਦੇ ਹਨ ਅਤੇ ਰਿਕਾਰਡ ਖ਼ਰਾਬ ਹੁੰਦਾ ਹੈ।','ਵਿਕਰੀ ਦਾ ਪੈਸਾ ਆਉਂਦੇ ਹੀ ਕਿਸ਼ਤ ਦੀ ਰਕਮ ਵੱਖ ਰੱਖੋ।','ਜੇ ਮੁਸ਼ਕਲ ਆਉਣ ਵਾਲੀ ਹੋਵੇ ਤਾਂ ਬੈਂਕ ਨਾਲ ਜਲਦੀ ਗੱਲ ਕਰੋ — ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਤੋਂ ਪਹਿਲਾਂ, ਬਾਅਦ ਵਿੱਚ ਨਹੀਂ।','ਸਾਫ਼ ਰਿਕਾਰਡ ਨਾਲ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਵੱਡਾ ਕਰਜ਼ਾ ਬਿਹਤਰ ਸ਼ਰਤਾਂ ਉੱਤੇ ਲੈ ਸਕਦੇ ਹੋ।']],
+grow:['ਕਾਰੋਬਾਰ ਦਾ ਵਿਸਥਾਰ',['ਵਿਸਥਾਰ ਉਦੋਂ ਕਰੋ ਜਦੋਂ ਵਿਕਰੀ ਸਥਿਰ ਹੋਵੇ ਅਤੇ ਤੁਸੀਂ ਪੂਰੀ ਸਮਰੱਥਾ ਦੇ ਨੇੜੇ ਹੋਵੋ — ਉਦੋਂ ਨਹੀਂ ਜਦੋਂ ਤੁਸੀਂ ਆਸ਼ਾਵਾਦੀ ਮਹਿਸੂਸ ਕਰੋ।','ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕ ਚੀਜ਼ ਜੋੜੋ ਅਤੇ ਨਤੀਜਾ ਮਾਪੋ।','ਪੇਬੈਕ ਕੱਢੋ: ਨਿਵੇਸ਼ ÷ ਵਾਧੂ ਮਾਸਿਕ ਮੁਨਾਫ਼ਾ।','ਪੱਕਾ ਕਰੋ ਕਿ ਮੰਦੇ ਮਹੀਨੇ ਵਿੱਚ ਵੀ ਕਰਜ਼ੇ ਦੀ ਕਿਸ਼ਤ ਆਰਾਮ ਨਾਲ ਭਰੀ ਜਾ ਸਕੇ।']]
+};
+/* Planning Guide: [name, why, [3 to-dos], example] per step, same order as PLAN_STEPS */
+const PLAN_PA=[
+['ਕਾਰੋਬਾਰੀ ਗਤੀਵਿਧੀ ਚੁਣੋ','ਅਜਿਹਾ ਕੰਮ ਚੁਣੋ ਜੋ ਤੁਸੀਂ ਚੰਗੀ ਤਰ੍ਹਾਂ ਕਰ ਸਕੋ, ਜਿਸ ਲਈ ਨੇੜੇ ਦੇ ਲੋਕ ਪੈਸੇ ਦੇਣ, ਅਤੇ ਜੋ ਤੁਹਾਡੇ ਕੋਲ ਮੌਜੂਦ ਪੈਸੇ ਨਾਲ ਸ਼ੁਰੂ ਹੋ ਸਕੇ।',['ਜੋ ਕੰਮ ਤੁਸੀਂ ਜਾਣਦੇ ਹੋ ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ 3 ਲਿਖੋ।','ਪੁੱਛੋ: ਕੀ ਨੇੜੇ ਕੋਈ ਇਸ ਲਈ ਪਹਿਲਾਂ ਹੀ ਪੈਸੇ ਦਿੰਦਾ ਹੈ? ਕਿੰਨੇ?','ਕਾਰੋਬਾਰੀ ਵਿਚਾਰਾਂ ਦੀ ਸੂਚੀ ਨਾਲ ਮਿਲਾਓ।'],'ਉਦਾਹਰਨ: ਸੁਨੀਤਾ ਚੰਗੀ ਸਿਲਾਈ ਜਾਣਦੀ ਹੈ ਅਤੇ ਪਿੰਡ ਵਿੱਚ ਜ਼ਨਾਨਾ ਦਰਜ਼ੀ ਨਹੀਂ → ਜ਼ਨਾਨਾ ਸਿਲਾਈ।'],
+['ਬਾਜ਼ਾਰ ਸਰਵੇ ਕਰੋ','ਪਤਾ ਕਰੋ ਕੌਣ ਖ਼ਰੀਦੇਗਾ, ਕਿੰਨੀ ਵਾਰ, ਕਿਸ ਭਾਅ ਉੱਤੇ, ਅਤੇ ਉਹੀ ਚੀਜ਼ ਹੋਰ ਕੌਣ ਵੇਚਦਾ ਹੈ।',['20 ਸੰਭਾਵੀ ਗਾਹਕਾਂ ਨਾਲ ਗੱਲ ਕਰੋ।','3 ਮੁਕਾਬਲੇਬਾਜ਼ਾਂ ਕੋਲ ਜਾਓ; ਭਾਅ, ਗੁਣਵੱਤਾ, ਸਮਾਂ ਲਿਖੋ।','ਗਿਣੋ ਕਿ ਹਰ ਰੋਜ਼ ਕਿੰਨੇ ਗਾਹਕਾਂ ਨੂੰ ਸੰਭਾਲ ਸਕਦੇ ਹੋ।'],'ਉਦਾਹਰਨ: 20 ਵਿੱਚੋਂ 15 ਔਰਤਾਂ ਕਹਿੰਦੀਆਂ ਹਨ ਕਿ ਜੇ 3 ਦਿਨ ਵਿੱਚ ਤਿਆਰ ਹੋਵੇ ਤਾਂ ਉਹ ਬਲਾਊਜ਼ ਸਥਾਨਕ ਤੌਰ ਉੱਤੇ ਸਿਲਵਾਉਣਗੀਆਂ।'],
+['ਥਾਂ ਚੁਣੋ','ਅਜਿਹੀ ਥਾਂ ਚੁਣੋ ਜਿੱਥੇ ਗਾਹਕ ਆਸਾਨੀ ਨਾਲ ਪਹੁੰਚ ਸਕਣ ਅਤੇ ਕਿਰਾਇਆ-ਬਿਜਲੀ ਸਸਤੇ ਹੋਣ।',['ਵੱਖ-ਵੱਖ ਸਮਿਆਂ ਉੱਤੇ ਆਵਾਜਾਈ ਦੇਖੋ।','ਕਿਰਾਇਆ, ਸਕਿਓਰਿਟੀ, ਬਿਜਲੀ ਅਤੇ ਪਾਣੀ ਦੇਖੋ।','ਘਰ ਤੋਂ ਕੰਮ ਲਈ ਜਗ੍ਹਾ ਅਤੇ ਪਰਿਵਾਰ ਦੀ ਮਦਦ ਦੇਖੋ।'],'ਉਦਾਹਰਨ: ਸਕੂਲ ਦੇ ਗੇਟ ਕੋਲ ਕੋਨੇ ਦਾ ਕਿਰਾਇਆ ਵੱਧ ਹੈ ਪਰ ਅੰਦਰਲੀ ਗਲੀ ਨਾਲੋਂ ਗਾਹਕ ਕਿਤੇ ਜ਼ਿਆਦਾ ਹਨ।'],
+['ਨਿਵੇਸ਼ ਦਾ ਅੰਦਾਜ਼ਾ ਲਗਾਓ','ਪਹਿਲੀ ਵਿਕਰੀ ਤੋਂ ਪਹਿਲਾਂ ਲੋੜੀਂਦਾ ਸਭ ਕੁਝ ਜੋੜੋ: ਮਸ਼ੀਨਾਂ, ਫ਼ਰਨੀਚਰ, ਸਕਿਓਰਿਟੀ, ਪਹਿਲਾ ਮਾਲ।',['ਹਰ ਮਸ਼ੀਨ ਦੀਆਂ 2–3 ਲਿਖਤੀ ਕੋਟੇਸ਼ਨਾਂ ਲਓ।','ਅਚਾਨਕ ਖ਼ਰਚਿਆਂ ਲਈ 5% ਜੋੜੋ।','ਤੈਅ ਕਰੋ ਕਿ ਤੁਹਾਡਾ ਆਪਣਾ ਕਿੰਨਾ ਪੈਸਾ ਲੱਗੇਗਾ।'],'ਉਦਾਹਰਨ: 2 ਮਸ਼ੀਨਾਂ ₹30,000 + ਮੇਜ਼ ₹8,000 + ਸਕਿਓਰਿਟੀ ₹5,000 + 5% ਵਾਧੂ।'],
+['ਮਸ਼ੀਨਰੀ ਅਤੇ ਸਾਜ਼ੋ-ਸਾਮਾਨ','ਹਰ ਚੀਜ਼, ਉਸ ਦੀ ਸਮਰੱਥਾ ਅਤੇ ਕੀ ਉਹ ਤੁਹਾਡੇ ਕੰਮ ਦੇ ਮਾਪ ਨੂੰ ਢੁਕਦੀ ਹੈ, ਲਿਖੋ। ਜਿੰਨਾ ਵੇਚ ਸਕੋ ਉਸ ਤੋਂ ਵੱਧ ਸਮਰੱਥਾ ਨਾ ਖ਼ਰੀਦੋ।',['ਸਰਵਿਸ ਅਤੇ ਪੁਰਜ਼ਿਆਂ ਦੀ ਉਪਲਬਧਤਾ ਦੇਖੋ।','ਮੌਜੂਦਾ ਵਰਤਣ ਵਾਲਿਆਂ ਤੋਂ ਮੁਸ਼ਕਲਾਂ ਪੁੱਛੋ।','ਪੁਰਾਣੀ ਮਸ਼ੀਨ ਤਾਂ ਹੀ ਸੋਚੋ ਜੇ ਪਰਖੀ ਹੋਈ ਹੋਵੇ।'],'ਉਦਾਹਰਨ: 8 ਘੰਟੇ ਚੱਲਦੀ ਇੱਕ ਚੰਗੀ ਮਸ਼ੀਨ ਤਿੰਨ ਵਿਹਲੀਆਂ ਮਸ਼ੀਨਾਂ ਨਾਲੋਂ ਬਿਹਤਰ ਹੈ।'],
+['ਕੱਚਾ ਮਾਲ','ਜਾਣੋ ਕੀ ਖ਼ਰੀਦੋਗੇ, ਕਿਸ ਤੋਂ, ਕਿੰਨਾ, ਕਿੰਨੀ ਵਾਰ ਅਤੇ ਕਿਸ ਭਾਅ ਉੱਤੇ।',['ਹਰ ਮੁੱਖ ਸਮੱਗਰੀ ਲਈ 2 ਸਪਲਾਇਰ ਲੱਭੋ।','ਉਧਾਰ ਅਤੇ ਡਲਿਵਰੀ ਬਾਰੇ ਪੁੱਛੋ।','ਹਰ ਵੇਚੀ ਇਕਾਈ ਦੀ ਸਮੱਗਰੀ ਲਾਗਤ ਕੱਢੋ।'],'ਉਦਾਹਰਨ: ਇੱਕ ਬਲਾਊਜ਼ ਲਈ ₹60 ਦਾ ਅਸਤਰ, ਧਾਗਾ ਅਤੇ ਬਟਨ ਲੱਗਦੇ ਹਨ; ਸਿਲਾਈ ₹250 ਲਓ।'],
+['ਸਟਾਫ਼','ਤੈਅ ਕਰੋ ਕੌਣ ਕੀ ਕਰੇਗਾ। ਸ਼ੁਰੂ ਵਿੱਚ ਪਰਿਵਾਰ ਅਤੇ ਇੱਕ ਸਹਾਇਕ ਕਾਫ਼ੀ ਹੋ ਸਕਦੇ ਹਨ।',['ਕੰਮ ਅਤੇ ਲੋੜੀਂਦੇ ਘੰਟਿਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।','ਮਜ਼ਦੂਰੀ ਪਹਿਲਾਂ ਤੈਅ ਕਰੋ।','ਆਪਣੀ ਮਜ਼ਦੂਰੀ ਨੂੰ ਪਰਿਵਾਰ ਦੀ ਲੋੜ ਗਿਣੋ।'],'ਉਦਾਹਰਨ: ਰੁੱਝੇ ਮੌਸਮ ਲਈ 1 ਸਹਾਇਕ ₹6,000 ਮਹੀਨਾ।'],
+['ਵਿਕਰੀ ਦੀ ਯੋਜਨਾ ਬਣਾਓ','ਮੰਦੇ, ਆਮ ਅਤੇ ਚੰਗੇ ਮਹੀਨੇ ਦੀ ਵਿਕਰੀ ਦਾ ਅੰਦਾਜ਼ਾ ਲਗਾਓ — ਅਤੇ ਯੋਜਨਾ ਆਮ ਮਹੀਨੇ ਉੱਤੇ ਬਣਾਓ।',['ਰੋਜ਼ ਦੇ ਗਾਹਕ × ਔਸਤ ਬਿੱਲ × ਕੰਮ ਦੇ ਦਿਨ।','ਆਪਣੀ ਉਮੀਦ ਤੋਂ ਘੱਟ ਗਿਣਤੀ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ।','ਯੋਜਨਾ ਬਣਾਓ ਕਿ ਗਾਹਕ ਤੁਹਾਨੂੰ ਕਿਵੇਂ ਲੱਭਣਗੇ।'],'ਉਦਾਹਰਨ: 6 ਗਾਹਕ × ₹300 × 26 ਦਿਨ = ₹46,800 ਮਹੀਨਾ।'],
+['ਖ਼ਰਚਿਆਂ ਦੀ ਯੋਜਨਾ ਬਣਾਓ','ਹਰ ਮਾਸਿਕ ਖ਼ਰਚਾ ਲਿਖੋ, ਛੋਟੇ ਵੀ: ਫ਼ੋਨ, ਮੁਰੰਮਤ, ਪੈਕਿੰਗ, ਢੁਆਈ, ਲਾਇਸੈਂਸ।',['ਸਥਾਈ ਖ਼ਰਚੇ (ਹਰ ਮਹੀਨੇ ਇੱਕੋ ਜਿਹੇ) ਅਤੇ ਬਦਲਵੇਂ ਖ਼ਰਚੇ ਵੱਖ ਕਰੋ।','ਭੁੱਲੀਆਂ ਚੀਜ਼ਾਂ ਲਈ 10% ਜੋੜੋ।','ਜਾਂਚੋ: ਮੁਨਾਫ਼ਾ = ਵਿਕਰੀ − ਸਾਰੇ ਖ਼ਰਚੇ।'],'ਉਦਾਹਰਨ: ਕਿਰਾਇਆ 3,000 + ਬਿਜਲੀ 1,200 + ਸਹਾਇਕ 6,000 + ਫ਼ੋਨ 400 + ਫੁਟਕਲ 1,000।'],
+['ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ','ਸਮੱਗਰੀ ਖ਼ਰੀਦਣ ਅਤੇ ਭੁਗਤਾਨ ਮਿਲਣ ਵਿਚਕਾਰ ਕਾਰੋਬਾਰ ਚਲਾਉਣ ਲਈ ਪੈਸਾ।',['ਤੁਸੀਂ ਕਿੰਨੇ ਦਿਨਾਂ ਦਾ ਮਾਲ ਰੱਖੋਗੇ?','ਗਾਹਕ ਕਿੰਨੇ ਦਿਨ ਦਾ ਉਧਾਰ ਲੈਣਗੇ?','ਇਹ ਪੈਸਾ ਦੁਕਾਨ ਖੋਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਪੱਕਾ ਕਰੋ।'],'ਉਦਾਹਰਨ: ₹15,000 ਮਾਸਿਕ ਸਮੱਗਰੀ × (30 ਦਿਨ ਮਾਲ ÷ 30) = ₹15,000।'],
+['ਕਰਜ਼ੇ ਦੀ ਲੋੜ','ਲੋੜੀਂਦਾ ਕਰਜ਼ਾ = ਕੁੱਲ ਲਾਗਤ − ਤੁਹਾਡਾ ਆਪਣਾ ਪੈਸਾ। ਜਾਂਚੋ ਕਿ ਤੁਹਾਡੀ ਬੱਚਤ ਇਸ ਨੂੰ ਮੋੜ ਸਕਦੀ ਹੈ।',['ਈਐੱਮਆਈ ਕੱਢੋ।','ਘਰ ਦੀਆਂ ਲੋੜਾਂ ਨਾਲ ਮੋੜਨ ਦੀ ਸਮਰੱਥਾ ਜਾਂਚੋ।','ਯੋਜਨਾਵਾਂ ਦੇ ਵਿਕਲਪ ਦੇਖੋ।'],'ਉਦਾਹਰਨ: 3 ਸਾਲ ਲਈ 60,000 ਦਾ ਕਰਜ਼ਾ 11% ਉੱਤੇ ਲਗਭਗ ₹1,960 ਮਹੀਨਾ।'],
+['ਜੋਖ਼ਮਾਂ ਦਾ ਮੁਲਾਂਕਣ ਕਰੋ','ਸੋਚੋ ਕੀ ਗ਼ਲਤ ਹੋ ਸਕਦਾ ਹੈ ਅਤੇ ਜੇ ਹੋਵੇ ਤਾਂ ਤੁਸੀਂ ਕੀ ਕਰੋਗੇ।',['ਵਿਕਰੀ 20% ਘੱਟ ਹੋਵੇ — ਕੀ ਫਿਰ ਵੀ ਮੋੜ ਸਕਦੇ ਹੋ?','ਬਿਮਾਰੀ, ਬਿਜਲੀ ਦੇ ਕੱਟ, ਸਮੱਗਰੀ ਦੇ ਭਾਅ ਵਧਣੇ।','ਇੱਕ ਮਹੀਨੇ ਦੀ ਨਕਦ ਰਿਜ਼ਰਵ ਰੱਖੋ।'],'ਉਦਾਹਰਨ: ਮੰਦੇ ਮਹੀਨੇ ਲਈ ₹10,000 ਵੱਖ ਰੱਖੋ।']
+];
+Object.keys(LEARN_PA).forEach(id=>{ const l=LEARN.find(x=>x.id===id); if(l){ l.n.pa=LEARN_PA[id][0]; l.t.pa=LEARN_PA[id][1]; } });
+PLAN_PA.forEach((p,i)=>{ const s=PLAN_STEPS[i]; s.n[2]=p[0]; s.w[2]=p[1]; p[2].forEach((x,j)=>{ s.d[j][2]=x; }); s.ex[2]=p[3]; });
 
 /* ============================================================
    G. BUSINESS HEALTH CHECK — transparent rules, NO composite score
@@ -8655,7 +8767,7 @@ const LS_UI={
  novoice:{en:'No voice for this language was found on this device. Add one in phone settings (Accessibility → Spoken Content → Voices) or read the screen.',hi:'इस भाषा की आवाज़ इस डिवाइस में नहीं मिली। फ़ोन सेटिंग (Accessibility → Spoken Content → Voices) में जोड़ें या स्क्रीन पढ़ें।',pa:'ਇਸ ਭਾਸ਼ਾ ਦੀ ਆਵਾਜ਼ ਇਸ ਡਿਵਾਈਸ ਵਿੱਚ ਨਹੀਂ ਮਿਲੀ। ਫ਼ੋਨ ਸੈਟਿੰਗ (Accessibility → Spoken Content → Voices) ਵਿੱਚ ਜੋੜੋ ਜਾਂ ਸਕਰੀਨ ਪੜ੍ਹੋ।'},
  nosupport:{en:'This browser cannot read aloud.',hi:'यह ब्राउज़र पढ़कर नहीं सुना सकता।',pa:'ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਪੜ੍ਹ ਕੇ ਨਹੀਂ ਸੁਣਾ ਸਕਦਾ।'}
 };
-const SAR_PA_OK=new Set(['renderHub','renderRoleHomeCur','renderSarHelp','renderMantras','renderMantraCur','renderFirstTime','renderFirstTimeCur']);
+const SAR_PA_OK=new Set(['renderHub','renderRoleHomeCur','renderSarHelp','renderMantras','renderMantraCur','renderGlossary','renderLearn','renderLearnCur','renderPlanGuide','renderPlanCur','renderFirstTime','renderFirstTimeCur']);
 function lsL(){ return SLANG==='pa'?'pa':SLANG==='hi'?'hi':'en'; }
 function lsT(k){ return LS_UI[k][lsL()]; }
 function lsPaScreen(){ return !!(currentScreenRenderer&&SAR_PA_OK.has(currentScreenRenderer.name)); }
@@ -8669,6 +8781,11 @@ function lsClean(t,l){
 }
 function lsCollect(){
   const root=document.getElementById('mainArea'); if(!root) return [];
+  const opened=[...root.querySelectorAll('details:not([open])')].filter(d=>!d.classList.contains('sar-help')&&!d.closest('.sar-help'));
+  opened.forEach(d=>d.setAttribute('open',''));
+  try{ return lsCollect2(root); } finally { opened.forEach(d=>d.removeAttribute('open')); }
+}
+function lsCollect2(root){
   const SEL='h1,h2,h3,h4,p,li,label,summary,tr,.sar-note,.small,.muted,.hint,.sar-tile,.pill,.btn,.ai-msg,.proj-item,legend,dt,dd';
   const all=[...root.querySelectorAll(SEL)]; const out=[]; const seen=new Set();
   const vis=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';
@@ -8682,12 +8799,16 @@ function lsCollect(){
     if(e.matches('.btn,.pill')&&txt.length>60) continue;
     out.push({el:e,text:txt});
   }
+  if(lsL()==='en'){ /* English voice: skip lines that are mostly Hindi/Punjabi script (bilingual screens) */
+    const keep=out.filter(o=>{ const L=(o.text.match(/\p{L}/gu)||[]).length; const N=(o.text.match(/[^\u0000-\u024F\s\d\p{P}\p{S}]/gu)||[]).length; return !(L>3&&N/L>0.5); });
+    if(keep.length>=2){ out.length=0; keep.forEach(k=>out.push(k)); }
+  }
   if(out.length<2){ out.length=0; const t=(root.innerText||'').split(/\n+/).map(x=>x.trim()).filter(x=>x.length>1); t.forEach(x=>out.push({el:null,text:x})); }
   return out;
 }
 function lsSplit(t,max){ const parts=t.split(/(?<=[.!?।॥])\s+/); const r=[]; for(let p of parts){ while(p.length>max){ let i=p.lastIndexOf(' ',max); if(i<40) i=max; r.push(p.slice(0,i)); p=p.slice(i).trim(); } if(p) r.push(p); } return r; }
 function lsVoice(l){ try{ const tag={hi:'hi-in',pa:'pa-in',en:'en-in'}[l]; const vs=speechSynthesis.getVoices(); return vs.find(v=>v.lang.replace('_','-').toLowerCase()===tag)||vs.find(v=>v.lang.toLowerCase().startsWith(l))||(l==='en'?vs.find(v=>v.lang.toLowerCase().startsWith('en')):null); }catch(e){ return null; } }
-function lsMark(i){ try{ if(LS.hl) LS.hl.classList.remove('ls-now'); const it=LS.items[i]; LS.hl=it&&it.el; if(LS.hl){ LS.hl.classList.add('ls-now'); LS.hl.scrollIntoView({block:'center',behavior:'smooth'}); } }catch(e){} }
+function lsMark(i){ try{ if(LS.hl) LS.hl.classList.remove('ls-now'); const it=LS.items[i]; LS.hl=it&&it.el; if(LS.hl){ const d=LS.hl.closest('details'); if(d&&!d.open) d.setAttribute('open',''); } if(LS.hl){ LS.hl.classList.add('ls-now'); LS.hl.scrollIntoView({block:'center',behavior:'smooth'}); } }catch(e){} }
 function lsBar(){
   let b=document.getElementById('lsBar'); if(!b){ b=document.createElement('div'); b.id='lsBar'; b.className='no-print'; document.body.appendChild(b); }
   const btn=(id,ic,label,fn,cls)=>`<button id="${id}" class="ls-b ${cls||''}" aria-label="${esc(label)}" title="${esc(label)}" onclick="${fn}">${ic}</button>`;
@@ -8700,7 +8821,7 @@ function lsBar(){
   }
 }
 function lsSpeakFrom(item){
-  if(!LS.on||LS.paused) return; if(item>=LS.items.length){ lsStop(); return; }
+  if(!LS.on||LS.paused) return; if(item>=LS.items.length){ if(lsAdvance()) return; lsStop(); return; }
   LS.cur=item; lsMark(item); lsBar();
   const chunks=lsSplit(lsClean(LS.items[item].text,LS.lang),220); if(!chunks.length){ lsSpeakFrom(item+1); return; }
   const tok=++LS.tok; let c=0;
@@ -8709,6 +8830,18 @@ function lsSpeakFrom(item){
     u.onend=next; u.onerror=e=>{ if(tok===LS.tok&&e.error!=='interrupted'&&e.error!=='canceled') next(); };
     speechSynthesis.speak(u); };
   next();
+}
+/* sections that are a series (First-Time Guide, Mantras): carry on with the next one */
+function lsAdvance(){
+  try{
+    const r=currentScreenRenderer; let go=null;
+    if(r===renderFirstTimeCur){ const i=FT_SECS.findIndex(x=>x.id===SAR.ft); if(i>=0&&i<FT_SECS.length-1) go=()=>{SAR.ft=FT_SECS[i+1].id;renderFirstTimeCur();}; }
+    else if(r===renderMantraCur){ const i=MANTRAS.findIndex(x=>x[0]===SAR.mantra); if(i>=0&&i<MANTRAS.length-1) go=()=>{SAR.mantra=MANTRAS[i+1][0];renderMantraCur();}; }
+    if(!go) return false;
+    LS.adv=true; go();
+    setTimeout(()=>{ LS.adv=false; if(!LS.on) return; LS.items=lsCollect(); if(!LS.items.length){ lsStop(); return; } LS.tok++; LS.cur=0; lsSpeakFrom(0); },60);
+    return true;
+  }catch(e){ return false; }
 }
 function lsStart(lang){
   LS.msg=''; LS.prompt=false;
@@ -8729,7 +8862,7 @@ function lsEnglish(){ LS.prompt=false; sarApplyLang('en'); setTimeout(()=>lsStar
 function lsPromptClose(){ LS.prompt=false; lsBar(); }
 /* stop reading when the screen changes */
 (function(){ const m=document.getElementById('mainArea'); if(!m) return;
-  new MutationObserver(()=>{ if(LS.on){ lsStop(); } else if(LS.prompt||LS.msg){ LS.prompt=false; LS.msg=''; lsBar(); } }).observe(m,{childList:true});
+  new MutationObserver(()=>{ if(LS.adv) return; if(LS.on){ lsStop(); } else if(LS.prompt||LS.msg){ LS.prompt=false; LS.msg=''; lsBar(); } }).observe(m,{childList:true});
   lsBar(); })();
 
 
