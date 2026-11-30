@@ -297,7 +297,7 @@ table.tbook td:nth-child(3),table.tbook th:nth-child(3){text-align:left;}
   <header class="topbar">
     <div class="brand">
       <b id="topbarTitle">MSME SAARTHI</b>
-      <span id="topbarSub">Your Business Growth Companion • v3.0</span>
+      <span id="topbarSub">Your Business Growth Companion • v3.1</span>
     </div>
     <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="nav-btn" id="backBtn" onclick="navBack()" style="display:none;">← Back</button>
@@ -334,7 +334,7 @@ table.tbook td:nth-child(3),table.tbook th:nth-child(3){text-align:left;}
    and National Resource Person, NIRD&PR.
    100% offline. No server, login or external API calls.
    ============================================================ */
-const APP_VERSION = "3.0";
+const APP_VERSION = '3.1';
 const STORAGE_KEY = "msme_prg_projects_v1";
 const SETTINGS_KEY = "msme_prg_settings_v1";
 const AI_SETTINGS_KEY = "msme_prg_ai_settings_v1";
@@ -7285,7 +7285,7 @@ const CALCS = [
 
 /* ---- two more tools: loan-offer comparison, and EMI reminder calendar (.ics file for the phone calendar) ---- */
 function sarTrueRate(emi,n,net){ if(!(net>0)||!(emi>0)||emi*n<=net) return emi*n>net?0:null; let lo=0,hi=200; for(let i=0;i<80;i++){ const mid=(lo+hi)/2; if(sarAnnuityPV(emi,mid,n)>net) lo=mid; else hi=mid; } return (lo+hi)/2; }
-CALCS.push({ id:'offers', ic:'⚖️', n:['Compare two loan offers','दो ऋण प्रस्तावों की तुलना'],
+CALCS.push({ id:'offers', ic:'🆚', n:['Compare two loan offers','दो ऋण प्रस्तावों की तुलना'],
   d:['Which offer really costs less once fees are counted?','फ़ीस जोड़ने के बाद कौन-सा प्रस्ताव सच में सस्ता है?'],
   f:[['amt','Loan amount (same for both offers)','ऋण राशि (दोनों प्रस्तावों के लिए समान)',0],
      ['ra','Offer A: interest rate (% per year)','प्रस्ताव A: ब्याज दर (% प्रति वर्ष)',11,'%'],['ya','Offer A: period (years)','प्रस्ताव A: अवधि (वर्ष)',3,'yrs'],['fa','Offer A: processing fee (% of loan)','प्रस्ताव A: प्रोसेसिंग शुल्क (ऋण का %)',1,'%'],['oa','Offer A: other charges in ₹ (insurance, documentation, GST on fee)','प्रस्ताव A: अन्य शुल्क ₹ (बीमा, दस्तावेज़, फ़ीस पर जीएसटी)',0],
